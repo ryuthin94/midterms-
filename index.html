@@ -1,0 +1,3755 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudyHub — คลังเนื้อหาและข้อสอบจำลอง (Mock Test)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --brand: #074783;
+      --brand-hover: #063968;
+      --brand-soft: #eff6ff;
+      --brand-ink: #ffffff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --font: "IBM Plex Sans Thai", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --ink: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --brand: #3b82f6;
+      --brand-hover: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.14);
+      --brand-ink: #ffffff;
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.14);
+      --success-border: rgba(74, 222, 128, 0.35);
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --warning: #fbbf24;
+      --warning-bg: rgba(217, 119, 6, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Language Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); }
+    .icon-btn:focus-visible, .btn:focus-visible, .card-action:focus-visible, .lang-btn:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .breadcrumb button:hover { color: var(--brand); text-decoration: underline; }
+    .breadcrumb .current { color: var(--ink); font-weight: 600; }
+
+    /* Page Headings */
+    .page-header {
+      margin-bottom: 28px;
+    }
+    .page-title {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .page-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .card-action {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .card-action:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+    .card-icon.muted {
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .card-desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+    .card-footer.muted { color: var(--muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-brand { background: var(--brand-soft); color: var(--brand); }
+    .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+
+    /* Empty / Under Construction States */
+    .state-box {
+      max-width: 560px;
+      margin: 32px auto;
+      text-align: center;
+      padding: 40px 28px;
+    }
+    .state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+    }
+    .state-box h2 { margin: 0 0 8px; font-size: 22px; }
+    .state-box p { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+
+    /* Tabs & Search */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+    .tab-btn.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+    .search-input {
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    /* Study Content Cards */
+    .pdf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+    .study-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .study-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .study-section h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .study-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+    .study-list li { margin-bottom: 6px; }
+    .study-list strong { color: var(--ink); }
+    .study-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .study-table th, .study-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .study-table th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .study-table td { color: var(--ink-secondary); }
+
+    /* Exam Setup */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 820px) {
+      .setup-grid { grid-template-columns: 1.5fr 1fr; align-items: start; }
+    }
+    .option-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .select-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .select-tile:hover { border-color: var(--brand); background: var(--surface-alt); }
+    .select-tile.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+    .select-tile-title { font-weight: 700; font-size: 14px; }
+    .select-tile-sub { font-size: 12px; color: var(--muted); }
+    .form-section { margin-bottom: 22px; }
+    .form-label { font-size: 14px; font-weight: 700; color: var(--ink); display: block; }
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+
+    /* Active Exam Layout */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 880px) {
+      .exam-layout { grid-template-columns: 1fr 270px; align-items: start; }
+    }
+    .question-stem {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.65;
+      margin: 14px 0 22px;
+      color: var(--ink);
+    }
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 15px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--surface-alt);
+    }
+    .choice-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+    .choice-btn.selected .choice-key {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .choice-btn.correct .choice-key {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .choice-btn.wrong .choice-key {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .explanation-box strong { color: var(--ink); }
+
+    .exam-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Question Palette */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .palette-btn {
+      position: relative;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .palette-btn:hover { border-color: var(--brand); }
+    .palette-btn.current { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); color: var(--brand); }
+    .palette-btn.answered { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+    .palette-btn.p-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .palette-btn.p-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .palette-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Results Screen */
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .unit-bar-row {
+      margin-bottom: 14px;
+    }
+    .unit-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .review-card.is-correct { border-left: 4px solid var(--success); }
+    .review-card.is-wrong { border-left: 4px solid var(--danger); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .modal-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* History Table */
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    .hidden { display: none !important; }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .timer-pill.low {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Page Transition Animation */
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-enter {
+      animation: pageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-enter { animation: none; }
+    }
+
+    /* PDF Placeholder & Viewer */
+    .pdf-placeholder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .pdf-placeholder-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pdf-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pdf-dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      padding: 32px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .pdf-dropzone:hover {
+      border-color: var(--brand);
+    }
+    .pdf-path-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      word-break: break-all;
+    }
+    .pdf-preview-frame {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+    }
+    .pdf-status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="th">TH</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancelBtn"></button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UI TRANSLATIONS (TH / EN) — Questions & Study Notes remain 100% Thai
+    // =========================================================================
+    const I18N = {
+      th: {
+        brand: "StudyHub",
+        lightMode: "สว่าง",
+        darkMode: "มืด",
+        home: "หน้าหลัก",
+        selectSubjectTitle: "เลือกรายวิชา",
+        selectSubjectSub: "เลือกรายวิชาที่ต้องการอ่านเนื้อหาสรุปหรือทำแบบทดสอบจำลอง (Mock Test)",
+        subjectHistory: "ประวัติศาสตร์",
+        subjectHistoryDesc: "พัฒนาการของไทยในสมัยรัตนโกสินทร์ ครอบคลุมการสถาปนา การเมืองการปกครอง และพัฒนาการด้านสังคม",
+        subjectBuddhism: "พระพุทธศาสนา",
+        subjectBuddhismDesc: "เนื้อหาหลักธรรม พุทธประวัติ และแบบทดสอบจำลองวิชาพระพุทธศาสนา",
+        subjectEconomics: "เศรษฐศาสตร์",
+        subjectEconomicsDesc: "เนื้อหาเศรษฐศาสตร์เบื้องต้น ระบบเศรษฐกิจ และแบบทดสอบจำลองวิชาเศรษฐศาสตร์",
+        statusReady: "พร้อมใช้งาน",
+        statusUnderConstruct: "กำลังพัฒนา",
+        enterSubject: "เข้าสู่รายวิชา →",
+        underConstructTitle: "หน้านี้กำลังอยู่ระหว่างการพัฒนา",
+        underConstructDesc: "เนื้อหาและแบบทดสอบของรายวิชานี้ยังอยู่ในระหว่างการจัดเตรียม กรุณากลับมาตรวจสอบอีกครั้งในภายหลัง",
+        backToSubjects: "← กลับไปหน้ารายวิชา",
+        back: "← ย้อนกลับ",
+        historyHubTitle: "วิชาประวัติศาสตร์",
+        historyHubSub: "เลือกรูปแบบการเรียนรู้ที่ต้องการสำหรับเนื้อหาพัฒนาการของไทยในสมัยรัตนโกสินทร์",
+        modeStudyTitle: "เนื้อหาบทเรียน (PDF)",
+        modeStudyDesc: "สรุปเนื้อหาครบทั้ง 3 ไฟล์ PDF: การสถาปนากรุงรัตนโกสินทร์, พัฒนาการด้านการเมืองการปกครอง และพัฒนาการด้านสังคม",
+        modeStudyAction: "เปิดอ่านเนื้อหา →",
+        modeMockTitle: "แบบทดสอบจำลอง (Mock Test)",
+        modeMockDesc: "ฝึกทำข้อสอบมาตรฐานอิงตามเนื้อหาที่เรียน เลือกชุดข้อสอบตามผู้จัดทำ (Gemini, Claude, ChatGPT)",
+        modeMockAction: "เลือกชุดข้อสอบ →",
+        studyTitle: "เนื้อหาวิชาประวัติศาสตร์",
+        studySub: "สรุปเนื้อหาจากไฟล์เอกสาร PDF ทั้ง 3 บทเรียน (เนื้อหาภาษาไทย 100%)",
+        searchPlaceholder: "ค้นหาคำสำคัญ เช่น ร.5, ศักดินา, 2475...",
+        noSearchResults: "ไม่พบเนื้อหาที่ตรงกับคำค้นหา",
+        practiceThisUnit: "ฝึกทำข้อสอบบทนี้ →",
+        sourceFileLabel: "เอกสารอ้างอิง",
+        pdfPlaceholderTitle: "ไฟล์เอกสาร PDF ต้นฉบับ",
+        pdfPlaceholderDesc: "วางไฟล์ PDF ไว้ในโฟลเดอร์ pdfs/ บน GitHub Pages หรือเลือกไฟล์ PDF จากเครื่องของคุณเพื่อแสดงตัวอย่างและดาวน์โหลดได้ทันที",
+        pdfSelectLocalBtn: "เลือกไฟล์ PDF เพื่อใส่ในหน้านี้",
+        pdfReplaceLocalBtn: "เปลี่ยนไฟล์ PDF",
+        pdfDownloadBtn: "ดาวน์โหลด PDF",
+        pdfClearBtn: "ล้างตัวอย่าง",
+        pdfLoadedBadge: "แนบไฟล์แล้ว",
+        pdfPathHint: "ตำแหน่งไฟล์สำหรับ GitHub Pages:",
+        pdfDownloadNote: "กำลังดาวน์โหลดจากตำแหน่งไฟล์ที่กำหนด (เมื่อรันบน GitHub Pages ให้นำไฟล์ PDF วางในโฟลเดอร์ pdfs/ ตามชื่อไฟล์ด้านบน หรือเลือกไฟล์ PDF จากเครื่องเพื่อทดสอบดาวน์โหลด)",
+        mockSelectTitle: "เลือกชุดข้อสอบ Mock Test",
+        mockSelectSub: "เลือกผู้จัดทำชุดข้อสอบวิชาประวัติศาสตร์ (ตัวคำถามเป็นภาษาไทย 100%)",
+        providerGeminiDesc: "ข้อสอบมาตรฐาน 30 ข้อ ครบทั้ง 3 บทเรียน พร้อมโหมดสอบจริงจับเวลา โหมดฝึกทำ และเฉลยละเอียด",
+        providerReserved: "เว้นไว้ (รอเพิ่มข้อสอบ)",
+        providerClaudeDesc: "ชุดข้อสอบมาตรฐานจาก Claude อิงเนื้อหาทั้ง 3 บทเรียน มี 3 ชุด ชุดละ 30 ข้อ พร้อมเฉลยละเอียดอ้างอิงหน้าสไลด์",
+        claudeSetsTitle: "ชุดข้อสอบจาก Claude",
+        claudeSetsSub: "เลือกชุดข้อสอบ (ทุกชุดครอบคลุมบทที่ 1–3 · คำถามภาษาไทย 100%)",
+        backToProviders: "← กลับไปเลือกผู้จัดทำ",
+        providerChatGPTDesc: "ข้อสอบมาตรฐาน 30 ข้อ อิงเนื้อหาทั้ง 3 บทเรียน พร้อมเฉลยและเหตุผลย่อ ใช้โหมดสอบจริงหรือโหมดฝึกทำได้",
+        openExam: "เข้าสู่ชุดข้อสอบ →",
+        viewPlaceholder: "เปิดดูหน้านี้ →",
+        reservedTitle: "พื้นที่นี้เว้นไว้สำหรับชุดข้อสอบ",
+        reservedDesc: "ยังไม่มีรายการข้อสอบในหน้านี้ คุณสามารถเพิ่มชุดข้อสอบเพิ่มเติมในภายหลัง หรือไปลองทำชุดข้อสอบของ Gemini ที่พร้อมใช้งานแล้ว",
+        goToGemini: "ไปทำข้อสอบชุด Gemini",
+        backToMockMenu: "← กลับไปเลือกชุดข้อสอบ",
+        setupTitle: "ตั้งค่าการทำข้อสอบ — Gemini Mock Test",
+        setupSub: "ข้อสอบวิชาประวัติศาสตร์มาตรฐานอิงตามเอกสารทั้ง 3 บทเรียน (คำถามภาษาไทย 100%)",
+        scopeLabel: "เลือกขอบเขตเนื้อหา",
+        scopeAll: "รวมทุกบทเรียน",
+        scopeAllSub: "30 ข้อ (บทที่ 1–3)",
+        scopeU1: "บทที่ 1 การสถาปนาฯ",
+        scopeU1Sub: "6 ข้อ",
+        scopeU2: "บทที่ 2 การเมืองฯ",
+        scopeU2Sub: "13 ข้อ",
+        scopeU3: "บทที่ 3 สังคม",
+        scopeU3Sub: "11 ข้อ",
+        examModeLabel: "เลือกรูปแบบการทำข้อสอบ",
+        modeExam: "โหมดสอบจริง (Exam Mode)",
+        modeExamSub: "จับเวลา 1 นาที/ข้อ ส่งคำตอบทีเดียวแล้วสรุปผล",
+        modePractice: "โหมดฝึกทำ (Practice Mode)",
+        modePracticeSub: "ไม่จำกัดเวลา ดูเฉลยและคำอธิบายทันทีทุกข้อ",
+        shuffleLabel: "สลับลำดับข้อสอบแบบสุ่ม",
+        startExam: "เริ่มทำข้อสอบ",
+        recentHistory: "ประวัติการทำข้อสอบล่าสุด",
+        noHistory: "ยังไม่มีประวัติการทำข้อสอบ",
+        clearHistory: "ล้างประวัติ",
+        questionOf: "ข้อที่",
+        answered: "ตอบแล้ว",
+        flagBtn: "ปักหมุด",
+        flaggedBtn: "ปักหมุดแล้ว",
+        exitBtn: "ออก",
+        prevBtn: "← ข้อก่อนหน้า",
+        nextBtn: "ข้อถัดไป →",
+        submitBtn: "ส่งข้อสอบ",
+        paletteTitle: "แผนผังข้อสอบ",
+        legendCurrent: "ข้อปัจจุบัน",
+        legendAnswered: "ตอบแล้ว",
+        legendFlagged: "ปักหมุด",
+        keyboardHint: "คีย์ลัด: กด 1–4 เลือกคำตอบ • ← / → เปลี่ยนข้อ",
+        thaiOnlyBadge: "คำถามภาษาไทย 100%",
+        correctFeedback: "ถูกต้อง",
+        wrongFeedback: "ไม่ถูกต้อง",
+        explanationLabel: "คำอธิบาย:",
+        submitModalTitle: "ยืนยันการส่งข้อสอบ?",
+        submitModalAllDone: "คุณทำข้อสอบครบทุกข้อแล้ว ต้องการส่งคำตอบและดูผลคะแนนหรือไม่?",
+        submitModalUnanswered: "คุณยังไม่ได้ตอบอีก {n} ข้อ ต้องการส่งข้อสอบเลยหรือไม่?",
+        exitModalTitle: "ออกจากการทำข้อสอบ?",
+        exitModalMsg: "ความคืบหน้าของการทำข้อสอบรอบนี้จะไม่ถูกบันทึก ต้องการออกหรือไม่?",
+        cancel: "ยกเลิก",
+        confirm: "ยืนยัน",
+        resultTitle: "สรุปผลการทำข้อสอบ",
+        scoreLabel: "คะแนนที่ได้",
+        percentLabel: "ร้อยละ",
+        timeSpentLabel: "เวลาที่ใช้",
+        statusLabel: "เกณฑ์ประเมิน",
+        passText: "ผ่านเกณฑ์ (≥ 60%)",
+        failText: "ควรทบทวนเพิ่มเติม",
+        breakdownTitle: "คะแนนแยกตามบทเรียน",
+        reviewTitle: "เฉลยละเอียดรายข้อ",
+        filterAll: "ทั้งหมด",
+        filterWrong: "ตอบผิด",
+        filterCorrect: "ตอบถูก",
+        filterFlagged: "ที่ปักหมุด",
+        yourAnswer: "คำตอบของคุณ:",
+        correctAnswer: "เฉลยที่ถูกต้อง:",
+        unansweredText: "ไม่ได้ตอบ",
+        retakeBtn: "ทำข้อสอบใหม่",
+        reviewStudyBtn: "อ่านเนื้อหาทบทวน",
+        questionsUnit: "ข้อ",
+        minutesShort: "นาที"
+      },
+      en: {
+        brand: "StudyHub",
+        lightMode: "Light",
+        darkMode: "Dark",
+        home: "Home",
+        selectSubjectTitle: "Select a Subject",
+        selectSubjectSub: "Choose a subject to review study materials or take a standardized mock test.",
+        subjectHistory: "History",
+        subjectHistoryDesc: "Development of Thailand in the Rattanakosin Era: Establishment, Politics & Governance, and Social Development.",
+        subjectBuddhism: "Buddhism",
+        subjectBuddhismDesc: "Core teachings, Buddhist history, and mock exams for Buddhism.",
+        subjectEconomics: "Economics",
+        subjectEconomicsDesc: "Fundamentals of economics, economic systems, and mock exams for Economics.",
+        statusReady: "Available",
+        statusUnderConstruct: "Under Construction",
+        enterSubject: "Open Subject →",
+        underConstructTitle: "Under Construction",
+        underConstructDesc: "Study materials and mock tests for this subject are currently being prepared. Please check back later.",
+        backToSubjects: "← Back to Subjects",
+        back: "← Back",
+        historyHubTitle: "History",
+        historyHubSub: "Choose whether to read the PDF study materials or take a mock test.",
+        modeStudyTitle: "Study Materials (PDF)",
+        modeStudyDesc: "Complete structured notes from all 3 PDF files: Establishment of Rattanakosin, Political Development, and Social Development.",
+        modeStudyAction: "Open Materials →",
+        modeMockTitle: "Mock Test",
+        modeMockDesc: "Standardized multiple-choice mock tests based on the PDFs. Choose an exam set (Gemini, Claude, ChatGPT).",
+        modeMockAction: "Select Mock Test →",
+        studyTitle: "History Study Materials",
+        studySub: "Structured content faithfully compiled from all 3 uploaded PDF chapters (Content in 100% Thai).",
+        searchPlaceholder: "Search Thai keywords e.g. ร.5, ศักดินา, 2475...",
+        noSearchResults: "No matching study sections found.",
+        practiceThisUnit: "Practice this chapter →",
+        sourceFileLabel: "Source PDF",
+        pdfPlaceholderTitle: "Original PDF Document",
+        pdfPlaceholderDesc: "Place your PDF file inside the pdfs/ folder on GitHub Pages, or choose a local PDF file to preview and download right here.",
+        pdfSelectLocalBtn: "Select PDF File",
+        pdfReplaceLocalBtn: "Replace PDF",
+        pdfDownloadBtn: "Download PDF",
+        pdfClearBtn: "Clear Preview",
+        pdfLoadedBadge: "File Attached",
+        pdfPathHint: "GitHub Pages file path:",
+        pdfDownloadNote: "Triggering download from the configured path (on GitHub Pages, place the PDF file in the pdfs/ folder matching the path above, or attach a local PDF to test).",
+        mockSelectTitle: "Select Mock Test Set",
+        mockSelectSub: "Choose an exam set for History (All exam questions are 100% in Thai).",
+        providerGeminiDesc: "30 standardized questions across all 3 chapters, with timed Exam Mode, instant Practice Mode, and detailed explanations.",
+        providerReserved: "Reserved (Blank)",
+        providerClaudeDesc: "Standardized exams by Claude covering all 3 chapters: 3 sets of 30 questions with detailed, slide-referenced explanations.",
+        claudeSetsTitle: "Claude Exam Sets",
+        claudeSetsSub: "Choose a set (each covers Units 1–3 · questions are 100% Thai)",
+        backToProviders: "← Back to Providers",
+        providerChatGPTDesc: "30 standardized questions across all 3 chapters, with short explanations. Use timed Exam Mode or instant Practice Mode.",
+        openExam: "Start / Configure →",
+        viewPlaceholder: "Open Page →",
+        reservedTitle: "Reserved Exam Page",
+        reservedDesc: "This mock test page is intentionally left blank for future questions. You can return to the menu or try the ready-to-use Gemini Mock Test.",
+        goToGemini: "Try Gemini Mock Test",
+        backToMockMenu: "← Back to Mock Test Sets",
+        setupTitle: "Configure Exam — Gemini Mock Test",
+        setupSub: "Standardized History exam grounded in the 3 uploaded PDFs (Questions are 100% Thai).",
+        scopeLabel: "Content Scope",
+        scopeAll: "All 3 Chapters",
+        scopeAllSub: "30 Questions (Units 1–3)",
+        scopeU1: "Unit 1: Establishment",
+        scopeU1Sub: "6 Questions",
+        scopeU2: "Unit 2: Politics",
+        scopeU2Sub: "13 Questions",
+        scopeU3: "Unit 3: Society",
+        scopeU3Sub: "11 Questions",
+        examModeLabel: "Test Mode",
+        modeExam: "Exam Mode",
+        modeExamSub: "Timed (1 min/question). Submit at the end for full scoring.",
+        modePractice: "Practice Mode",
+        modePracticeSub: "Untimed. Instant feedback & Thai explanation after each question.",
+        shuffleLabel: "Shuffle question order",
+        startExam: "Start Mock Test",
+        recentHistory: "Recent Attempts",
+        noHistory: "No completed attempts yet.",
+        clearHistory: "Clear",
+        questionOf: "Question",
+        answered: "Answered",
+        flagBtn: "Flag",
+        flaggedBtn: "Flagged",
+        exitBtn: "Exit",
+        prevBtn: "← Previous",
+        nextBtn: "Next →",
+        submitBtn: "Submit Exam",
+        paletteTitle: "Question Navigator",
+        legendCurrent: "Current",
+        legendAnswered: "Answered",
+        legendFlagged: "Flagged",
+        keyboardHint: "Shortcuts: 1–4 select choice • ← / → navigate",
+        thaiOnlyBadge: "Questions: 100% Thai",
+        correctFeedback: "Correct",
+        wrongFeedback: "Incorrect",
+        explanationLabel: "Explanation:",
+        submitModalTitle: "Submit your exam?",
+        submitModalAllDone: "You have answered all questions. Ready to submit and view your results?",
+        submitModalUnanswered: "You have {n} unanswered question(s). Submit anyway?",
+        exitModalTitle: "Exit Mock Test?",
+        exitModalMsg: "Your current progress in this attempt will not be saved. Are you sure you want to exit?",
+        cancel: "Cancel",
+        confirm: "Confirm",
+        resultTitle: "Mock Test Results",
+        scoreLabel: "Score",
+        percentLabel: "Percentage",
+        timeSpentLabel: "Time Spent",
+        statusLabel: "Result",
+        passText: "Passed (≥ 60%)",
+        failText: "Needs Review",
+        breakdownTitle: "Score Breakdown by Chapter",
+        reviewTitle: "Detailed Answer Review",
+        filterAll: "All",
+        filterWrong: "Incorrect",
+        filterCorrect: "Correct",
+        filterFlagged: "Flagged",
+        yourAnswer: "Your answer:",
+        correctAnswer: "Correct answer:",
+        unansweredText: "Unanswered",
+        retakeBtn: "Retake Exam",
+        reviewStudyBtn: "Review Study Materials",
+        questionsUnit: "Q",
+        minutesShort: "min"
+      }
+    };
+
+    // =========================================================================
+    // 2. STUDY MATERIALS — Extracted Faithfully from the 3 Uploaded PDFs
+    // =========================================================================
+    const STUDY_UNITS = [
+      {
+        id: 1,
+        shortTitle: "บทที่ 1 การสถาปนากรุงรัตนโกสินทร์",
+        fileName: "1. การสถาปนากรุงรัตนโกสินทร์.pdf",
+        pdfPath: "./pdfs/1. การสถาปนากรุงรัตนโกสินทร์.pdf", // วางไฟล์ PDF ในโฟลเดอร์ pdfs/ หรือแก้ path ที่นี่
+        pages: "13 หน้า",
+        sections: [
+          {
+            title: "1. การสถาปนากรุงรัตนโกสินทร์ (พ.ศ. 2325)",
+            pageRef: "หน้า 2–3",
+            bullets: [
+              "<strong>เหตุการณ์ปลายสมัยธนบุรี พ.ศ. 2325:</strong> เกิดจลาจลในกรุงธนบุรี ขณะนั้น <strong>สมเด็จเจ้าพระยามหากษัตริย์ศึก</strong> ยกทัพไปปราบเขมร จึงนำทัพกลับมายังกรุงธนบุรีเพื่อระงับการจลาจล",
+              "<strong>วันที่ 6 เมษายน พ.ศ. 2325:</strong> สมเด็จเจ้าพระยามหากษัตริย์ศึกได้ปราบดาภิเษกขึ้นเป็น <strong>ปฐมกษัตริย์แห่งราชวงศ์จักรี</strong> (พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช) ตามคำอัญเชิญของขุนนาง"
+            ]
+          },
+          {
+            title: "2. เหตุผลในการย้ายราชธานีจากกรุงธนบุรีมาฝั่งตะวันออก",
+            pageRef: "หน้า 4–6, 8–9",
+            bullets: [
+              "<strong>พระราชวังเดิมคับแคบ:</strong> กรุงธนบุรีมีวัดขนาบอยู่ 2 ข้าง คือ <strong>วัดแจ้ง (วัดอรุณราชวราราม)</strong> และ <strong>วัดท้ายตลาด (วัดโมลีโลกยาราม)</strong> ทำให้ขยายพระราชวังไม่ได้",
+              "<strong>ตั้งอยู่บนท้องคุ้งน้ำ:</strong> ที่ตั้งของกรุงธนบุรีถูกน้ำกัดเซาะตลิ่งพังทลาย ทำให้ยากต่อการก่อสร้างถาวรวัตถุ",
+              "<strong>เป็นเมืองอกแตก:</strong> มีตัวเมืองตั้งอยู่ทั้งสองฝั่งของแม่น้ำเจ้าพระยา จึงยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำ",
+              "<strong>ข้อดีของฝั่งตะวันออก (ตำบลบางกอก):</strong> เป็นท้องทุ่งโล่ง สามารถขยายเมืองได้ มีแม่น้ำไหลผ่านออกสู่ทะเลบริเวณอ่าวไทย เหมาะสมแก่การทำนา",
+              "<strong>การก่อสร้างสำคัญ:</strong> โปรดเกล้าฯ ให้สร้าง <strong>พระบรมมหาราชวังใหม่</strong> ที่ตำบลบางกอกฝั่งตรงข้ามพระราชวังเดิม โยกย้ายชุมชนชาวจีนที่ตำบลบางกอกไปยังบริเวณ <strong>สำเพ็ง</strong> และโปรดเกล้าฯ ให้สร้าง <strong>วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว)</strong> ในเขตพระบรมมหาราชวัง เพื่อประดิษฐาน <strong>พระพุทธมหามณีรัตนปฏิมากร</strong>"
+            ]
+          },
+          {
+            title: "3. แผนผังสำคัญของกรุงรัตนโกสินทร์ตอนต้น",
+            pageRef: "หน้า 7",
+            bullets: [
+              "สถานที่สำคัญ 14 แห่งในแผนผัง ได้แก่: นิวาสสถานเจ้าพระยาจักรี, วังเจ้านายและคุก, พระราชวังเดิม, สนามหลวง, ศาลหลวงและวัดเจ้านาย, วังเจ้านาย, บ้านเรือนเสนาบดี, ตึกดิน, กรมพระนครบาลและคุก, นิคมมลายู, บ้านเรือนข้าราชการและราษฎร, นิคมมอญ, นิคมญวน และนิคมจีน"
+            ]
+          },
+          {
+            title: "4. ปัจจัยที่มีผลต่อความมั่นคงและความเจริญรุ่งเรือง",
+            pageRef: "หน้า 10",
+            bullets: [
+              "มีที่ตั้งทางยุทธศาสตร์ที่เหมาะสม",
+              "มีความอุดมสมบูรณ์",
+              "เป็นศูนย์กลางการค้า",
+              "พระมหากษัตริย์ทรงพระปรีชาสามารถ ด้านการทำสงคราม",
+              "ประเทศเพื่อนบ้านมีปัญหาภายใน และต้องรับมือกับภัยคุกคามจากต่างชาติ"
+            ]
+          },
+          {
+            title: "5. พระมหากษัตริย์แห่งราชวงศ์จักรี (รัชกาลที่ 1–10)",
+            pageRef: "หน้า 11–13",
+            table: {
+              headers: ["รัชกาล", "พระนาม"],
+              rows: [
+                ["รัชกาลที่ 1", "พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช"],
+                ["รัชกาลที่ 2", "พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย"],
+                ["รัชกาลที่ 3", "พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว"],
+                ["รัชกาลที่ 4", "พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว"],
+                ["รัชกาลที่ 5", "พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว"],
+                ["รัชกาลที่ 6", "พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว"],
+                ["รัชกาลที่ 7", "พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว"],
+                ["รัชกาลที่ 8", "พระบาทสมเด็จพระปรเมนทรมหาอานันทมหิดล"],
+                ["รัชกาลที่ 9", "พระบาทสมเด็จพระบรมชนกาธิเบศรมหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร"],
+                ["รัชกาลที่ 10", "พระบาทสมเด็จพระวชิรเกล้าเจ้าอยู่หัว"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "บทที่ 2 พัฒนาการด้านการเมืองการปกครอง",
+        fileName: "2. พัฒนาการเมืองการปกครอง.pdf",
+        pdfPath: "./pdfs/2. พัฒนาการเมืองการปกครอง.pdf", // วางไฟล์ PDF ในโฟลเดอร์ pdfs/ หรือแก้ path ที่นี่
+        pages: "68 หน้า",
+        sections: [
+          {
+            title: "1. การแบ่งช่วงเวลาพัฒนาการด้านการเมืองการปกครอง",
+            pageRef: "หน้า 2",
+            bullets: [
+              "<strong>สมัยรัตนโกสินทร์ตอนต้น:</strong> พ.ศ. 2325–2394",
+              "<strong>สมัยปรับปรุงประเทศให้ทันสมัย:</strong> พ.ศ. 2394–2475",
+              "<strong>สมัยประชาธิปไตย:</strong> พ.ศ. 2475–ปัจจุบัน"
+            ]
+          },
+          {
+            title: "2. สมัยรัตนโกสินทร์ตอนต้น (ร.1–ร.3): โครงสร้างการปกครองและกฎหมาย",
+            pageRef: "หน้า 3–10",
+            bullets: [
+              "<strong>รูปแบบ:</strong> ยึดแบบอย่างจากสมัยอยุธยา พระมหากษัตริย์ทรงมีอำนาจสูงสุดและเด็ดขาด แบ่งการปกครองพระราชอาณาจักรเป็น 3 ส่วน คือ ราชธานี หัวเมือง และประเทศราช",
+              "<strong>อัครมหาเสนาบดี 2 ตำแหน่ง:</strong> <strong>สมุหพระกลาโหม</strong> (ดูแลการทหารและพลเรือนฝ่ายใต้) และ <strong>สมุหนายก</strong> (ดูแลการทหารและพลเรือนฝ่ายเหนือ)",
+              "<strong>หัวเมือง 3 ระดับ:</strong> หัวเมืองชั้นใน (ชั้นจัตวา ควบคุมใกล้ชิดจากราชธานี), หัวเมืองชั้นนอก (แบ่งเป็นเมืองตรี โท เอก ตามขนาดและความสำคัญ), หัวเมืองประเทศราช (หัวเมืองต่างชาติตามแนวชายแดน อิสระในการปกครอง แต่ต้องปฏิบัติตามนโยบายเมืองหลวงและถวายเครื่องราชบรรณาการ <strong>3 ปีต่อครั้ง</strong>)",
+              "<strong>กฎหมายสมัย ร.1:</strong> ชำระกฎหมายตั้งแต่สมัยอยุธยา เรียกว่า <strong>กฎหมายตราสามดวง</strong> คัดลอกไว้ 3 ฉบับ ประทับตรา <strong>พระราชสีห์</strong> (สมุหนายก), <strong>พระคชสีห์</strong> (สมุหพระกลาโหม), และ <strong>บัวแก้ว</strong> (กรมท่าโกษาธิบดี)",
+              "<strong>กฎหมายสมัย ร.2:</strong> ประกาศใช้พระราชกำหนดสักเลก และ พ.ร.บ.ห้ามสูบฝิ่นและซื้อขายฝิ่น (ผู้ฝ่าฝืนถูกโบยตี ยึดทรัพย์ นำไปเป็นตะพุ่นหญ้าช้าง)",
+              "<strong>กฎหมายสมัย ร.3:</strong> ประกาศใช้ <strong>กฎหมายลักษณะโจรห้าเส้น</strong> กำหนดให้ราษฎรที่อยู่ในระยะไม่เกิน 5 เส้นจากเหตุการณ์โจรปล้น ต้องช่วยเจ้าหน้าที่จับโจร มิฉะนั้นมีความผิด"
+            ],
+            table: {
+              headers: ["จตุสดมภ์ (4 กรม)", "หน้าที่ความรับผิดชอบ"],
+              rows: [
+                ["กรมเมือง (นครบาล)", "ดูแลรักษาความสงบเรียบร้อยในพระนคร"],
+                ["กรมวัง", "ดูแลพระราชวัง พระราชพิธี และคดีความ"],
+                ["กรมคลัง", "ดูแลภาษี การค้าขาย การใช้จ่าย และติดต่อต่างประเทศ"],
+                ["กรมนา", "ตรวจตรา ส่งเสริมการทำนา และเก็บภาษีข้าว"]
+              ]
+            }
+          },
+          {
+            title: "3. สมัยปรับปรุงประเทศให้ทันสมัย (ร.4–ร.7): การปฏิรูปการปกครอง",
+            pageRef: "หน้า 11–30",
+            bullets: [
+              "<strong>รัชกาลที่ 4:</strong> รูปแบบการปกครองยังเหมือนสมัย ร.1–3 (มีอัครมหาเสนาบดี 2 ตำแหน่ง และจตุสดมภ์ 4 ตำแหน่ง)",
+              "<strong>รัชกาลที่ 5 (ช่วงต้น):</strong> ขุนนางตระกูลบุนนาคมีอำนาจสูง ภายใต้สมเด็จเจ้าพระยาบรมมหาศรีสุริยวงศ์ (ช่วง บุนนาค) ผู้สำเร็จราชการแผ่นดิน ต่อมาเมื่อมีพระชนมายุ 21 พรรษา ทรงตั้งสภา 2 สภาแบบตะวันตก ได้แก่ <strong>สภาที่ปรึกษาราชการแผ่นดิน (Council of State)</strong> (ขุนนางชั้นพระยา ไม่ใช่เชื้อพระวงศ์ ถวายคำปรึกษาเรื่องกฎหมาย) และ <strong>สภาที่ปรึกษาในพระองค์ (Privy Council)</strong> (ดูแลทุกข์สุขราษฎรและกราบทูลเรื่องที่ทรงปรึกษา)",
+              "<strong>การปฏิรูป พ.ศ. 2435 (ร.5):</strong> ยุบสมุหพระกลาโหมและสมุหนายก เปลี่ยนจตุสดมภ์เป็น <strong>ระบบกระทรวง 12 กระทรวง</strong> (มหาดไทย, กลาโหม, เมือง/นครบาล, วัง, พระคลังมหาสมบัติ, เกษตราธิการ, การต่างประเทศ, ยุติธรรม, โยธาธิการ, ธรรมการ, มุรธาธร, ยุทธนาธิการ)",
+              "<strong>ส่วนภูมิภาคและท้องถิ่น (ร.5):</strong> ยกเลิกแบบหัวเมืองเป็น <strong>แบบเทศาภิบาล</strong> (รวมเมืองเป็นมณฑล ขึ้นตรงกระทรวงมหาดไทย แบ่งย่อยเป็น เมือง อำเภอ ตำบล หมู่บ้าน) และตั้ง <strong>สุขาภิบาลกรุงเทพฯ</strong> ขยายไปหัวเมืองแห่งแรกที่ <strong>สุขาภิบาลท่าฉลอม จ.สมุทรสาคร</strong>",
+              "<strong>รัชกาลที่ 6:</strong> ตั้งกระทรวงทหารเรือและกระทรวงมุรธาธิการ, ยุบรวมกระทรวงนครบาลเข้ากับมหาดไทย, เปลี่ยนกระทรวงโยธาธิการเป็น <strong>กระทรวงคมนาคม</strong>; ส่วนภูมิภาครวมมณฑลตั้งขึ้นเป็น <strong>ภาค</strong> และตั้งตำแหน่ง <strong>อุปราช</strong> บังคับบัญชา",
+              "<strong>รัชกาลที่ 7:</strong> แต่งตั้ง 3 สภา คือ <strong>อภิรัฐมนตรีสภา</strong> (พระบรมวงศานุวงศ์ชั้นผู้ใหญ่), <strong>องคมนตรีสภา</strong> (พระบรมวงศานุวงศ์ ขุนนาง ผู้ทรงคุณวุฒิ), และ <strong>เสนาบดีสภา</strong> (เสนาบดีกระทรวงต่างๆ โดยมีพระมหากษัตริย์ทรงเป็นประธาน)"
+            ]
+          },
+          {
+            title: "4. การปฏิรูปกระบวนการยุติธรรม ทหาร ตำรวจ และการเรียกร้องประชาธิปไตย",
+            pageRef: "หน้า 31–39",
+            bullets: [
+              "<strong>ยุติธรรมและกฎหมาย:</strong> ร.5 ตั้งโรงเรียนกฎหมาย ประกาศใช้ <strong>กฎหมายลักษณะอาญา ร.ศ. 127</strong> (กฎหมายแบบใหม่และทันสมัยที่สุดฉบับแรกของไทย) ตั้งกระทรวงยุติธรรม และตราพระธรรมนูญศาลยุติธรรม (ศาลฎีกา ศาลสถิตยุติธรรมกรุงเทพฯ ศาลหัวเมือง); ร.6 ร่างประมวลกฎหมายแพ่งและพาณิชย์ต่อจาก ร.5 และตั้งกรมร่างกฎหมาย",
+              "<strong>กิจการทหารและตำรวจ:</strong> ร.4 ฝึกทหารแบบตะวันตก (ครูฝึกอังกฤษ) ตั้งตำรวจพระนครบาล (ครูฝึกยุโรปและมลายู); ร.5 ยกฐานะกรมยุทธนาการเป็นกระทรวงกลาโหม ตั้งโรงเรียนนายร้อยตำรวจภูธรที่ จ.นครราชสีมา; ร.6 แยกเป็นกระทรวงทหารเรือ เริ่มใช้เครื่องบิน สร้างสนามบินดอนเมือง ตั้งกองบินสังกัดกองทัพบก (ต่อมาเป็นกรมอากาศยาน)",
+              "<strong>การเรียกร้องประชาธิปไตย:</strong> (1) ร.5 <strong>กลุ่มก้าวหน้า ร.ศ. 103</strong> (คณะทูตไทย ณ กรุงลอนดอนและปารีส) ถวายความเห็นให้มีรัฐธรรมนูญเป็นครั้งแรก, (2) ร.6 <strong>กบฏ ร.ศ. 130</strong> (นายทหารหนุ่ม คบคิดยึดอำนาจแต่แผนรั่ว ภายหลังได้รับพระราชทานอภัยโทษ), (3) ร.7 ทรงมีพระราชดำริจะพระราชทานรัฐธรรมนูญฉลองกรุงครบ 150 ปี (พ.ศ. 2475) ให้ร่างไว้ 2 ฉบับ (ฉบับแรก ดร.ฟรานซิส บี. แซร์, ฉบับที่ 2 พระยาศรีวิสารวาจา และนายเรย์มอนด์ บี. สตีเวนส์)"
+            ]
+          },
+          {
+            title: "5. การเปลี่ยนแปลงการปกครอง พ.ศ. 2475 และวิกฤตการณ์ทางการเมือง",
+            pageRef: "หน้า 40–54",
+            bullets: [
+              "<strong>สาเหตุ พ.ศ. 2475:</strong> (1) เศรษฐกิจตกต่ำหลังสงครามโลกครั้งที่ 1 ข้าวราคาตก รายจ่ายเกินรายได้ ร.7 ตัดทอนรายจ่ายและปลดข้าราชการ, (2) แนวคิดประชาธิปไตยจากตะวันตกของนักเรียนนอกตั้งแต่สมัย ร.5, (3) อิทธิพลสื่อมวลชน (หนังสือพิมพ์วิจารณ์รัฐบาล)",
+              "<strong>24 มิถุนายน พ.ศ. 2475:</strong> นายปรีดี พนมยงค์ และ ร.ท.แปลก ขีตตะสังคะ ริเริ่มตั้ง <strong>คณะราษฎร</strong> (พ.อ.พระยาพหลพลพยุหเสนา หัวหน้าฝ่ายทหาร, หลวงประดิษฐ์มนูธรรม หัวหน้าฝ่ายพลเรือน) อ่านประกาศที่ลานพระบรมรูปทรงม้าขณะ ร.7 ประทับที่พระราชวังไกลกังวล พร้อมแถลง <strong>หลัก 6 ประการ</strong> (เอกราช, ความปลอดภัย, เศรษฐกิจ, เสมอภาค, เสรีภาพ, การศึกษา)",
+              "<strong>รัฐธรรมนูญ:</strong> 27 มิถุนายน พ.ศ. 2475 ประกาศใช้ พ.ร.บ.ธรรมนูญการปกครองแผ่นดินสยามชั่วคราว (ฉบับแรก) โดยมี <strong>พระยามโนปกรณ์นิติธาดา</strong> เป็นนายกรัฐมนตรีคนแรก; <strong>10 ธันวาคม พ.ศ. 2475</strong> ร.7 พระราชทานรัฐธรรมนูญ ณ พระที่นั่งอนันตสมาคม (วันรัฐธรรมนูญ)",
+              "<strong>วิกฤตการณ์หลัง พ.ศ. 2475:</strong> ความขัดแย้งเรื่องเค้าโครงการเศรษฐกิจ (ร่างโดยหลวงประดิษฐ์มนูธรรม) นำไปสู่ <strong>กบฏบวรเดช พ.ศ. 2476</strong>; ต่อมา ร.7 ทรงสละราชสมบัติขณะรักษาพระเนตรที่อังกฤษ และเชิญ ร.8 ขึ้นครองราชย์; ต่อมา พ.อ.หลวงพิบูลสงคราม เป็นนายกฯ ใช้นโยบายชาตินิยม รัฐนิยม 12 ประการ และนำประเทศเข้าสู่สงครามโลกครั้งที่ 2"
+            ]
+          },
+          {
+            title: "6. การเมืองไทยหลังสงครามโลกครั้งที่ 2 (พ.ศ. 2488–2553)",
+            pageRef: "หน้า 55–68",
+            bullets: [
+              "<strong>สงครามโลกครั้งที่ 2 และเสรีไทย:</strong> รัฐบาลไทยเข้าร่วมฝ่ายอักษะกับญี่ปุ่น แต่คนไทยตั้ง <strong>ขบวนการเสรีไทย</strong> ต่อต้านญี่ปุ่น ทำให้หลังสงครามยุติ ไทยรอดพ้นจากสถานะประเทศผู้แพ้สงคราม",
+              "<strong>14 ตุลาคม พ.ศ. 2516 (วันมหาวิปโยค):</strong> เกิดในสมัย จอมพลถนอม กิตติขจร (เผด็จการทหาร ยกเลิกรัฐธรรมนูญ 2511) ประชาชนประท้วง สงบลงด้วยพระมหากรุณาธิคุณ ร.9 จอมพลถนอมและจอมพลประภาสลาออก ก่อให้เกิดการมีส่วนร่วมของมวลชนครั้งแรก",
+              "<strong>6 ตุลาคม พ.ศ. 2519:</strong> ประท้วงการกลับมาของจอมพลถนอมและจอมพลประภาส ที่ ม.ธรรมศาสตร์ ถูกกล่าวหาเป็นคอมมิวนิสต์ เกิดการบุกปราบปราม คณะปฏิรูปการปกครองแผ่นดินแต่งตั้ง <strong>นายธานินทร์ กรัยวิเชียร</strong> เป็นนายกฯ นักศึกษาหนีเข้าป่าไปร่วมพรรคคอมมิวนิสต์แห่งประเทศไทย (ต่อมาพรรคสลายสมัยรัฐบาล พล.อ.เปรม ติณสูลานนท์)",
+              "<strong>พ.ศ. 2534–2535 (พฤษภาทมิฬ):</strong> พ.ศ. 2534 รสช. รัฐประหาร ตั้งนายอานันท์ ปันยารชุน เป็นนายกฯ หลังเลือกตั้ง พล.อ.สุจินดา คราประยูร เป็นนายกฯ เกิดการชุมนุมที่ท้องสนามหลวงและปราบปรามในเหตุการณ์ <strong>พฤษภาทมิฬ พ.ศ. 2535</strong> สงบลงด้วยพระบารมี ร.9 พล.อ.สุจินดาลาออก นายอานันท์ ปันยารชุน กลับมาเป็นนายกฯ",
+              "<strong>19 กันยายน พ.ศ. 2549:</strong> รัฐประหารโดย คปค. นำโดย พล.อ.สนธิ บุญยรัตกลิน มี <strong>พล.อ.สุรยุทธ์ จุลานนท์</strong> เป็นนายกรัฐมนตรี"
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "บทที่ 3 พัฒนาการด้านสังคม",
+        fileName: "3. พัฒนาการด้านสังคม.pdf",
+        pdfPath: "./pdfs/3. พัฒนาการด้านสังคม.pdf", // วางไฟล์ PDF ในโฟลเดอร์ pdfs/ หรือแก้ path ที่นี่
+        pages: "46 หน้า",
+        sections: [
+          {
+            title: "1. สังคมไทยสมัยรัตนโกสินทร์ตอนต้น: ระบบศักดินาและชนชั้น",
+            pageRef: "หน้า 2–4",
+            bullets: [
+              "<strong>ระบบศักดินา:</strong> กำหนดฐานะของคนในสังคมโดยใช้จำนวนที่นาเป็นเครื่องวัด จำนวนไพร่ที่ครอบครอง หลักเกณฑ์ปรับไหม และลำดับเข้าเฝ้า",
+              "<strong>แบ่งกลุ่มคนเป็น 5 ชนชั้น:</strong> (1) <strong>พระมหากษัตริย์</strong> (สมมติเทพสูงสุด), (2) <strong>เจ้านาย</strong> (เจ้าฟ้า พระองค์เจ้า หม่อมเจ้า), (3) <strong>ขุนนาง</strong> (ข้าราชการที่แต่งตั้ง), (4) <strong>ไพร่</strong> (ราษฎรทั่วไป แบ่งเป็น ไพร่หลวงกับไพร่สม), (5) <strong>ทาส</strong> (กรรมสิทธิ์ของนายทาสหรือนายเงิน)",
+              "<strong>การแบ่งกลุ่มกว้างๆ:</strong> ชนชั้นปกครอง (กษัตริย์ เจ้านาย ขุนนาง), ชนชั้นใต้ปกครอง (ไพร่ ทาส) และ <strong>ชนชั้นพิเศษที่ไม่จัดเป็นชนชั้นใด</strong> คือ <strong>พระสงฆ์</strong>"
+            ]
+          },
+          {
+            title: "2. พระพุทธศาสนา วัดวาอาราม และการศึกษาสมัยรัตนโกสินทร์ตอนต้น",
+            pageRef: "หน้า 5–17",
+            bullets: [
+              "<strong>การทำนุบำรุงศาสนา:</strong> ร.1 สังคายนาพระไตรปิฎกที่วัดมหาธาตุ จารลงใบลานปิดทอง เรียกว่า <strong>พระไตรปิฎกฉบับทองใหญ่</strong> และออกกฎหมายสงฆ์; ร.2 ส่งสมณทูตไปลังกานำหน่อพระศรีมหาโพธิ์มา 6 ต้น; ร.3 จับสึกพระที่ผิดธรรมวินัย ส่งพระไปยืมพระไตรปิฎกลังกา 2 ครั้ง (พ.ศ. 2385, 2387) และ <strong>สมเด็จเจ้าฟ้ามงกุฎ (ร.4)</strong> ทรงตั้งคณะสงฆ์ฝ่าย <strong>ธรรมยุติกนิกาย</strong>",
+              "<strong>วัดสำคัญ:</strong> วัดพระแก้ว (ประดิษฐานพระแก้วมรกต), วัดสุทัศนเทพวราราม (ร.1 สร้างประดิษฐานพระศรีศากยมุนีจากสุโขทัย), <strong>วัดโพธิ์/วัดพระเชตุพนฯ</strong> (ร.3 จารึกตำราแพทย์แผนโบราณบนแผ่นหินอ่อน เสมือนมหาวิทยาลัยแห่งแรกของไทย), วัดอรุณฯ/วัดแจ้ง (เคยประดิษฐานพระแก้วมรกตก่อนย้ายมาวัดพระแก้ว), วัดมหาธาตุฯ (อยู่ระหว่างพระบรมมหาราชวังกับพระราชวังบวร), วัดสระเกศ (ร.3 สร้างพระปรางค์ไม่เสร็จ ร.4 เปลี่ยนเป็นภูเขาเจดีย์ เรียกว่า <strong>พระบรมบรรพต</strong> เสร็จสมัย ร.5)",
+              "<strong>แหล่งการศึกษา 3 แห่ง:</strong> <strong>วัง</strong> (ขุนนางส่งบุตรชายเป็นมหาดเล็ก หญิงเรียนการเรือนเย็บปักถักร้อย), <strong>วัด</strong> (สามัญชนฝากบุตรชายกับพระสงฆ์ เรียนอ่านเขียน จารีต งานฝีมือ), <strong>บ้าน</strong> (ผู้หญิงฝึกมารยาท งานบ้าน และวิชาชีพทำนา ทำไร่ หัตถกรรม)"
+            ]
+          },
+          {
+            title: "3. สมัยปรับปรุงประเทศให้ทันสมัย: การเลิกระบบไพร่และการเลิกทาส (ร.5)",
+            pageRef: "หน้า 18–28",
+            table: {
+              headers: ["ปี พ.ศ.", "เหตุการณ์สำคัญในการเลิกระบบไพร่และเลิกทาส"],
+              rows: [
+                ["พ.ศ. 2417", "ตรา พ.ร.บ.พิกัดกระเษียรอายุลูกทาสลูกไทย จ.ศ. 1236 (ลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 ค่าตัวลดลงเรื่อยๆ อายุครบ 21 ปีเป็นอิสระ ห้ามขายตัวเป็นทาสอีก)"],
+                ["พ.ศ. 2420", "ร.5 สละทรัพย์ส่วนพระองค์ซื้อทาสที่อยู่กับนายครบ 25 ปี ปล่อยเป็นอิสระฉลองพระชันษาครบ 2 รอบ"],
+                ["พ.ศ. 2423", "ตั้งกรมทหารหน้า รับสมัครไพร่ที่นายตายเข้ารับราชการเป็นทหารสมัคร"],
+                ["พ.ศ. 2431", "ประกาศใช้ พ.ร.บ.ทหาร (ทหารบกและเรือ พลทหารสมัครรับราชการ 10 ปีจึงเกษียณ)"],
+                ["พ.ศ. 2439 / 2442", "ลดเงินค่าราชการไพร่หลวง (2439) และสำรวจสำมะโนไพร่ มอบหมายบัญชีไพร่แก่นายอำเภอและกำนัน (2442)"],
+                ["พ.ศ. 2443 / 2447", "ลดค่าตัวทาสเชลยมณฑลตะวันตกเฉียงเหนือ อายุครบ 60 ปีพ้นทาส (2443); ทาสมณฑลบูรพาลดค่าตัวเดือนละ 4 บาท (2447)"],
+                ["พ.ศ. 2448", "ตรา พ.ร.บ.ลักษณะเกณฑ์ทหาร (ชายอายุ 18 ปี กองเกิน 2 ปี ประจำการ 2 ปี) ยกเลิกระบบไพร่สิ้นเชิง และตรา พ.ร.บ.ทาส ร.ศ. 124 (ลูกทาสทุกคนเป็นไท ทาสอื่นลดค่าตัวเดือนละ 4 บาท ห้ามค้าทาส)"]
+              ]
+            }
+          },
+          {
+            title: "4. สาธารณูปโภค พระศาสนา และการศึกษาสมัยปรับปรุงประเทศ (ร.4–ร.6)",
+            pageRef: "หน้า 29–37",
+            bullets: [
+              "<strong>สาธารณูปโภค:</strong> ร.4 ขุดคลองผดุงกรุงเกษม สร้างถนนแบบตะวันตกสายแรกคือ <strong>ถนนเจริญกรุง</strong> (และพระราม 4 สีลม บำรุงเมือง เฟื่องนคร) เริ่มประปาในวัง; ร.5 สร้างถนน สะพาน ทางรถไฟ ไปรษณีย์ โทรเลข โทรศัพท์; ร.6 สร้าง <strong>สะพานพระราม 6 เขื่อนพระราม 6</strong> และตั้ง <strong>โรงพยาบาลจุฬาลงกรณ์</strong>",
+              "<strong>พระศาสนา:</strong> ร.4 อุปถัมภ์ทั้งธรรมยุตและมหานิกายเสมอกัน; ร.5 สร้างวัดราชบพิธฯ ตรา พ.ร.บ.ลักษณะปกครองคณะสงฆ์ ร.ศ. 121 จัดพิมพ์พระไตรปิฎกฉบับพิมพ์ครั้งแรก ตั้งมหาจุฬาลงกรณราชวิทยาลัยและมหามกุฏราชวิทยาลัย; ร.6 เปลี่ยนสอบไล่พระปริยัติธรรมจากแปลปากเปล่าเป็น <strong>สอบข้อเขียน</strong>",
+              "<strong>การศึกษา:</strong> ร.4 ชวนมิชชันนารีอเมริกันและจ้าง <strong>นางแอนนา เลียวโนเวนส์</strong> สอนในวัง; ร.5 ตั้ง รร.สอนภาษาอังกฤษเจ้านาย, รร.พระตำหนักสวนกุหลาบ, <strong>โรงเรียนราษฎรแห่งแรก (รร.วัดมหรรณพาราม)</strong>, และตั้งทุนเล่าเรียนหลวง <strong>(คิงสกอลาร์ชิป)</strong> ส่งไปเรียนต่างประเทศปีละ 2 คน; ร.6 ยกฐานะ รร.ข้าราชการพลเรือนเป็น <strong>จุฬาลงกรณ์มหาวิทยาลัย</strong> และประกาศ <strong>พ.ร.บ.ประถมศึกษา</strong> (เด็กอายุ 7–8 ปี ต้องเข้าเรียน)"
+            ]
+          },
+          {
+            title: "5. สังคมไทยสมัยประชาธิปไตย (พ.ศ. 2475–ปัจจุบัน)",
+            pageRef: "หน้า 38–46",
+            bullets: [
+              "<strong>โครงสร้างสังคมใหม่:</strong> สถาบันพระมหากษัตริย์เป็นองค์ประมุขภายใต้รัฐธรรมนูญ ข้าราชการและราษฎรปฏิบัติตามกฎหมายอย่างเสมอภาค ราษฎรมีสิทธิเสรีภาพและสิทธิเข้ารับราชการ",
+              "<strong>สมัยจอมพล ป. พิบูลสงคราม (รัฐนิยม 12 ฉบับ):</strong> เปลี่ยนชื่อประเทศจาก <strong>สยามเป็นไทย</strong>, เปลี่ยนวันขึ้นปีใหม่จาก 1 เมษายน เป็น <strong>1 มกราคม</strong>, เปลี่ยนเนื้อร้องเพลงชาติและเพลงสรรเสริญพระบารมี, กำหนดวันชาติใหม่ 24 มิถุนายน, เลิกนุ่งโจงกระเบน/โสร่ง หันมาสวมกางเกงขายาว กระโปรง สวมหมวก, เลิกกินหมากพลู, เลิกกินข้าวด้วยมือใช้ช้อนส้อม, และใช้ลัทธิผู้นำ (ประดับรูปจอมพล ป. ทุกบ้าน)",
+              "<strong>นโยบายพัฒนาเศรษฐกิจและสังคมต่อต้านภัยคอมมิวนิสต์:</strong> ฟื้นฟูสถาบันกษัตริย์ (สมัยจอมพลสฤษดิ์ ธนะรัชต์), ขยายโรงเรียนประถม-มัธยม, เปลี่ยนแรงงานเกษตรสู่อุตสาหกรรม, ผูกพันกับสหรัฐอเมริกาใช้แผนเศรษฐกิจทุนนิยม และเกิด <strong>ชนชั้นกลาง</strong> หลัง WW2 (นักธุรกิจ พ่อค้า นักการเงินการธนาคาร)",
+              "<strong>ศาสนาและการศึกษาสมัยประชาธิปไตย:</strong> ให้เสรีภาพทางศาสนาและอุปถัมภ์เท่าเทียมกัน; ขยายการศึกษาภาคบังคับ เพิ่มงบประมาณ แยกระดับเป็น สามัญศึกษา อาชีวศึกษา อุดมศึกษา พลศึกษา และการศึกษาผู้ใหญ่ ช่วยเลื่อนฐานะทางสังคม"
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. GEMINI MOCK TEST BANK — 30 Standard Thai Questions from the 3 PDFs
+    // =========================================================================
+    const QUESTIONS = [
+      // --- UNIT 1: การสถาปนากรุงรัตนโกสินทร์ (6 ข้อ) ---
+      {
+        id: 1,
+        unit: 1,
+        q: "สมเด็จเจ้าพระยามหากษัตริย์ศึกทรงปราบดาภิเษกขึ้นเป็นปฐมกษัตริย์แห่งราชวงศ์จักรี และสถาปนากรุงรัตนโกสินทร์ตรงกับวันใด?",
+        choices: [
+          "วันที่ 6 เมษายน พ.ศ. 2325",
+          "วันที่ 21 เมษายน พ.ศ. 2325",
+          "วันที่ 6 เมษายน พ.ศ. 2324",
+          "วันที่ 24 มิถุนายน พ.ศ. 2325"
+        ],
+        answer: 0,
+        explanation: "ในวันที่ 6 เมษายน พ.ศ. 2325 สมเด็จเจ้าพระยามหากษัตริย์ศึกได้ปราบดาภิเษกขึ้นเป็นปฐมกษัตริย์แห่งราชวงศ์จักรี ตามคำอัญเชิญของขุนนาง หลังจากนำทัพกลับจากเขมรมาระงับการจลาจลในกรุงธนบุรี (บทที่ 1 หน้า 2–3)"
+      },
+      {
+        id: 2,
+        unit: 1,
+        q: "เหตุใดพระราชวังเดิมในกรุงธนบุรีจึงมีพื้นที่คับแคบและไม่สามารถขยายอาณาเขตได้?",
+        choices: [
+          "มีคลองขุดล้อมรอบทั้ง 4 ด้าน",
+          "มีวัดขนาบอยู่ 2 ข้าง คือ วัดแจ้ง และวัดท้ายตลาด",
+          "มีชุมชนชาวจีนตั้งถิ่นฐานหนาแน่นติดกำแพงวัง",
+          "ตั้งอยู่ติดกับป้อมปราการและคุกหลวง"
+        ],
+        answer: 1,
+        explanation: "พระราชวังเดิมที่กรุงธนบุรีคับแคบเนื่องจากมีวัดขนาบอยู่ 2 ข้าง คือ วัดแจ้ง (วัดอรุณราชวราราม) และวัดท้ายตลาด (วัดโมลีโลกยาราม) (บทที่ 1 หน้า 4)"
+      },
+      {
+        id: 3,
+        unit: 1,
+        q: "ข้อใดอธิบายลักษณะ 'เมืองอกแตก' ของกรุงธนบุรี ซึ่งเป็นเหตุผลหนึ่งในการย้ายราชธานีได้ถูกต้องที่สุด?",
+        choices: [
+          "เมืองถูกน้ำกัดเซาะจนดินทรุดตัวเป็นร่องลึก",
+          "เมืองถูกแบ่งการปกครองออกเป็น 2 ฝ่ายระหว่างขุนนาง",
+          "ตัวเมืองตั้งอยู่ทั้งสองฝั่งของแม่น้ำ ทำให้ยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำ",
+          "ตัวเมืองอยู่ไกลจากอ่าวไทย ทำให้ไม่สามารถติดต่อค้าขายได้สะดวก"
+        ],
+        answer: 2,
+        explanation: "กรุงธนบุรีเป็นเมืองอกแตก มีตัวเมืองตั้งอยู่ทั้งสองฝั่งของแม่น้ำ จึงยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำได้ นอกจากนี้ยังตั้งอยู่บนท้องคุ้งน้ำที่ถูกน้ำกัดเซาะตลิ่งพังทลาย (บทที่ 1 หน้า 5–6)"
+      },
+      {
+        id: 4,
+        unit: 1,
+        q: "เมื่อพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราชโปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก ได้โปรดเกล้าฯ ให้โยกย้ายชุมชนชาวจีนที่เคยอาศัยอยู่เดิมไปยังบริเวณใด?",
+        choices: [
+          "บริเวณคลองบางกอกน้อย",
+          "บริเวณตลาดพลู",
+          "บริเวณสำเพ็ง",
+          "บริเวณบางลำพู"
+        ],
+        answer: 2,
+        explanation: "ทรงโปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอกฝั่งตรงข้ามพระราชวังเดิม และโยกย้ายชุมชนชาวจีนที่อยู่ในตำบลบางกอกขณะนั้นไปยังบริเวณสำเพ็ง (บทที่ 1 หน้า 8)"
+      },
+      {
+        id: 5,
+        unit: 1,
+        q: "รัชกาลที่ 1 โปรดเกล้าฯ ให้สร้างวัดใดขึ้นภายในเขตพระบรมมหาราชวัง เพื่อประดิษฐานพระพุทธมหามณีรัตนปฏิมากร?",
+        choices: [
+          "วัดพระเชตุพนวิมลมังคลาราม",
+          "วัดสุทัศนเทพวราราม",
+          "วัดมหาธาตุยุวราชรังสฤษฎิ์",
+          "วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว)"
+        ],
+        answer: 3,
+        explanation: "รัชกาลที่ 1 โปรดเกล้าฯ ให้สร้างวัดพระศรีรัตนศาสดาราม หรือวัดพระแก้ว ในเขตพระบรมมหาราชวัง เพื่อประดิษฐานพระพุทธมหามณีรัตนปฏิมากร (พระแก้วมรกต) (บทที่ 1 หน้า 9)"
+      },
+      {
+        id: 6,
+        unit: 1,
+        q: "ข้อใด *ไม่ใช่* ปัจจัยที่มีผลต่อความมั่นคงและความเจริญรุ่งเรืองของกรุงรัตนโกสินทร์ตามเนื้อหาที่เรียน?",
+        choices: [
+          "มีที่ตั้งทางยุทธศาสตร์ที่เหมาะสมและมีความอุดมสมบูรณ์",
+          "เป็นศูนย์กลางการค้าและพระมหากษัตริย์ทรงพระปรีชาสามารถด้านการสงคราม",
+          "ประเทศเพื่อนบ้านมีปัญหาภายในและต้องรับมือกับภัยคุกคามจากต่างชาติ",
+          "ได้รับการสนับสนุนด้านกำลังทหารจากชาติตะวันตกตั้งแต่ต้นรัชกาลที่ 1"
+        ],
+        answer: 3,
+        explanation: "ปัจจัย 5 ประการในบทเรียน ได้แก่ 1) ที่ตั้งทางยุทธศาสตร์เหมาะสม 2) มีความอุดมสมบูรณ์ 3) เป็นศูนย์กลางการค้า 4) พระมหากษัตริย์ทรงพระปรีชาสามารถด้านการสงคราม และ 5) ประเทศเพื่อนบ้านมีปัญหาภายในและต้องรับมือภัยคุกคามจากต่างชาติ (บทที่ 1 หน้า 10)"
+      },
+
+      // --- UNIT 2: พัฒนาการด้านการเมืองการปกครอง (13 ข้อ) ---
+      {
+        id: 7,
+        unit: 2,
+        q: "ในการปกครองราชธานีสมัยรัตนโกสินทร์ตอนต้น อัครมหาเสนาบดีทั้ง 2 ตำแหน่งแบ่งหน้าที่ความรับผิดชอบกันอย่างไร?",
+        choices: [
+          "สมุหพระกลาโหมดูแลทหาร-พลเรือนฝ่ายใต้ / สมุหนายกดูแลทหาร-พลเรือนฝ่ายเหนือ",
+          "สมุหพระกลาโหมดูแลฝ่ายพลเรือนทั่วประเทศ / สมุหนายกดูแลฝ่ายทหารทั่วประเทศ",
+          "สมุหพระกลาโหมดูแลหัวเมืองชั้นใน / สมุหนายกดูแลหัวเมืองประเทศราช",
+          "สมุหพระกลาโหมดูแลการค้าต่างประเทศ / สมุหนายกดูแลความสงบในพระนคร"
+        ],
+        answer: 0,
+        explanation: "ในสมัยรัตนโกสินทร์ตอนต้น สมุหพระกลาโหมมีหน้าที่ดูแลการทหารและพลเรือนฝ่ายใต้ ส่วนสมุหนายกดูแลการทหารและพลเรือนฝ่ายเหนือ (บทที่ 2 หน้า 4)"
+      },
+      {
+        id: 8,
+        unit: 2,
+        q: "ในระบบจตุสดมภ์ กรมใดมีหน้าที่ดูแลภาษี การค้าขาย การใช้จ่าย และติดต่อต่างประเทศ?",
+        choices: [
+          "กรมเมือง (นครบาล)",
+          "กรมวัง",
+          "กรมคลัง",
+          "กรมนา"
+        ],
+        answer: 2,
+        explanation: "กรมคลังมีหน้าที่ดูแลภาษี การค้าขาย การใช้จ่าย และติดต่อต่างประเทศ ส่วนกรมเมืองดูแลความสงบในพระนคร กรมวังดูแลพระราชวังและคดีความ กรมนาส่งเสริมการทำนาและเก็บภาษีข้าว (บทที่ 2 หน้า 5)"
+      },
+      {
+        id: 9,
+        unit: 2,
+        q: "ในการบริหารราชการแผ่นดินส่วนหัวเมืองสมัยรัตนโกสินทร์ตอนต้น 'หัวเมืองประเทศราช' มีพันธะสำคัญต่อเมืองหลวงอย่างไร?",
+        choices: [
+          "ต้องส่งข้าราชการจากราชธานีไปปกครองโดยตรงทุกปี",
+          "ผู้ปกครองมีอิสระในการปกครอง แต่ต้องปฏิบัติตามนโยบายเมืองหลวงและถวายเครื่องราชบรรณาการ 3 ปีต่อครั้ง",
+          "ถูกจัดเป็นหัวเมืองชั้นจัตวาอยู่ภายใต้การควบคุมอย่างใกล้ชิด",
+          "ต้องส่งภาษีข้าวเข้ากรมนาเป็นประจำทุกเดือน"
+        ],
+        answer: 1,
+        explanation: "หัวเมืองประเทศราชคือหัวเมืองต่างชาติตามแนวชายแดน ผู้ปกครองมีอิสระในการปกครอง แต่ต้องปฏิบัติตามนโยบายของเมืองหลวงและต้องถวายเครื่องราชบรรณาการ 3 ปีต่อครั้ง (บทที่ 2 หน้า 6)"
+      },
+      {
+        id: 10,
+        unit: 2,
+        q: "กฎหมายตราสามดวงที่ชำระขึ้นในสมัยรัชกาลที่ 1 ประทับตราประจำตำแหน่งใดบ้างทั้ง 3 ดวง?",
+        choices: [
+          "ตราพระราชสีห์ (สมุหนายก), ตราพระคชสีห์ (สมุหพระกลาโหม), และตราบัวแก้ว (กรมท่าโกษาธิบดี)",
+          "ตราพระราชสีห์ (กรมเมือง), ตราพระคชสีห์ (กรมวัง), และตราบัวแก้ว (กรมนา)",
+          "ตราครุฑพ่าห์, ตราพระแสงจักร, และตราช้างเอราวัณ",
+          "ตราพระลัญจกร, ตราอุณาโลม, และตราพระเกี้ยว"
+        ],
+        answer: 0,
+        explanation: "รัชกาลที่ 1 ให้อาลักษณ์คัดลอกกฎหมายตราสามดวงไว้ 3 ฉบับ ประทับตรา 3 ดวง คือ ตราพระราชสีห์ (สมุหนายก), ตราพระคชสีห์ (สมุหพระกลาโหม), และตราบัวแก้ว (กรมท่าโกษาธิบดี) (บทที่ 2 หน้า 7–8)"
+      },
+      {
+        id: 11,
+        unit: 2,
+        q: "กฎหมายใดที่ประกาศใช้ในสมัยรัชกาลที่ 3 และมีสาระสำคัญว่าอย่างไร?",
+        choices: [
+          "พระราชบัญญัติห้ามสูบฝิ่นและซื้อขายฝิ่น ผู้ฝ่าฝืนถูกนำไปเป็นตะพุ่นหญ้าช้าง",
+          "กฎหมายลักษณะโจรห้าเส้น กำหนดให้ราษฎรในระยะไม่เกิน 5 เส้นจากเหตุปล้นต้องช่วยจับโจร มิฉะนั้นมีความผิด",
+          "กฎหมายลักษณะอาญา ร.ศ. 127 ซึ่งเป็นกฎหมายสมัยใหม่ฉบับแรกของไทย",
+          "พระราชกำหนดสักเลก เพื่อควบคุมกำลังคนและบัญชีไพร่"
+        ],
+        answer: 1,
+        explanation: "สมัยรัชกาลที่ 3 ประกาศใช้กฎหมายลักษณะโจรห้าเส้น กำหนดว่าราษฎรที่อยู่ในระยะไม่เกิน 5 เส้นจากเหตุการณ์โจรปล้น จะต้องช่วยเจ้าหน้าที่จับโจร มิฉะนั้นจะมีความผิด ส่วน พ.ร.บ.ห้ามสูบฝิ่นและ พ.ร.ก.สักเลก อยู่ในสมัย ร.2 (บทที่ 2 หน้า 9–10)"
+      },
+      {
+        id: 12,
+        unit: 2,
+        q: "เมื่อรัชกาลที่ 5 ทรงมีพระชนมายุ 21 พรรษา ทรงตั้งสภา 2 สภาแบบตะวันตก ข้อใดกล่าวถึง 'สภาที่ปรึกษาราชการแผ่นดิน (Council of State)' ได้ถูกต้อง?",
+        choices: [
+          "ประกอบด้วยพระบรมวงศานุวงศ์ชั้นผู้ใหญ่เท่านั้น เพื่อควบคุมเสนาบดี",
+          "ประกอบด้วยขุนนางผู้ใหญ่บรรดาศักดิ์ชั้นพระยา (ไม่ใช่เชื้อพระวงศ์) ถวายคำปรึกษาเรื่องพระราชกำหนดกฎหมาย",
+          "ประกอบด้วยตัวแทนราษฎรที่มาจากการเลือกตั้งในแต่ละมณฑล",
+          "ทำหน้าที่เป็นศาลฎีกาสูงสุดในการพิจารณาคดีความทั่วราชอาณาจักร"
+        ],
+        answer: 1,
+        explanation: "สภาที่ปรึกษาราชการแผ่นดิน หรือรัฐมนตรีสภา (Council of State) ประกอบด้วยขุนนางผู้ใหญ่ที่มีบรรดาศักดิ์ชั้นพระยา (ไม่ใช่เชื้อพระวงศ์) ทำหน้าที่ถวายคำปรึกษาเกี่ยวกับพระราชกำหนดกฎหมายต่างๆ (บทที่ 2 หน้า 13–14)"
+      },
+      {
+        id: 13,
+        unit: 2,
+        q: "ในการปฏิรูปการปกครองส่วนกลาง พ.ศ. 2435 สมัยรัชกาลที่ 5 มีการตั้งกระทรวงขึ้นครั้งแรกกี่กระทรวง และกระทรวงใดดูแลกิจการพระสงฆ์ โรงพยาบาล และโรงเรียน?",
+        choices: [
+          "10 กระทรวง — กระทรวงมหาดไทย",
+          "12 กระทรวง — กระทรวงธรรมการ",
+          "12 กระทรวง — กระทรวงมุรธาธร",
+          "8 กระทรวง — กระทรวงวัง"
+        ],
+        answer: 1,
+        explanation: "การปฏิรูปการปกครอง พ.ศ. 2435 ตั้งกระทรวงขึ้นครั้งแรก 12 กระทรวง โดย 'กระทรวงธรรมการ' มีหน้าที่ดูแลกิจการพระสงฆ์ โรงพยาบาล และโรงเรียน (บทที่ 2 หน้า 17, 21)"
+      },
+      {
+        id: 14,
+        unit: 2,
+        q: "การปฏิรูปการปกครองส่วนภูมิภาคและส่วนท้องถิ่นในสมัยรัชกาลที่ 5 มีลักษณะสำคัญอย่างไร?",
+        choices: [
+          "เปลี่ยนเป็นระบบเทศาภิบาล (รวมเมืองเป็นมณฑล) และตั้งสุขาภิบาลหัวเมืองแห่งแรกที่ท่าฉลอม จ.สมุทรสาคร",
+          "เปลี่ยนเป็นระบบภาคที่มีอุปราชปกครอง และตั้งองค์การบริหารส่วนจังหวัดแห่งแรกที่เชียงใหม่",
+          "คงระบบหัวเมืองชั้นเอก โท ตรี ไว้ตามเดิม และเพิ่มอำนาจให้สมุหนายก",
+          "ยกเลิกกระทรวงมหาดไทยแล้วโอนหัวเมืองทั้งหมดให้ขึ้นตรงต่อกระทรวงกลาโหม"
+        ],
+        answer: 0,
+        explanation: "รัชกาลที่ 5 ทรงยกเลิกการปกครองแบบหัวเมืองมาเป็นแบบเทศาภิบาล (รวมเมืองเป็นมณฑลขึ้นตรงกระทรวงมหาดไทย) และวางรากฐานท้องถิ่นด้วยการตั้งสุขาภิบาลกรุงเทพฯ ก่อนขยายไปหัวเมืองแห่งแรกที่สุขาภิบาลท่าฉลอม จ.สมุทรสาคร (บทที่ 2 หน้า 23–24)"
+      },
+      {
+        id: 15,
+        unit: 2,
+        q: "ในสมัยรัชกาลที่ 6 มีการปรับปรุงโครงสร้างกระทรวงและส่วนภูมิภาคอย่างไร?",
+        choices: [
+          "ตั้งกระทรวงยุติธรรม และยุบกระทรวงกลาโหม",
+          "เปลี่ยนชื่อกระทรวงโยธาธิการเป็นกระทรวงคมนาคม และรวมมณฑลตั้งขึ้นเป็นภาคโดยมีอุปราชบังคับบัญชา",
+          "ตั้งอภิรัฐมนตรีสภา และยุบกระทรวงทหารเรือ",
+          "เปลี่ยนจตุสดมภ์เป็น 12 กระทรวง และตั้งสุขาภิบาลกรุงเทพฯ"
+        ],
+        answer: 1,
+        explanation: "สมัยรัชกาลที่ 6 ส่วนกลางมีการตั้งกระทรวงทหารเรือ กระทรวงมุรธาธิการ ยุบรวมกระทรวงนครบาลเข้ากับมหาดไทย และเปลี่ยนชื่อกระทรวงโยธาธิการเป็นกระทรวงคมนาคม ส่วนภูมิภาครวมมณฑลเป็นภาคและตั้งตำแหน่งอุปราชบังคับบัญชา (บทที่ 2 หน้า 25–26)"
+      },
+      {
+        id: 16,
+        unit: 2,
+        q: "ข้อใดกล่าวถูกต้องเกี่ยวกับการปฏิรูปกฎหมายและกิจการทหารในสมัยรัชกาลที่ 5 และรัชกาลที่ 6?",
+        choices: [
+          "ร.5 ประกาศใช้กฎหมายลักษณะอาญา ร.ศ. 127 ซึ่งเป็นกฎหมายแบบใหม่ฉบับแรกของไทย และ ร.6 สร้างสนามบินดอนเมือง",
+          "ร.4 ตั้งโรงเรียนกฎหมาย และ ร.5 สร้างสนามบินดอนเมืองเป็นแห่งแรก",
+          "ร.6 ประกาศใช้กฎหมายตราสามดวง และ ร.5 แยกกระทรวงทหารเรือออกจากกลาโหม",
+          "ร.5 ยุบกระทรวงยุติธรรม และ ร.6 ตั้งโรงเรียนนายร้อยตำรวจภูธรที่นครราชสีมา"
+        ],
+        answer: 0,
+        explanation: "สมัย ร.5 ตั้งโรงเรียนกฎหมาย ประกาศใช้กฎหมายลักษณะอาญา ร.ศ. 127 (กฎหมายแบบใหม่และทันสมัยที่สุดฉบับแรกของไทย) และตั้งกระทรวงยุติธรรม ส่วนสมัย ร.6 แยกกระทรวงทหารเรือ เริ่มใช้เครื่องบินและสร้างสนามบินดอนเมือง (บทที่ 2 หน้า 31, 33, 35)"
+      },
+      {
+        id: 17,
+        unit: 2,
+        q: "เหตุการณ์ใดถือเป็นการเรียกร้องให้มีการเปลี่ยนแปลงการปกครองเป็นแบบพระมหากษัตริย์อยู่ภายใต้รัฐธรรมนูญเป็น 'ครั้งแรก' ในประเทศไทย?",
+        choices: [
+          "กบฏ ร.ศ. 130 ในสมัยรัชกาลที่ 6",
+          "กลุ่มก้าวหน้า ร.ศ. 103 ในสมัยรัชกาลที่ 5",
+          "การปฏิวัติของคณะราษฎร พ.ศ. 2475 ในสมัยรัชกาลที่ 7",
+          "กบฏบวรเดช พ.ศ. 2476 หลังการเปลี่ยนแปลงการปกครอง"
+        ],
+        answer: 1,
+        explanation: "ในสมัยรัชกาลที่ 5 กลุ่มก้าวหน้า ร.ศ. 103 ซึ่งประกอบด้วยคณะทูตไทย ณ กรุงลอนดอนและกรุงปารีส ได้ร่วมกันเข้าชื่อถวายความเห็นให้ปรับปรุงการปกครองเป็นแบบพระมหากษัตริย์อยู่ภายใต้รัฐธรรมนูญ นับเป็นการเรียกร้องครั้งแรก (บทที่ 2 หน้า 37)"
+      },
+      {
+        id: 18,
+        unit: 2,
+        q: "หลังการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 บุคคลใดได้รับแต่งตั้งเป็นนายกรัฐมนตรีคนแรกของไทย และวันพระราชทานรัฐธรรมนูญฉบับถาวรตรงกับวันใด?",
+        choices: [
+          "พ.อ.พระยาพหลพลพยุหเสนา — วันที่ 24 มิถุนายน พ.ศ. 2475",
+          "หลวงประดิษฐ์มนูธรรม — วันที่ 27 มิถุนายน พ.ศ. 2475",
+          "พระยามโนปกรณ์นิติธาดา — วันที่ 10 ธันวาคม พ.ศ. 2475",
+          "พ.อ.หลวงพิบูลสงคราม — วันที่ 10 ธันวาคม พ.ศ. 2475"
+        ],
+        answer: 2,
+        explanation: "วันที่ 27 มิ.ย. 2475 ประกาศใช้รัฐธรรมนูญฉบับแรก (ชั่วคราว) มีพระยามโนปกรณ์นิติธาดา เป็นประธานคณะกรรมการราษฎร (นายกรัฐมนตรีคนแรก) ต่อมาวันที่ 10 ธันวาคม พ.ศ. 2475 ร.7 พระราชทานรัฐธรรมนูญ ณ พระที่นั่งอนันตสมาคม (วันรัฐธรรมนูญ) (บทที่ 2 หน้า 48–49)"
+      },
+      {
+        id: 19,
+        unit: 2,
+        q: "เหตุใดประเทศไทยจึงสามารถรอดพ้นจากสถานะประเทศผู้แพ้สงครามหลังสงครามโลกครั้งที่ 2 ยุติลง แม้รัฐบาลไทยจะประกาศสงครามกับอังกฤษและสหรัฐอเมริกา?",
+        choices: [
+          "เพราะประเทศไทยเปลี่ยนไปใช้ระบบรัฐสภาแบบอังกฤษทันที",
+          "เพราะมีคนไทยจัดตั้ง 'ขบวนการเสรีไทย' เพื่อต่อต้านกองทัพญี่ปุ่น",
+          "เพราะไทยลงนามยกเลิกนโยบายรัฐนิยมทั้งหมดก่อนสงครามสิ้นสุด",
+          "เพราะกองทัพญี่ปุ่นถอนกำลังออกจากไทยก่อนการโจมตีของฝ่ายสัมพันธมิตร"
+        ],
+        answer: 1,
+        explanation: "ในช่วงสงครามโลกครั้งที่ 2 คนไทยบางกลุ่มที่ไม่เห็นด้วยกับรัฐบาลได้จัดตั้ง 'ขบวนการเสรีไทย' เพื่อต่อต้านกองทัพญี่ปุ่น เมื่อสงครามยุติลง ขบวนการเสรีไทยมีส่วนช่วยให้ไทยรอดพ้นจากสถานะประเทศผู้แพ้สงครามได้ (บทที่ 2 หน้า 55)"
+      },
+
+      // --- UNIT 3: พัฒนาการด้านสังคม (11 ข้อ) ---
+      {
+        id: 20,
+        unit: 3,
+        q: "ในโครงสร้างสังคมไทยสมัยรัตนโกสินทร์ตอนต้นซึ่งแบ่งออกเป็นชนชั้นปกครองและชนชั้นใต้ปกครอง กลุ่มบุคคลใดจัดเป็น 'ชนชั้นพิเศษที่ไม่จัดเป็นชนชั้นใดชนชั้นหนึ่ง'?",
+        choices: [
+          "ขุนนาง",
+          "พ่อค้าชาวจีน",
+          "พระสงฆ์",
+          "เจ้านายชั้นหม่อมเจ้า"
+        ],
+        answer: 2,
+        explanation: "โครงสร้างสังคมไทยสมัยรัตนโกสินทร์ตอนต้นแบ่งเป็น ชนชั้นปกครอง (พระมหากษัตริย์ เจ้านาย ขุนนาง) ชนชั้นใต้ปกครอง (ไพร่ ทาส) และชนชั้นพิเศษที่ไม่จัดเป็นชนชั้นใดชนชั้นหนึ่ง คือ พระสงฆ์ (บทที่ 3 หน้า 4)"
+      },
+      {
+        id: 21,
+        unit: 3,
+        q: "การชำระพระไตรปิฎกในสมัยรัชกาลที่ 1 จัดทำสังคายนาขึ้นที่วัดใด และฉบับหลวงที่ปิดทองทั้งปกหน้าและด้านข้างเรียกว่าอะไร?",
+        choices: [
+          "วัดพระแก้ว — พระไตรปิฎกฉบับพิมพ์หลวง",
+          "วัดมหาธาตุ — พระไตรปิฎกฉบับทองใหญ่",
+          "วัดโพธิ์ — พระไตรปิฎกฉบับหินอ่อน",
+          "วัดสุทัศน์ — พระไตรปิฎกฉบับสังคายนา"
+        ],
+        answer: 1,
+        explanation: "รัชกาลที่ 1 มีการทำสังคายนาชำระพระไตรปิฎกขึ้นที่วัดมหาธาตุ และให้จารลงบนใบลาน คัดลอกเป็นพระไตรปิฎกฉบับหลวง ปิดทองทั้งปกหน้าและด้านข้าง เรียกว่า 'พระไตรปิฎกฉบับทองใหญ่' (บทที่ 3 หน้า 5)"
+      },
+      {
+        id: 22,
+        unit: 3,
+        q: "การสถาปนาคณะสงฆ์ฝ่าย 'ธรรมยุติกนิกาย' เกิดขึ้นในรัชกาลใด และผู้ทรงก่อตั้งคือพระองค์ใด?",
+        choices: [
+          "สมัย ร.1 — สมเด็จพระสังฆราช",
+          "สมัย ร.2 — พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย",
+          "สมัย ร.3 — สมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้ามงกุฎ (ต่อมาคือ ร.4)",
+          "สมัย ร.5 — พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว"
+        ],
+        answer: 2,
+        explanation: "ในสมัยรัชกาลที่ 3 สมเด็จพระเจ้าน้องยาเธอ เจ้าฟ้ามงกุฎ (ซึ่งภายหลังครองราชย์เป็นรัชกาลที่ 4) ได้เสด็จออกผนวช ศึกษาพระไตรปิฎกจนแตกฉาน และทรงตั้งคณะสงฆ์ฝ่ายธรรมยุติกนิกาย (บทที่ 3 หน้า 8)"
+      },
+      {
+        id: 23,
+        unit: 3,
+        q: "วัดใดได้รับการยกย่องให้เป็นเสมือน 'มหาวิทยาลัยแห่งแรกของไทย' จากการชำระตำราแพทย์แผนโบราณแล้วจารึกลงบนแผ่นหินอ่อนในสมัยรัชกาลที่ 3?",
+        choices: [
+          "วัดอรุณราชวราราม (วัดแจ้ง)",
+          "วัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์)",
+          "วัดสระเกศราชวรมหาวิหาร",
+          "วัดราชบพิธสถิตมหาสีมาราม"
+        ],
+        answer: 1,
+        explanation: "วัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์) ในสมัยรัชกาลที่ 3 มีการชำระตำราวิชาแพทย์แผนโบราณแล้วจารึกลงบนแผ่นหินอ่อนประดับไว้ตามศาลารายรอบ เพื่อให้ประชาชนได้ศึกษา จึงเป็นเสมือนมหาวิทยาลัยแห่งแรกของไทย (บทที่ 3 หน้า 11)"
+      },
+      {
+        id: 24,
+        unit: 3,
+        q: "การศึกษาของไทยสมัยรัตนโกสินทร์ตอนต้นแบ่งแหล่งเรียนรู้ออกเป็น วัง วัด และบ้าน ข้อใดจับคู่กลุ่มผู้เรียนกับแหล่งเรียนรู้ได้ถูกต้อง?",
+        choices: [
+          "สามัญชนนิยมนำบุตรชายไปฝากตัวเป็นมหาดเล็กในวัง",
+          "ขุนนาง/ผู้ดีมีตระกูลนิยมส่งบุตรชายไปฝากตัวเป็นมหาดเล็กในวัง และบุตรหญิงฝึกวิชาแม่บ้านแม่เรือนในวัง",
+          "ผู้หญิงสามัญชนนิยมไปบวชเรียนอ่านเขียนกับพระสงฆ์ที่วัด",
+          "ขุนนางนิยมส่งบุตรชายไปเรียนการทำนาและทำไร่ที่บ้านเท่านั้น"
+        ],
+        answer: 1,
+        explanation: "ในสมัยรัตนโกสินทร์ตอนต้น 'วัง' เป็นที่เรียนของบุตรหลานขุนนาง/ผู้ดี (ชายฝากตัวเป็นมหาดเล็ก หญิงฝึกวิชาแม่บ้านแม่เรือน เย็บปักถักร้อย) ส่วน 'วัด' สำหรับบุตรชายสามัญชน และ 'บ้าน' สำหรับผู้หญิงฝึกกิริยามารยาท งานบ้าน และวิชาชีพบรรพบุรุษ (บทที่ 3 หน้า 15–17)"
+      },
+      {
+        id: 25,
+        unit: 3,
+        q: "กฎหมายฉบับใดในสมัยรัชกาลที่ 5 ที่ส่งผลให้ 'ระบบไพร่' ถูกยกเลิกโดยสิ้นเชิง และกำหนดให้ชายฉกรรจ์อายุครบ 18 ปีเข้ารับราชการทหาร?",
+        choices: [
+          "พระราชบัญญัติทหาร พ.ศ. 2431",
+          "พระราชบัญญัติลักษณะเกณฑ์ทหาร พ.ศ. 2448",
+          "พระราชบัญญัติพิกัดกระเษียรอายุลูกทาสลูกไทย พ.ศ. 2417",
+          "พระราชบัญญัติลักษณะปกครองคณะสงฆ์ ร.ศ. 121"
+        ],
+        answer: 1,
+        explanation: "ในปี พ.ศ. 2448 มีการตรา 'พระราชบัญญัติลักษณะเกณฑ์ทหาร' กำหนดให้ชายฉกรรจ์อายุครบ 18 ปี เข้ารับราชการทหารกองเกิน 2 ปี และประจำการ 2 ปี ทำให้ระบบไพร่ถูกยกเลิกโดยสิ้นเชิง ไพร่กลายเป็นพลเมืองอิสระ (บทที่ 3 หน้า 22)"
+      },
+      {
+        id: 26,
+        unit: 3,
+        q: "ตามพระราชบัญญัติพิกัดกระเษียรอายุลูกทาสลูกไทย จ.ศ. 1236 (พ.ศ. 2417) ลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 จะเป็นอิสระเมื่ออายุครบกี่ปี?",
+        choices: [
+          "18 ปี",
+          "20 ปี",
+          "21 ปี",
+          "25 ปี"
+        ],
+        answer: 2,
+        explanation: "พ.ร.บ.พิกัดกระเษียรอายุลูกทาสลูกไทย จ.ศ. 1236 (พ.ศ. 2417) กำหนดให้ลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 มีค่าตัวลดลงเรื่อยๆ เมื่ออายุครบ 21 ปี ลูกทาสจึงจะเป็นอิสระและจะขายตัวเป็นทาสอีกไม่ได้ (บทที่ 3 หน้า 24)"
+      },
+      {
+        id: 27,
+        unit: 3,
+        q: "การพัฒนาสาธารณูปโภคในสมัยรัชกาลที่ 4 มีการสร้างถนนตามแบบตะวันตกขึ้นเป็นสายแรกของไทย คือถนนใด?",
+        choices: [
+          "ถนนบำรุงเมือง",
+          "ถนนสีลม",
+          "ถนนเฟื่องนคร",
+          "ถนนเจริญกรุง"
+        ],
+        answer: 3,
+        explanation: "ในสมัยรัชกาลที่ 4 มีการขุดคลองผดุงกรุงเกษม และสร้างถนนตามแบบตะวันตก โดยถนนสายแรกคือ 'ถนนเจริญกรุง' รวมถึงถนนหัวลำโพง (พระรามที่ 4) ถนนสีลม ถนนบำรุงเมือง และถนนเฟื่องนคร (บทที่ 3 หน้า 29)"
+      },
+      {
+        id: 28,
+        unit: 3,
+        q: "ในสมัยรัชกาลที่ 5 โรงเรียนราษฎรแห่งแรกของไทยคือโรงเรียนใด และทุนเล่าเรียนหลวง (คิงสกอลาร์ชิป) ส่งนักเรียนไปศึกษาต่อต่างประเทศปีละกี่คน?",
+        choices: [
+          "โรงเรียนพระตำหนักสวนกุหลาบ — ปีละ 5 คน",
+          "โรงเรียนวัดมหรรณพาราม — ปีละ 2 คน",
+          "โรงเรียนข้าราชการพลเรือน — ปีละ 2 คน",
+          "โรงเรียนมหาดเล็กหลวง — ปีละ 4 คน"
+        ],
+        answer: 1,
+        explanation: "รัชกาลที่ 5 ทรงตั้งโรงเรียนราษฎรแห่งแรกคือ 'โรงเรียนวัดมหรรณพาราม' และทรงใช้พระราชทรัพย์ตั้งทุนเล่าเรียนหลวงเรียกว่า 'คิงสกอลาร์ชิป' ส่งนักเรียนไปศึกษาต่อต่างประเทศปีละ 2 คน (บทที่ 3 หน้า 36)"
+      },
+      {
+        id: 29,
+        unit: 3,
+        q: "การจัดการศึกษาในสมัยรัชกาลที่ 6 มีการยกฐานะโรงเรียนใดขึ้นเป็น 'จุฬาลงกรณ์มหาวิทยาลัย' และประกาศใช้ พ.ร.บ.ประถมศึกษากำหนดอายุเด็กเข้าเรียนไว้เท่าใด?",
+        choices: [
+          "โรงเรียนวัดมหรรณพาราม — อายุ 5–6 ปี",
+          "โรงเรียนพระตำหนักสวนกุหลาบ — อายุ 6–7 ปี",
+          "โรงเรียนข้าราชการพลเรือน (โรงเรียนมหาดเล็กหลวงเดิม) — อายุ 7–8 ปี",
+          "โรงเรียนกฎหมาย — อายุ 8–10 ปี"
+        ],
+        answer: 2,
+        explanation: "สมัยรัชกาลที่ 6 ทรงยกฐานะโรงเรียนข้าราชการพลเรือนหรือโรงเรียนมหาดเล็กหลวงเดิมเป็นสถาบันอุดมศึกษาชื่อว่า 'จุฬาลงกรณ์มหาวิทยาลัย' และประกาศ พ.ร.บ.ประถมศึกษา กำหนดให้เด็กชายหญิงทุกคนที่มีอายุตั้งแต่ 7–8 ปี ต้องเข้าเรียนระดับประถมศึกษา (บทที่ 3 หน้า 37)"
+      },
+      {
+        id: 30,
+        unit: 3,
+        q: "ข้อใด *ถูกต้อง* เกี่ยวกับนโยบาย 'รัฐนิยม 12 ฉบับ' ในสมัยจอมพล ป. พิบูลสงคราม?",
+        choices: [
+          "เปลี่ยนชื่อประเทศจากสยามเป็นไทย และเปลี่ยนวันขึ้นปีใหม่จากวันที่ 1 เมษายน เป็นวันที่ 1 มกราคม",
+          "ส่งเสริมให้ประชาชนนุ่งโจงกระเบนและรับประทานอาหารด้วยมือเพื่ออนุรักษ์ประเพณี",
+          "กำหนดให้วันที่ 10 ธันวาคม เป็นวันชาติใหม่ และฟื้นฟูสถาบันกษัตริย์เพื่อต้านคอมมิวนิสต์",
+          "ยกเลิกการเคารพธงชาติและเปลี่ยนไปใช้แผนเศรษฐกิจทุนนิยมร่วมกับสหรัฐอเมริกา"
+        ],
+        answer: 0,
+        explanation: "รัฐนิยม 12 ฉบับในสมัยจอมพล ป. พิบูลสงคราม ได้แก่ เปลี่ยนชื่อประเทศจากสยามเป็นไทย เปลี่ยนวันขึ้นปีใหม่จาก 1 เม.ย. เป็น 1 ม.ค. กำหนดวันชาติใหม่ 24 มิ.ย. เลิกนุ่งโจงกระเบน/โสร่ง เลิกกินหมากพลู และเลิกรับประทานอาหารด้วยมือให้ใช้ช้อนส้อมแทน (บทที่ 3 หน้า 40–41)"
+      }
+    ];
+
+    const CHOICE_KEYS = ["ก", "ข", "ค", "ง"];
+
+    // =========================================================================
+    // 3B. CLAUDE MOCK TEST SETS — 3 ชุด ชุดละ 30 ข้อ (บทที่ 1: 6 ข้อ · บทที่ 2: 13 ข้อ · บทที่ 3: 11 ข้อ)
+    //     สร้างอิงเนื้อหาจาก PDF ทั้ง 3 บทเรียน — ตัวเลือก ก–ง, เฉลยพร้อมอ้างอิงหน้าสไลด์
+    //     วิธีเพิ่มชุดใหม่: เพิ่มออบเจ็กต์ใน CLAUDE_SETS แล้วใช้ cq(unit, คำถาม, คำตอบที่ถูก, [ตัวหลอก 3 ข้อ], ตำแหน่งเฉลย 0-3, คำอธิบาย)
+    // =========================================================================
+    function cq(unit, q, correct, wrongs, pos, explanation) {
+      const choices = wrongs.slice();
+      choices.splice(pos, 0, correct);
+      return { unit, q, choices, answer: pos, explanation };
+    }
+
+    const CLAUDE_SET_1 = [
+      // ---------- บทที่ 1 (6 ข้อ) ----------
+      cq(1,
+        "สมเด็จเจ้าพระยามหากษัตริย์ศึกทรงขึ้นครองราชย์เป็นปฐมกษัตริย์แห่งราชวงศ์จักรีตามคำอัญเชิญของกลุ่มบุคคลใด และเหตุการณ์ใดเกิดขึ้นก่อนหน้านั้น?",
+        "ขุนนาง — หลังเกิดจลาจลในกรุงธนบุรี ขณะที่พระองค์ยกทัพไปปราบเขมร",
+        ["พระสงฆ์ — หลังพม่ายกทัพเข้ามาประชิดกรุงธนบุรี", "เจ้านายชั้นสูง — หลังเกิดสงครามกับญวนที่หัวเมืองตะวันออก", "ราษฎรทั่วไป — หลังเกิดอุทกภัยครั้งใหญ่ในกรุงธนบุรี"],
+        1,
+        "ปลายสมัยธนบุรี พ.ศ. 2325 เกิดจลาจลในกรุงธนบุรี สมเด็จเจ้าพระยามหากษัตริย์ศึกซึ่งยกทัพไปปราบเขมรจึงนำทัพกลับมาระงับเหตุ และได้ปราบดาภิเษกขึ้นเป็นปฐมกษัตริย์แห่งราชวงศ์จักรีตามคำอัญเชิญของขุนนาง (บทที่ 1 หน้า 2–3)"),
+      cq(1,
+        "ข้อใดเป็นเหตุผลที่ทำให้บริเวณฝั่งตะวันออกของกรุงธนบุรีเหมาะแก่การสร้างราชธานีแห่งใหม่?",
+        "เป็นท้องทุ่งโล่งที่ขยายเมืองได้ มีแม่น้ำไหลออกสู่อ่าวไทย และเหมาะแก่การทำนา",
+        ["เป็นที่ราบสูงติดภูเขา จึงตั้งรับข้าศึกได้ง่าย", "เป็นเกาะกลางแม่น้ำที่มีน้ำล้อมรอบทุกด้าน", "เป็นป่าทึบที่ใช้กำบังข้าศึกได้ดี"],
+        3,
+        "รัชกาลที่ 1 ทรงเห็นว่าฝั่งตะวันออกของกรุงธนบุรีเป็นท้องทุ่งโล่ง ขยายเมืองได้ มีแม่น้ำไหลผ่านออกสู่ทะเลบริเวณอ่าวไทย เหมาะแก่การทำนา จึงโปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก (บทที่ 1 หน้า 8)"),
+      cq(1,
+        "จากแผนผังกรุงรัตนโกสินทร์ตอนต้น กลุ่มชนในข้อใดมีนิคม (ชุมชน) ปรากฏอยู่ในแผนผังครบถ้วน?",
+        "มลายู มอญ ญวน และจีน",
+        ["ลาว เขมร พม่า และอินเดีย", "มลายู มอญ ญวน และอังกฤษ", "มอญ ลาว จีน และญี่ปุ่น"],
+        0,
+        "แผนผังกรุงรัตนโกสินทร์ตอนต้นระบุนิคมมลายู (หมายเลข 10) นิคมมอญ (12) นิคมญวน (13) และนิคมจีน (14) (บทที่ 1 หน้า 7)"),
+      cq(1,
+        "พระมหากษัตริย์ราชวงศ์จักรีรัชกาลที่ 4 และรัชกาลที่ 6 ได้แก่พระองค์ใดตามลำดับ?",
+        "พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว และพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว",
+        ["พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว และพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว", "พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว และพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว", "พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว และพระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว"],
+        2,
+        "ร.4 พระจอมเกล้า · ร.5 พระจุลจอมเกล้า · ร.6 พระมงกุฎเกล้า · ร.7 พระปกเกล้า (บทที่ 1 หน้า 12)"),
+      cq(1,
+        "ข้อใดเป็นปัจจัยภายนอกที่เอื้อต่อความมั่นคงของกรุงรัตนโกสินทร์ในช่วงแรก?",
+        "ประเทศเพื่อนบ้านมีปัญหาภายในและต้องรับมือกับภัยคุกคามจากต่างชาติ",
+        ["ประเทศเพื่อนบ้านทุกประเทศยอมถวายเครื่องราชบรรณาการแก่ไทย", "มหาอำนาจตะวันตกเข้ามาช่วยป้องกันเมืองหลวง", "ไม่มีสงครามกับประเทศเพื่อนบ้านตลอดรัชกาลที่ 1"],
+        1,
+        "ปัจจัยที่เอื้อต่อความมั่นคงและความเจริญรุ่งเรือง ได้แก่ ที่ตั้งทางยุทธศาสตร์ ความอุดมสมบูรณ์ การเป็นศูนย์กลางการค้า พระมหากษัตริย์ทรงพระปรีชาด้านสงคราม และประเทศเพื่อนบ้านมีปัญหาภายในและต้องรับมือภัยคุกคามจากต่างชาติ (บทที่ 1 หน้า 10)"),
+      cq(1,
+        "ข้อใดเรียงลำดับเหตุการณ์การสถาปนากรุงรัตนโกสินทร์ได้ถูกต้อง?<br>ก. ปราบดาภิเษกเป็นปฐมกษัตริย์แห่งราชวงศ์จักรี<br>ข. เกิดจลาจลในกรุงธนบุรี<br>ค. โปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก<br>ง. ยกทัพกลับจากเขมรมาระงับการจลาจล",
+        "ข → ง → ก → ค",
+        ["ง → ข → ก → ค", "ข → ก → ง → ค", "ข → ง → ค → ก"],
+        0,
+        "เกิดจลาจลในกรุงธนบุรี (ข) → ยกทัพกลับจากเขมรมาระงับ (ง) → ปราบดาภิเษก 6 เมษายน พ.ศ. 2325 (ก) → สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก (ค) (บทที่ 1 หน้า 2–3, 8)"),
+
+      // ---------- บทที่ 2 (13 ข้อ) ----------
+      cq(2,
+        "การปกครองสมัยพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราชยึดแบบอย่างจากสมัยใด และพระมหากษัตริย์ทรงมีอำนาจในลักษณะใด?",
+        "สมัยอยุธยา — ทรงมีอำนาจสูงสุดและเด็ดขาดในการปกครองประเทศ",
+        ["สมัยสุโขทัย — ทรงปกครองแบบพ่อปกครองลูก", "สมัยธนบุรี — ทรงใช้อำนาจร่วมกับสภาขุนนาง", "สมัยอยุธยา — ทรงแบ่งอำนาจให้อัครมหาเสนาบดีเท่า ๆ กัน"],
+        2,
+        "รัชกาลที่ 1 ทรงยึดแบบอย่างมาจากสมัยอยุธยา พระมหากษัตริย์ทรงมีอำนาจสูงสุดและเด็ดขาด มีอัครมหาเสนาบดี 2 ตำแหน่ง คือ สมุหพระกลาโหมและสมุหนายก (บทที่ 2 หน้า 3)"),
+      cq(2,
+        "ในระบบจตุสดมภ์ กรมใดมีหน้าที่ดูแลพระราชวัง พระราชพิธี และคดีความ?",
+        "กรมวัง",
+        ["กรมเมือง (นครบาล)", "กรมคลัง", "กรมนา"],
+        3,
+        "จตุสดมภ์: กรมเมืองดูแลความสงบเรียบร้อยในพระนคร · กรมวังดูแลพระราชวัง พระราชพิธี คดีความ · กรมคลังดูแลภาษี การค้า การใช้จ่าย ติดต่อต่างประเทศ · กรมนาส่งเสริมการทำนาและเก็บภาษีข้าว (บทที่ 2 หน้า 5)"),
+      cq(2,
+        "หัวเมืองที่ตั้งอยู่ไม่ห่างจากราชธานีมากนักและอยู่ใต้การควบคุมของราชธานีอย่างใกล้ชิด เรียกว่าอะไร?",
+        "หัวเมืองชั้นจัตวา (หัวเมืองชั้นใน)",
+        ["หัวเมืองชั้นเอก", "หัวเมืองชั้นโท", "หัวเมืองประเทศราช"],
+        1,
+        "หัวเมืองชั้นในหรือหัวเมืองชั้นจัตวา อยู่ใกล้ราชธานีและถูกควบคุมอย่างใกล้ชิด ส่วนเมืองเอก โท ตรี เป็นหัวเมืองชั้นนอก (บทที่ 2 หน้า 6)"),
+      cq(2,
+        "ข้อใดอธิบายการตั้ง 'สภา 2 สภา' ของรัชกาลที่ 5 เมื่อทรงมีพระชนมายุ 21 พรรษา ได้ถูกต้อง?",
+        "ทรงตั้งสภาที่ปรึกษาราชการแผ่นดิน (รัฐมนตรีสภา) และสภาที่ปรึกษาในพระองค์ (องคมนตรีสภา) ตามแนวคิดแบบตะวันตก",
+        ["ทรงตั้งอภิรัฐมนตรีสภาและเสนาบดีสภา เพื่อลดอำนาจตระกูลบุนนาค", "ทรงตั้งรัฐมนตรีสภาและเสนาบดีสภา ตามแบบอย่างสมัยอยุธยา", "ทรงตั้งองคมนตรีสภาและอภิรัฐมนตรีสภา ตามคำเรียกร้องของกลุ่มก้าวหน้า ร.ศ. 103"],
+        0,
+        "เมื่อทรงมีพระชนมายุ 21 พรรษา ทรงตั้ง 2 สภาตามแนวคิดตะวันตก คือ รัฐมนตรีสภา (Council of State) และองคมนตรีสภา (Privy Council) ส่วนอภิรัฐมนตรีสภาและเสนาบดีสภาตั้งสมัย ร.7 (บทที่ 2 หน้า 13–15, 27–30)"),
+      cq(2,
+        "ข้อใดคือการเปลี่ยนแปลงโครงสร้างระบบการปกครองส่วนกลางสมัยรัชกาลที่ 5?",
+        "เปลี่ยนจตุสดมภ์เป็นระบบกระทรวงตามอย่างตะวันตก และยุบตำแหน่งสมุหพระกลาโหมและสมุหนายก",
+        ["เพิ่มตำแหน่งอัครมหาเสนาบดีจาก 2 ตำแหน่งเป็น 4 ตำแหน่ง", "ยกเลิกระบบกระทรวงแล้วกลับมาใช้จตุสดมภ์เหมือนเดิม", "เปลี่ยนเป็นระบบเทศาภิบาลโดยยุบรวมกระทรวงทั้งหมด"],
+        2,
+        "ร.5 ทรงเปลี่ยนโครงสร้างการปกครองส่วนกลาง โดยเปลี่ยนจตุสดมภ์เป็นระบบกระทรวง และยุบตำแหน่งสมุหพระกลาโหมและสมุหนายก ตั้ง 12 กระทรวงใน พ.ศ. 2435 (บทที่ 2 หน้า 16–17)"),
+      cq(2,
+        "ข้อใดเป็นลักษณะของการปกครองแบบเทศาภิบาลสมัยรัชกาลที่ 5?",
+        "รวมหลายเมืองเป็นมณฑลขึ้นตรงต่อกระทรวงมหาดไทย และแบ่งย่อยเป็นเมือง อำเภอ ตำบล หมู่บ้านตามลำดับ",
+        ["รวมหลายมณฑลเป็นภาค มีอุปราชเป็นผู้บังคับบัญชา", "ให้เจ้าเมืองแต่ละเมืองปกครองอย่างอิสระและถวายเครื่องราชบรรณาการ 3 ปีต่อครั้ง", "แบ่งหัวเมืองเป็นชั้นใน ชั้นนอก และประเทศราช ขึ้นตรงต่อสมุหนายก"],
+        1,
+        "การปกครองแบบเทศาภิบาลรวมเมืองหลายเมืองเป็นมณฑล ขึ้นตรงต่อกระทรวงมหาดไทย แล้วแบ่งเป็นเมือง อำเภอ ตำบล หมู่บ้าน ส่วนการรวมมณฑลเป็นภาคและตั้งอุปราชเป็นของสมัย ร.6 (บทที่ 2 หน้า 23, 26)"),
+      cq(2,
+        "ข้อใดจับคู่เหตุการณ์เรียกร้องการเปลี่ยนแปลงการปกครองกับลักษณะของเหตุการณ์ได้ถูกต้อง?",
+        "กบฏ ร.ศ. 130 — กลุ่มนายทหารหนุ่มต้องการระบอบประชาธิปไตยโดยเร็ว แต่แผนรั่วไหลจึงถูกจับกุมก่อน",
+        ["กลุ่มก้าวหน้า ร.ศ. 103 — กลุ่มนายทหารหนุ่มคบคิดยึดอำนาจ แต่แผนรั่วไหลถูกจับกุมก่อน", "กบฏ ร.ศ. 130 — คณะทูตไทยที่ลอนดอนและปารีสเข้าชื่อถวายความเห็นให้ปรับปรุงการปกครอง", "กลุ่มก้าวหน้า ร.ศ. 103 — เกิดขึ้นในสมัยรัชกาลที่ 6"],
+        3,
+        "กลุ่มก้าวหน้า ร.ศ. 103 (สมัย ร.5) คือคณะทูตไทยที่ลอนดอนและปารีสเข้าชื่อถวายความเห็นให้เปลี่ยนเป็นพระมหากษัตริย์ภายใต้รัฐธรรมนูญ ส่วนกบฏ ร.ศ. 130 (สมัย ร.6) เป็นนายทหารหนุ่มที่แผนรั่วไหลถูกจับก่อน (บทที่ 2 หน้า 37–38)"),
+      cq(2,
+        "ข้อใดเป็นสาเหตุของการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 ตามเนื้อหาที่เรียน?",
+        "เศรษฐกิจตกต่ำ แนวคิดที่ได้รับจากตะวันตก และอิทธิพลของสื่อมวลชน",
+        ["การเสียดินแดนให้ฝรั่งเศส การเลิกทาส และการสร้างทางรถไฟ", "การทำสนธิสัญญาเบาว์ริง การตั้งกระทรวง 12 กระทรวง และการเลิกไพร่", "สงครามโลกครั้งที่ 2 ลัทธิผู้นำ และรัฐนิยม 12 ฉบับ"],
+        0,
+        "สาเหตุของการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 มี 3 ประการ คือ เศรษฐกิจตกต่ำ แนวคิดที่ได้รับจากตะวันตก และอิทธิพลของสื่อมวลชน (บทที่ 2 หน้า 40–42)"),
+      cq(2,
+        "หลักข้อใดในหลัก 6 ประการของคณะราษฎรที่หมายถึง 'ราษฎรมีสิทธิเสมอกัน'?",
+        "หลักเสมอภาค",
+        ["หลักเสรีภาพ", "หลักเศรษฐกิจ", "หลักความปลอดภัย"],
+        2,
+        "หลัก 6 ประการ: เอกราช · ความปลอดภัย · เศรษฐกิจ · เสมอภาค (ราษฎรมีสิทธิเสมอกัน) · เสรีภาพ · การศึกษา (บทที่ 2 หน้า 45)"),
+      cq(2,
+        "ข้อใดเรียงลำดับเหตุการณ์ในการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 ได้ถูกต้อง?<br>ก. ร.7 ทรงลงพระปรมาภิไธยในพระราชบัญญัติธรรมนูญการปกครองแผ่นดินสยามชั่วคราว<br>ข. พระยาพหลพลพยุหเสนาอ่านประกาศของคณะปฏิวัติที่ลานพระบรมรูปทรงม้า<br>ค. ร.7 เสด็จกลับกรุงเทพฯ<br>ง. ประกอบพิธีพระราชทานรัฐธรรมนูญ ณ พระที่นั่งอนันตสมาคม",
+        "ข → ค → ก → ง",
+        ["ข → ก → ค → ง", "ค → ข → ก → ง", "ข → ค → ง → ก"],
+        1,
+        "24 มิ.ย. ประกาศคณะปฏิวัติ (ข) → 25 มิ.ย. ร.7 เสด็จกลับ (ค) → 27 มิ.ย. ลงพระปรมาภิไธยธรรมนูญชั่วคราว (ก) → 10 ธ.ค. พระราชทานรัฐธรรมนูญที่พระที่นั่งอนันตสมาคม (ง) (บทที่ 2 หน้า 44–49)"),
+      cq(2,
+        "กบฏบวรเดช พ.ศ. 2476 มีสาเหตุสำคัญจากข้อใด?",
+        "ความขัดแย้งระหว่างคณะราษฎรกับข้าราชการรุ่นเก่าที่รุนแรงขึ้น จากเรื่องเค้าโครงการเศรษฐกิจและการหมิ่นพระบรมเดชานุภาพ",
+        ["การที่รัฐบาลประกาศใช้รัฐนิยม 12 ฉบับ", "การที่ ร.7 ทรงประกาศสละราชสมบัติ", "การรัฐประหารยกเลิกรัฐธรรมนูญ พ.ศ. 2511"],
+        3,
+        "ความขัดแย้งระหว่างคณะราษฎรกับข้าราชการรุ่นเก่ารุนแรงขึ้นเพราะเค้าโครงการเศรษฐกิจและการหมิ่นพระบรมเดชานุภาพ ส่งผลให้พระองค์เจ้าบวรเดชกับพระยาศรีสิทธิสงครามและนายทหารผู้ใหญ่ก่อการกบฏ (บทที่ 2 หน้า 50–51)"),
+      cq(2,
+        "ข้อใดอธิบายการสละราชสมบัติของ ร.7 ได้ถูกต้อง?",
+        "ขณะเสด็จไปรักษาพระเนตรที่อังกฤษ ทรงขอให้คณะราษฎรคำนึงถึงความต้องการอันแท้จริงของประชาชนและปกครองตามหลักสากล แต่ไม่เกิดผล จึงทรงประกาศสละราชสมบัติ และมีการเชิญ ร.8 ขึ้นครองราชสมบัติ",
+        ["ทรงสละราชสมบัติหลังกบฏ ร.ศ. 130 และมีการเชิญ ร.9 ขึ้นครองราชสมบัติ", "ทรงสละราชสมบัติเมื่อกบฏบวรเดชพ่ายแพ้ และมีการเชิญ ร.9 ขึ้นครองราชสมบัติ", "ทรงสละราชสมบัติเพราะทรงพระประชวร โดยไม่ได้ทรงมีพระราชดำรัสถึงคณะราษฎร"],
+        0,
+        "ร.7 เสด็จไปรักษาพระเนตรที่อังกฤษ ทรงขอให้คณะราษฎรคำนึงถึงความต้องการอันแท้จริงของประชาชนและปกครองตามหลักสากล แต่ไม่เกิดผล จึงทรงสละราชสมบัติ และเชิญ ร.8 ขึ้นครองราชสมบัติ (บทที่ 2 หน้า 52)"),
+      cq(2,
+        "เหตุการณ์ 14 ตุลาคม พ.ศ. 2516 ส่งผลต่อสังคมและการเมืองไทยอย่างไร?",
+        "เกิดความเคลื่อนไหวของกลุ่มมวลชนและการมีส่วนร่วมของประชาชนในการปกครองระบอบประชาธิปไตยเป็นครั้งแรกในประเทศไทย",
+        ["ทำให้รัฐบาลทหารอยู่ในอำนาจยาวนานขึ้นตามแผนพัฒนาประเทศ", "ทำให้เกิดการรัฐประหารและยกเลิกรัฐธรรมนูญ พ.ศ. 2511", "ทำให้ไทยประกาศสงครามกับอังกฤษและสหรัฐอเมริกา"],
+        2,
+        "ผลของเหตุการณ์ 14 ตุลาคม พ.ศ. 2516 ทำให้เกิดความเคลื่อนไหวของกลุ่มมวลชนและการมีส่วนร่วมของประชาชนในการปกครองระบอบประชาธิปไตยเป็นครั้งแรกในประเทศไทย (บทที่ 2 หน้า 56–60)"),
+
+      // ---------- บทที่ 3 (11 ข้อ) ----------
+      cq(3,
+        "ระบบศักดินาในสังคมไทยสมัยรัตนโกสินทร์ตอนต้นใช้สิ่งใดเป็นเครื่องวัดฐานะของคนในสังคม?",
+        "จำนวนที่นา จำนวนไพร่ที่ครอบครอง หลักเกณฑ์ในการปรับไหม และลำดับในการเข้าเฝ้า",
+        ["จำนวนทาส ปริมาณเงินในพระคลัง และตำแหน่งในวัด", "ชาติตระกูล ขนาดบ้านเรือน และจำนวนม้าที่เลี้ยง", "อายุการรับราชการ จำนวนวัดที่สร้าง และระดับการศึกษา"],
+        3,
+        "ระบบศักดินากำหนดฐานะของคนในสังคมโดยใช้จำนวนที่นาเป็นเครื่องวัด จำนวนไพร่ที่ครอบครอง หลักเกณฑ์ในการปรับไหม และลำดับในการเข้าเฝ้า (บทที่ 3 หน้า 2)"),
+      cq(3,
+        "ไพร่ในโครงสร้างสังคมสมัยรัตนโกสินทร์ตอนต้นแบ่งเป็นกลุ่มใด?",
+        "ไพร่หลวงและไพร่สม",
+        ["ไพร่บ้านและไพร่เมือง", "ไพร่ราษฎร์และไพร่ขุนนาง", "ไพร่เกณฑ์และไพร่อาสา"],
+        0,
+        "ไพร่เป็นราษฎรทั่วไป แบ่งเป็นไพร่หลวงกับไพร่สม (บทที่ 3 หน้า 3)"),
+      cq(3,
+        "ในสมัยรัชกาลที่ 2 มีการส่งสมณทูตไปยังลังกา และนำสิ่งใดกลับมา?",
+        "หน่อพระศรีมหาโพธิ์ 6 ต้น",
+        ["พระไตรปิฎกฉบับลังกา 6 ชุด", "หน่อพระศรีมหาโพธิ์ 2 ต้น", "พระพุทธรูปลังกา 6 องค์"],
+        1,
+        "ร.2 ส่งสมณทูตไปยังลังกา และนำหน่อพระศรีมหาโพธิ์มาจากลังกา 6 ต้น (บทที่ 3 หน้า 7)"),
+      cq(3,
+        "ในสมัยรัชกาลที่ 3 พระสงฆ์เดินทางไปลังกาเพื่อขอยืมพระไตรปิฎกมาตรวจสอบกับของไทย กี่ครั้ง และเมื่อใด?",
+        "2 ครั้ง คือ พ.ศ. 2385 และ พ.ศ. 2387",
+        ["2 ครั้ง คือ พ.ศ. 2375 และ พ.ศ. 2377", "1 ครั้ง ใน พ.ศ. 2387", "3 ครั้ง คือ พ.ศ. 2385 พ.ศ. 2387 และ พ.ศ. 2394"],
+        2,
+        "ร.3 พระสงฆ์เดินทางไปลังกา 2 ครั้ง ครั้งที่ 1 ใน พ.ศ. 2385 ครั้งที่ 2 ใน พ.ศ. 2387 (บทที่ 3 หน้า 7)"),
+      cq(3,
+        "วัดสุทัศนเทพวรารามสร้างขึ้นในสมัยใด และเพื่อประดิษฐานพระพุทธรูปองค์ใด?",
+        "สมัย ร.1 เพื่อประดิษฐานพระศรีศากยมุนีที่อัญเชิญมาจากสุโขทัย",
+        ["สมัย ร.1 เพื่อประดิษฐานพระแก้วมรกต", "สมัย ร.3 เพื่อประดิษฐานพระศรีศากยมุนีที่อัญเชิญมาจากอยุธยา", "สมัย ร.4 เพื่อประดิษฐานพระพุทธมหามณีรัตนปฏิมากร"],
+        0,
+        "วัดสุทัศนเทพวราราม ร.1 สร้างขึ้นเพื่อประดิษฐานพระศรีศากยมุนีที่อัญเชิญมาจากสุโขทัย (บทที่ 3 หน้า 10)"),
+      cq(3,
+        "ข้อใดถูกต้องเกี่ยวกับการสร้างพระบรมบรรพตที่วัดสระเกศ?",
+        "ร.3 เริ่มสร้างพระปรางค์แต่ไม่เสร็จ ต่อมา ร.4 ให้เปลี่ยนเป็นภูเขามีเจดีย์บนยอด และสร้างเสร็จสมัย ร.5",
+        ["ร.4 เริ่มสร้างพระปรางค์ ร.5 เปลี่ยนเป็นภูเขา และสร้างเสร็จสมัย ร.6", "ร.1 สร้างภูเขาเทียมและเจดีย์บนยอดแล้วเสร็จในรัชกาลเดียวกัน", "ร.3 สร้างพระบรมบรรพตสำเร็จ แล้ว ร.4 เพียงบูรณะซ่อมแซม"],
+        3,
+        "วัดสระเกศ: ร.3 สร้างพระปรางค์ฐานย่อมุมไม้สิบสองแต่ยังไม่เสร็จ ร.4 ให้เปลี่ยนแบบเป็นภูเขาแล้วสร้างพระเจดีย์บนยอด เรียกว่า พระบรมบรรพต สร้างเสร็จสมัย ร.5 (บทที่ 3 หน้า 14)"),
+      cq(3,
+        "สตรีในครัวเรือนทั่วไปสมัยรัตนโกสินทร์ตอนต้นได้รับการศึกษาจากที่บ้านอย่างไร?",
+        "ฝึกกิริยามารยาทและงานบ้าน พร้อมถ่ายทอดวิชาชีพของบรรพบุรุษ เช่น ทำนา ทำไร่ ทำสวน และหัตถกรรม",
+        ["ฝึกอบรมวิชาแม่บ้านแม่เรือนและเย็บปักถักร้อยในวัง", "ฝากไว้กับพระสงฆ์เพื่อเรียนอ่าน เขียน จารีต ประเพณี", "ฝากตัวเป็นมหาดเล็กเพื่อเรียนวิชาราชการ"],
+        1,
+        "การศึกษาที่บ้าน ผู้หญิงได้รับการฝึกอบรมกิริยามารยาท การทำงานบ้าน และถ่ายทอดวิชาชีพบรรพบุรุษ เช่น ทำนา ทำไร่ ทำสวน หัตถกรรม (บทที่ 3 หน้า 17)"),
+      cq(3,
+        "ข้อใดเรียงลำดับเหตุการณ์ในการเลิกระบบไพร่ตั้งแต่ พ.ศ. 2423 ได้ถูกต้อง?<br>ก. สำรวจสำมะโนไพร่ มอบหมายให้นายอำเภอและกำนันรับผิดชอบบัญชีไพร่<br>ข. ตราพระราชบัญญัติลักษณะเกณฑ์ทหาร<br>ค. จัดตั้งกรมทหารหน้า<br>ง. ลดเงินค่าราชการที่ไพร่หลวงต้องจ่าย",
+        "ค → ง → ก → ข",
+        ["ค → ก → ง → ข", "ง → ค → ก → ข", "ค → ง → ข → ก"],
+        2,
+        "พ.ศ. 2423 กรมทหารหน้า (ค) → 2439 ลดเงินค่าราชการไพร่หลวง (ง) → 2442 สำรวจสำมะโนไพร่ (ก) → 2448 พ.ร.บ.ลักษณะเกณฑ์ทหาร ยกเลิกระบบไพร่โดยสิ้นเชิง (ข) (บทที่ 3 หน้า 18–22)"),
+      cq(3,
+        "การเลิกทาสในสมัยรัชกาลที่ 5 เกิดจากปัจจัยสำคัญข้อใด?",
+        "ความต้องการปรับปรุงประเทศให้ทันสมัยแบบตะวันตก และปัญหาที่เกิดจากระบบทาสเอง",
+        ["การเรียกร้องของคณะราษฎรให้ราษฎรมีสิทธิเสมอกัน", "การที่ไพร่หลวงทั้งหมดถูกเกณฑ์เป็นทหารตามพระราชบัญญัติลักษณะเกณฑ์ทหาร", "แรงกดดันจากรัฐบาลจอมพล ป. พิบูลสงครามเพื่อสร้างชาติ"],
+        0,
+        "การเลิกทาสเกิดจากปัจจัยสำคัญ 2 ประการ คือ ความต้องการปรับปรุงประเทศให้ทันสมัยแบบตะวันตก และปัญหาที่เกิดจากระบบทาสเอง (บทที่ 3 หน้า 23)"),
+      cq(3,
+        "ในปี พ.ศ. 2420 รัชกาลที่ 5 ทรงดำเนินการเกี่ยวกับการเลิกทาสอย่างไร?",
+        "ทรงสละทรัพย์ส่วนพระองค์ซื้อทาสที่อยู่กับนายทาสครบ 25 ปี แล้วปลดปล่อยเป็นอิสระ เพื่อฉลองพระชันษาครบ 2 รอบ",
+        ["ซื้อทาสทุกคนในมณฑลบูรพาให้เป็นอิสระเพื่อฉลองครองราชย์ครบ 25 ปี", "ซื้อทาสที่อยู่กับนายทาสครบ 21 ปีปลดปล่อยเป็นอิสระ", "ลดค่าตัวทาสเชลยในมณฑลตะวันตกเฉียงเหนือให้เป็นอัตราเดียวกัน"],
+        1,
+        "พ.ศ. 2420 ทรงสละทรัพย์สินส่วนพระองค์เพื่อนำเงินไปซื้อทาสที่อยู่กับนายทาสครบ 25 ปี ปลดปล่อยเป็นอิสระ ฉลองพระชันษาครบ 2 รอบ (บทที่ 3 หน้า 25)"),
+      cq(3,
+        "หลังสงครามโลกครั้งที่ 2 เกิดชนชั้นกลางของไทย ซึ่งประกอบด้วยกลุ่มใด?",
+        "นักธุรกิจ พ่อค้า และนักการเงินการธนาคาร",
+        ["ไพร่หลวงที่ได้รับการปลดปล่อย", "ขุนนางตระกูลบุนนาค", "ทาสสินไถ่ที่เป็นอิสระ"],
+        3,
+        "หลัง WW2 เกิดชนชั้นกลาง เช่น นักธุรกิจ พ่อค้า นักการเงินการธนาคาร ภายใต้นโยบายผูกพันกับสหรัฐอเมริกาและแผนเศรษฐกิจแบบทุนนิยม (บทที่ 3 หน้า 44)")
+    ];
+
+    const CLAUDE_SET_2 = [
+      // ---------- บทที่ 1 (6 ข้อ) ----------
+      cq(1,
+        "ข้อใดจับคู่ปัญหาของกรุงธนบุรีกับผลที่ตามมาได้ถูกต้อง?",
+        "เมืองอกแตก — ยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำ",
+        ["ท้องคุ้งน้ำ — ยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำ", "วัดขนาบ 2 ข้าง — น้ำกัดเซาะตลิ่งพังทลาย", "ท้องคุ้งน้ำ — พระราชวังมีพื้นที่คับแคบ"],
+        2,
+        "พระราชวังเดิมคับแคบเพราะมีวัดขนาบ 2 ข้าง · ท้องคุ้งน้ำทำให้น้ำกัดเซาะตลิ่งพังและยากต่อการก่อสร้างถาวรวัตถุ · เมืองอกแตกมีตัวเมืองอยู่ทั้งสองฝั่งแม่น้ำ จึงยากแก่การตั้งรับข้าศึก (บทที่ 1 หน้า 4–6)"),
+      cq(1,
+        "พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย และพระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว ทรงเป็นพระมหากษัตริย์รัชกาลที่เท่าใดตามลำดับ?",
+        "รัชกาลที่ 2 และรัชกาลที่ 3",
+        ["รัชกาลที่ 1 และรัชกาลที่ 2", "รัชกาลที่ 3 และรัชกาลที่ 4", "รัชกาลที่ 2 และรัชกาลที่ 4"],
+        0,
+        "ลำดับ: ร.1 พุทธยอดฟ้าจุฬาโลกมหาราช · ร.2 พุทธเลิศหล้านภาลัย · ร.3 นั่งเกล้าเจ้าอยู่หัว (บทที่ 1 หน้า 11)"),
+      cq(1,
+        "พระบาทสมเด็จพระปรเมนทรมหาอานันทมหิดล และพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร ทรงเป็นพระมหากษัตริย์รัชกาลที่เท่าใดตามลำดับ?",
+        "รัชกาลที่ 8 และรัชกาลที่ 9",
+        ["รัชกาลที่ 7 และรัชกาลที่ 8", "รัชกาลที่ 9 และรัชกาลที่ 10", "รัชกาลที่ 6 และรัชกาลที่ 7"],
+        3,
+        "ร.8 พระปรเมนทรมหาอานันทมหิดล · ร.9 พระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร · ร.10 พระวชิรเกล้าเจ้าอยู่หัว (บทที่ 1 หน้า 13)"),
+      cq(1,
+        "ข้อใดเป็นปัจจัยด้านภูมิศาสตร์และเศรษฐกิจที่เอื้อต่อความเจริญรุ่งเรืองของกรุงรัตนโกสินทร์ตอนต้น?",
+        "มีความอุดมสมบูรณ์ และเป็นศูนย์กลางการค้า",
+        ["มีอาวุธสมัยใหม่ตามแบบตะวันตก และเป็นศูนย์กลางการศึกษา", "มีเหมืองแร่ขนาดใหญ่ และเป็นศูนย์กลางการผลิตอุตสาหกรรม", "มีกองทัพเรือที่เข้มแข็ง และเป็นเมืองท่าผูกขาดของชาวตะวันตก"],
+        1,
+        "ปัจจัยของความมั่นคงและเจริญรุ่งเรืองรวมถึง ความอุดมสมบูรณ์ และการเป็นศูนย์กลางการค้า (บทที่ 1 หน้า 10)"),
+      cq(1,
+        "พระบรมมหาราชวังแห่งใหม่ของรัชกาลที่ 1 ตั้งอยู่ในตำแหน่งใดเมื่อเทียบกับพระราชวังเดิม?",
+        "ที่ตำบลบางกอก ฝั่งตรงข้ามกับพระราชวังเดิม",
+        ["ที่ตำบลบางกอก ฝั่งเดียวกับพระราชวังเดิมและติดกับวัดแจ้ง", "ที่ตำบลสำเพ็ง ฝั่งตรงข้ามกับพระราชวังเดิม", "ที่ตำบลบางกอก ทางเหนือของพระราชวังเดิมบนฝั่งธนบุรี"],
+        2,
+        "โปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก ฝั่งตรงข้ามกับพระราชวังเดิม และโยกย้ายชุมชนชาวจีนไปยังบริเวณสำเพ็ง (บทที่ 1 หน้า 8)"),
+      cq(1,
+        "ข้อใดกล่าวถึงปัจจัยที่ทำให้กรุงรัตนโกสินทร์มั่นคงและเจริญรุ่งเรืองได้ถูกต้อง?<br>ก. พระมหากษัตริย์ทรงพระปรีชาสามารถด้านการทำสงคราม<br>ข. มีที่ตั้งทางยุทธศาสตร์ที่เหมาะสม<br>ค. ประเทศเพื่อนบ้านมีกำลังเข้มแข็งและร่วมมือกับไทย",
+        "ก และ ข เท่านั้น",
+        ["ข และ ค เท่านั้น", "ก และ ค เท่านั้น", "ก ข และ ค"],
+        1,
+        "ข้อ ก และ ข เป็นปัจจัยตามเนื้อหา ส่วนข้อ ค ไม่ถูกต้อง เพราะประเทศเพื่อนบ้านมีปัญหาภายในและต้องรับมือภัยคุกคามจากต่างชาติ จึงเอื้อต่อความมั่นคงของไทย (บทที่ 1 หน้า 10)"),
+
+      // ---------- บทที่ 2 (13 ข้อ) ----------
+      cq(2,
+        "ในระบบจตุสดมภ์ กรมนามีหน้าที่ตรงกับข้อใด?",
+        "ส่งเสริมการทำนาและเก็บภาษีข้าว",
+        ["ดูแลภาษี การค้าขาย และการติดต่อต่างประเทศ", "ดูแลรักษาความสงบเรียบร้อยในพระนคร", "ดูแลพระราชวังและพระราชพิธี"],
+        0,
+        "กรมนาส่งเสริมการทำนาและเก็บภาษีข้าว (บทที่ 2 หน้า 5)"),
+      cq(2,
+        "หัวเมืองชั้นนอกที่แบ่งตามขนาดและความสำคัญ เรียงตามลำดับในเนื้อหาที่เรียนคือข้อใด?",
+        "เมืองตรี เมืองโท และเมืองเอก",
+        ["เมืองเอก เมืองโท และเมืองตรี", "เมืองจัตวา เมืองตรี และเมืองโท", "เมืองโท เมืองเอก และเมืองจัตวา"],
+        3,
+        "หัวเมืองชั้นนอกแบ่งเป็นเมืองตรี เมืองโท และเมืองเอก ตามลำดับขนาดและความสำคัญ ส่วนเมืองจัตวาคือหัวเมืองชั้นใน (บทที่ 2 หน้า 6)"),
+      cq(2,
+        "ข้อใดเกี่ยวกับกฎหมายตราสามดวงถูกต้อง?",
+        "รัชกาลที่ 1 โปรดเกล้าฯ ให้ชำระกฎหมายที่ใช้มาตั้งแต่สมัยอยุธยา และให้อาลักษณ์คัดลอกไว้ 3 ฉบับ",
+        ["รัชกาลที่ 1 โปรดเกล้าฯ ให้ร่างกฎหมายขึ้นใหม่ทั้งหมดตามแบบตะวันตก และคัดลอกไว้ 5 ฉบับ", "รัชกาลที่ 2 โปรดเกล้าฯ ให้ชำระกฎหมายจากสมัยสุโขทัย และคัดลอกไว้ 3 ฉบับ", "รัชกาลที่ 4 โปรดเกล้าฯ ให้ชำระกฎหมายที่ใช้มาตั้งแต่สมัยอยุธยา และคัดลอกไว้ 3 ฉบับ"],
+        1,
+        "ในสมัย ร.1 โปรดเกล้าฯ ให้ชำระกฎหมายที่ใช้มาตั้งแต่สมัยอยุธยา เรียกว่า กฎหมายตราสามดวง และให้อาลักษณ์คัดลอกไว้เป็น 3 ฉบับ (บทที่ 2 หน้า 7–8)"),
+      cq(2,
+        "การปกครองสมัยรัชกาลที่ 4 มีลักษณะตรงกับข้อใด?",
+        "เช่นเดียวกับสมัยรัชกาลที่ 1–3 คือมีอัครมหาเสนาบดี 2 ตำแหน่ง และจตุสดมภ์ 4 ตำแหน่ง",
+        ["แบ่งส่วนราชการเป็น 12 กระทรวงโดยมีเสนาบดีดูแลรับผิดชอบ", "แบ่งการปกครองเป็นมณฑลและเทศาภิบาลขึ้นตรงต่อกระทรวงมหาดไทย", "ตั้งอภิรัฐมนตรีสภา องคมนตรีสภา และเสนาบดีสภาเพื่อให้เจ้านายและขุนนางมีส่วนร่วม"],
+        2,
+        "การปกครองสมัย ร.4 มีลักษณะเช่นเดียวกับสมัย ร.1–3 คือมีอัครมหาเสนาบดี 2 ตำแหน่ง (สมุหพระกลาโหมและสมุหนายก) และจตุสดมภ์ 4 ตำแหน่ง (บทที่ 2 หน้า 11)"),
+      cq(2,
+        "เมื่อตั้งกระทรวงมหาดไทยและกระทรวงกลาโหมใน พ.ศ. 2435 ข้อใดจับคู่กระทรวงกับหัวเมืองที่ดูแลได้ถูกต้อง?",
+        "มหาดไทย — หัวเมืองฝ่ายเหนือ อีสาน และประเทศราชลาว; กลาโหม — หัวเมืองฝ่ายใต้ ตะวันออก ตะวันตก และประเทศราชมลายู",
+        ["มหาดไทย — หัวเมืองฝ่ายใต้และประเทศราชมลายู; กลาโหม — หัวเมืองฝ่ายเหนือและประเทศราชลาว", "มหาดไทย — ดูแลกิจการตำรวจและราชทัณฑ์; กลาโหม — ดูแลภาษีอากร", "มหาดไทย — ดูแลเฉพาะเขตเมืองหลวง; กลาโหม — ดูแลกิจการพระสงฆ์"],
+        0,
+        "ใน พ.ศ. 2435 มหาดไทยดูแลหัวเมืองฝ่ายเหนือ อีสาน และประเทศราชลาว ส่วนกลาโหมดูแลหัวเมืองฝ่ายใต้ ตะวันออก ตะวันตก และประเทศราชมลายู (บทที่ 2 หน้า 18)"),
+      cq(2,
+        "กระทรวงเมืองซึ่งตั้งใน พ.ศ. 2435 ต่อมาเปลี่ยนเป็นกระทรวงใด และมีเขตความรับผิดชอบอย่างไร?",
+        "กระทรวงนครบาล ดูแลเฉพาะเขตเมืองหลวง",
+        ["กระทรวงมหาดไทย ดูแลการปกครองทั่วราชอาณาจักร", "กระทรวงโยธาธิการ ดูแลการก่อสร้างถนนและขุดคลอง", "กระทรวงยุติธรรม ดูแลการศาลทั่วประเทศ"],
+        3,
+        "กระทรวงเมืองดูแลกิจการตำรวจ ควบคุมบัญชีคน และการราชทัณฑ์ ภายหลังเปลี่ยนเป็นกระทรวงนครบาล ดูแลเฉพาะเขตเมืองหลวง (บทที่ 2 หน้า 19)"),
+      cq(2,
+        "ข้อใดเกี่ยวกับกฎหมายสูงสุดฉบับแรกของไทยหลังการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 ถูกต้อง?",
+        "พระราชบัญญัติธรรมนูญการปกครองแผ่นดินสยามชั่วคราว ร่างโดยหลวงประดิษฐ์มนูธรรม ลงพระปรมาภิไธยวันที่ 27 มิถุนายน พ.ศ. 2475",
+        ["พระราชบัญญัติธรรมนูญการปกครองแผ่นดินสยามชั่วคราว ร่างโดยพระยากัลยาณไมตรี ลงพระปรมาภิไธยวันที่ 10 ธันวาคม พ.ศ. 2475", "รัฐธรรมนูญแห่งราชอาณาจักรไทย พ.ศ. 2511 ร่างโดยหลวงประดิษฐ์มนูธรรม", "พระราชบัญญัติธรรมนูญการปกครองแผ่นดินสยามชั่วคราว ร่างโดยพันเอกพระยาพหลพลพยุหเสนา ลงพระปรมาภิไธยวันที่ 24 มิถุนายน พ.ศ. 2475"],
+        1,
+        "หลวงประดิษฐ์มนูธรรมร่างธรรมนูญฉบับชั่วคราวทูลเกล้าฯ ถวาย ร.7 ทรงลงพระปรมาภิไธยวันที่ 27 มิถุนายน พ.ศ. 2475 และประกาศใช้ในบ่ายวันนั้น นับเป็นรัฐธรรมนูญฉบับแรกของไทย (บทที่ 2 หน้า 46–47)"),
+      cq(2,
+        "ผู้ใดอ่านประกาศของคณะปฏิวัติที่ลานพระบรมรูปทรงม้า ในเช้าวันที่ 24 มิถุนายน พ.ศ. 2475?",
+        "พันเอกพระยาพหลพลพยุหเสนา",
+        ["หลวงประดิษฐ์มนูธรรม", "พระยามโนปกรณ์นิติธาดา", "พันเอกหลวงพิบูลสงคราม"],
+        2,
+        "ขณะที่ ร.7 ประทับที่พระราชวังไกลกังวล พันเอกพระยาพหลพลพยุหเสนาอ่านประกาศของคณะปฏิวัติที่ลานพระบรมรูปทรงม้า และส่งกำลังเข้าควบคุมสถานที่ราชการ (บทที่ 2 หน้า 44)"),
+      cq(2,
+        "ข้อใดจับคู่หลักของคณะราษฎรกับความหมายได้ถูกต้อง?",
+        "หลักเศรษฐกิจ — บำรุงความสุขสมบูรณ์ของประชาชน",
+        ["หลักความปลอดภัย — รักษาความเป็นเอกราชทั้งหลาย", "หลักเอกราช — รักษาความปลอดภัยภายในประเทศ", "หลักเสรีภาพ — ราษฎรมีสิทธิเสมอกัน"],
+        0,
+        "เอกราช = รักษาความเป็นเอกราช · ความปลอดภัย = รักษาความปลอดภัยภายในประเทศ · เศรษฐกิจ = บำรุงความสุขสมบูรณ์ของประชาชน · เสมอภาค = ราษฎรมีสิทธิเสมอกัน (บทที่ 2 หน้า 45)"),
+      cq(2,
+        "ข้อใดเป็นผลจากเค้าโครงการเศรษฐกิจที่ร่างโดยหลวงประดิษฐ์มนูธรรม?",
+        "เกิดความแตกแยกในหมู่คณะราษฎร ระหว่างกลุ่มคนรุ่นใหม่ที่สนับสนุนกับกลุ่มขุนนางเก่าที่คัดค้าน",
+        ["เกิดการเปลี่ยนชื่อประเทศจากสยามเป็นไทย", "เกิดกบฏ ร.ศ. 130 โดยกลุ่มนายทหารหนุ่ม", "เกิดการประกาศใช้รัฐธรรมนูญฉบับแรกของไทย"],
+        3,
+        "เค้าโครงการเศรษฐกิจก่อให้เกิดความแตกแยกในหมู่คณะราษฎร ระหว่างกลุ่มคนรุ่นใหม่ที่สนับสนุนและกลุ่มขุนนางเก่าที่คัดค้าน (บทที่ 2 หน้า 50)"),
+      cq(2,
+        "หลังพันเอกพระยาพหลพลพยุหเสนายุบสภาและมีการเลือกตั้งใหม่ ผู้ใดได้เป็นนายกรัฐมนตรี และมีนโยบายใด?",
+        "พันเอกหลวงพิบูลสงคราม — นโยบายชาตินิยมและรัฐนิยม 12 ประการ",
+        ["พระยามโนปกรณ์นิติธาดา — นโยบายชาตินิยมและรัฐนิยม 12 ประการ", "พันเอกหลวงพิบูลสงคราม — นโยบายเร่งพัฒนาเศรษฐกิจเพื่อต่อต้านคอมมิวนิสต์", "จอมพลสฤษดิ์ ธนะรัชต์ — นโยบายฟื้นฟูสถาบันกษัตริย์"],
+        1,
+        "หลังยุบสภาและเลือกตั้งใหม่ พันเอกหลวงพิบูลสงครามได้เป็นนายกรัฐมนตรี ใช้นโยบายชาตินิยม ประกาศรัฐนิยม 12 ประการ และนำประเทศสู่สงครามโลกครั้งที่ 2 (บทที่ 2 หน้า 54)"),
+      cq(2,
+        "ข้อใดถูกต้องเกี่ยวกับประเทศไทยช่วงสงครามโลกครั้งที่ 2?",
+        "ไทยถูกกองทัพญี่ปุ่นเข้าควบคุม รัฐบาลเข้าร่วมกับญี่ปุ่นเป็นฝ่ายอักษะ และประกาศสงครามกับอังกฤษและสหรัฐอเมริกา",
+        ["ไทยเป็นกลางตลอดสงคราม ไม่ถูกกองทัพต่างชาติเข้าควบคุม", "ไทยเข้าร่วมฝ่ายสัมพันธมิตร และประกาศสงครามกับญี่ปุ่น", "ไทยเสียสถานะประเทศผู้แพ้สงครามและต้องจ่ายค่าปฏิกรรมสงครามทั้งหมด"],
+        2,
+        "ช่วง WW2 ไทยถูกญี่ปุ่นควบคุม รัฐบาลเข้าร่วมเป็นฝ่ายอักษะและประกาศสงครามกับอังกฤษและสหรัฐฯ ต่อมาขบวนการเสรีไทยช่วยให้ไทยรอดพ้นจากสถานะประเทศผู้แพ้สงคราม (บทที่ 2 หน้า 55)"),
+      cq(2,
+        "เหตุการณ์ 6 ตุลาคม พ.ศ. 2519 เป็นอย่างไร?",
+        "กำลังตำรวจร่วมกับกลุ่มบุคคลติดอาวุธบุกเข้ามหาวิทยาลัยธรรมศาสตร์ ยิงผู้ชุมนุม แล้วคณะปฏิรูปการปกครองแผ่นดินปราบปรามแกนนำนิสิตนักศึกษา ซึ่งต้องหลบหนีเข้าป่าไปร่วมกับพรรคคอมมิวนิสต์แห่งประเทศไทย",
+        ["ผู้ชุมนุมที่มหาวิทยาลัยธรรมศาสตร์ยึดอำนาจรัฐบาลและตั้งคณะปฏิรูปการปกครองแผ่นดิน", "ทหารและตำรวจสลายการชุมนุมที่ท้องสนามหลวง จนนำไปสู่เหตุการณ์พฤษภาทมิฬ", "ประชาชนเดินขบวนต่อต้านจอมพลถนอม จนต้องลาออกตามพระบรมราชโองการ"],
+        0,
+        "6 ตุลาคม 2519 ตำรวจร่วมกับกลุ่มบุคคลติดอาวุธบุกเข้ามหาวิทยาลัยธรรมศาสตร์ ยิงผู้ชุมนุม ต่อมาคณะปฏิรูปการปกครองแผ่นดินปราบปรามแกนนำนิสิตนักศึกษา ซึ่งหลบหนีเข้าป่าไปร่วมกับพรรคคอมมิวนิสต์แห่งประเทศไทย (บทที่ 2 หน้า 61–62)"),
+
+      // ---------- บทที่ 3 (11 ข้อ) ----------
+      cq(3,
+        "กลุ่มบุคคลในข้อใดจัดเป็น 'ชนชั้นปกครอง' ในสังคมไทยสมัยรัตนโกสินทร์ตอนต้น?",
+        "พระมหากษัตริย์ เจ้านาย และขุนนาง",
+        ["เจ้านาย ขุนนาง และไพร่", "ขุนนาง ไพร่ และทาส", "พระมหากษัตริย์ ขุนนาง และพระสงฆ์"],
+        1,
+        "ชนชั้นปกครอง ได้แก่ พระมหากษัตริย์ เจ้านาย และขุนนาง · ชนชั้นใต้ปกครอง ได้แก่ ไพร่และทาส · พระสงฆ์เป็นชนชั้นพิเศษที่ไม่จัดเป็นชนชั้นใด (บทที่ 3 หน้า 4)"),
+      cq(3,
+        "เมื่อพบว่าพระสงฆ์รูปใดไม่ตั้งอยู่ในพระธรรมวินัย พระมหากษัตริย์พระองค์ใดทรงมีนโยบายให้จับสึก?",
+        "รัชกาลที่ 3 โดยให้สำรวจความประพฤติของพระสงฆ์",
+        ["รัชกาลที่ 1 โดยออกกฎหมายสำหรับสงฆ์", "รัชกาลที่ 2 โดยส่งสมณทูตไปลังกา", "รัชกาลที่ 4 โดยตั้งธรรมยุติกนิกาย"],
+        2,
+        "การกวดขันพระธรรมวินัย: ร.1 ออกกฎหมายสำหรับสงฆ์ · ร.3 ให้สำรวจความประพฤติของพระสงฆ์ รูปใดไม่ตั้งอยู่ในพระธรรมวินัยให้จับสึก (บทที่ 3 หน้า 6)"),
+      cq(3,
+        "ในสมัยรัชกาลที่ 4 พระมหากษัตริย์ทรงมีพระราชนโยบายต่อพระสงฆ์ต่างนิกายอย่างไร?",
+        "ทรงอุปถัมภ์พระสงฆ์ทั้งธรรมยุติกนิกายและมหานิกายเสมอกัน",
+        ["ทรงอุปถัมภ์เฉพาะธรรมยุติกนิกายซึ่งทรงก่อตั้ง", "ทรงยกเลิกมหานิกายและให้ทุกรูปสังกัดธรรมยุติกนิกาย", "ทรงให้สอบแปลพระปริยัติธรรมแบบข้อเขียนแทนการแปลปากเปล่า"],
+        0,
+        "การทำนุบำรุงพระศาสนาสมัย ร.4: ทรงอุปถัมภ์พระสงฆ์ทั้งธรรมยุติกนิกายและมหานิกายเสมอกัน (บทที่ 3 หน้า 32) ส่วนการสอบข้อเขียนเป็นของสมัย ร.6"),
+      cq(3,
+        "ข้อใดเป็นการทำนุบำรุงพระศาสนาในสมัยรัชกาลที่ 5?",
+        "ตราพระราชบัญญัติลักษณะปกครองคณะสงฆ์ ร.ศ. 121 และสร้างวัดราชบพิธสถิตมหาสีมาราม",
+        ["เปลี่ยนการสอบไล่พระปริยัติธรรมจากการแปลปากเปล่าเป็นการสอบข้อเขียน", "ทรงผนวชและตั้งคณะสงฆ์ฝ่ายธรรมยุติกนิกาย", "ส่งสมณทูตไปลังกาและนำหน่อพระศรีมหาโพธิ์กลับมา 6 ต้น"],
+        3,
+        "ร.5: สร้างวัดราชบพิธสถิตมหาสีมาราม · ตราพระราชบัญญัติลักษณะปกครองคณะสงฆ์ ร.ศ. 121 · ชำระพระไตรปิฎกและสร้างฉบับพิมพ์ครั้งแรก · ก่อตั้งมหาจุฬาลงกรณราชวิทยาลัยและมหามกุฏราชวิทยาลัย (บทที่ 3 หน้า 33)"),
+      cq(3,
+        "แอนนา เลียวโนเวนส์ ได้รับการว่าจ้างในสมัยรัชกาลใด และทำหน้าที่อะไร?",
+        "สมัยรัชกาลที่ 4 เป็นครูสอนภาษาอังกฤษ วิทยาศาสตร์ และวรรณคดีแก่พระราชโอรสและพระราชธิดา",
+        ["สมัยรัชกาลที่ 5 เป็นครูสอนภาษาอังกฤษให้เจ้านายในโรงเรียนนายทหารมหาดเล็ก", "สมัยรัชกาลที่ 4 เป็นครูสอนวิชาแม่บ้านแม่เรือนแก่สตรีในวัง", "สมัยรัชกาลที่ 6 เป็นครูสอนภาษาอังกฤษในจุฬาลงกรณ์มหาวิทยาลัย"],
+        1,
+        "สมัย ร.4 ทรงจ้างนางแอนนา เลียวโนเวนส์ เป็นครูสอนภาษาอังกฤษ วิทยาศาสตร์ และวรรณคดีให้แก่พระราชโอรสและพระราชธิดาในพระบรมมหาราชวัง (บทที่ 3 หน้า 35)"),
+      cq(3,
+        "ข้อใดจับคู่สถานศึกษา/ทุนการศึกษากับสิ่งที่ทำในสมัยรัชกาลที่ 5 ได้ถูกต้อง?",
+        "โรงเรียนนายทหารมหาดเล็ก (โรงเรียนพระตำหนักสวนกุหลาบ) — ฝึกวิชาการทหาร",
+        ["โรงเรียนวัดมหรรณพาราม — สอนภาษาอังกฤษแก่เจ้านาย", "คิงสกอลาร์ชิป — ส่งนักเรียนไปศึกษาต่อต่างประเทศปีละ 10 คน", "โรงเรียนข้าราชการพลเรือน — ยกฐานะเป็นจุฬาลงกรณ์มหาวิทยาลัยในสมัยรัชกาลที่ 5"],
+        2,
+        "ร.5: โรงเรียนสอนภาษาอังกฤษสำหรับเจ้านาย · โรงเรียนนายทหารมหาดเล็กฝึกวิชาการทหาร · โรงเรียนราษฎรแห่งแรกคือวัดมหรรณพาราม · ทุนคิงสกอลาร์ชิปส่งนักเรียนปีละ 2 คน · การยกฐานะเป็นจุฬาลงกรณ์มหาวิทยาลัยเกิดสมัย ร.6 (บทที่ 3 หน้า 36–37)"),
+      cq(3,
+        "พระราชบัญญัติประถมศึกษาสมัยรัชกาลที่ 6 กำหนดเรื่องใด?",
+        "ให้เด็กชายหญิงทุกคนที่มีอายุตั้งแต่ 7–8 ปี ต้องเข้าเรียนระดับประถมศึกษา เพื่อให้อ่านออกเขียนได้",
+        ["ให้เฉพาะเด็กชายในตระกูลขุนนางเข้าเรียนในวัง", "ให้เด็กทุกคนที่อายุ 18 ปีเข้ารับราชการทหาร", "ให้ทุกคนที่อายุครบ 21 ปีเลือกประกอบอาชีพได้อิสระ"],
+        0,
+        "สมัย ร.6 ประกาศพระราชบัญญัติประถมศึกษา กำหนดให้เด็กชายหญิงทุกคนที่มีอายุตั้งแต่ 7–8 ปี ต้องเข้าเรียนระดับประถมศึกษา เพื่อให้อ่านออกเขียนได้ (บทที่ 3 หน้า 37)"),
+      cq(3,
+        "ข้อใดจับคู่รัชกาลกับสิ่งที่ทรงพัฒนาด้านสาธารณูปโภคได้ถูกต้อง?",
+        "ร.4 — ขุดคลองผดุงกรุงเกษมและสร้างถนนเจริญกรุง; ร.6 — สร้างสะพานพระราม 6 และตั้งโรงพยาบาลจุฬาลงกรณ์",
+        ["ร.4 — ทางรถไฟและโทรเลข; ร.6 — ถนนเจริญกรุง", "ร.4 — สะพานพระราม 6; ร.6 — คลองผดุงกรุงเกษม", "ร.5 — คลองผดุงกรุงเกษม; ร.6 — ถนนเจริญกรุง"],
+        3,
+        "ร.4: คลองผดุงกรุงเกษม ถนนเจริญกรุง ฯลฯ · ร.5: ถนนและสะพาน ทางรถไฟ ไปรษณีย์โทรเลข โทรศัพท์ · ร.6: สะพานพระราม 6 เขื่อนพระราม 6 โรงพยาบาลจุฬาลงกรณ์ (บทที่ 3 หน้า 29–31)"),
+      cq(3,
+        "ข้อใดเป็นการปรับปรุงวิถีชีวิตของคนในสังคมตามนโยบายรัฐนิยมสมัยจอมพล ป. พิบูลสงคราม?",
+        "ให้เคารพธงชาติ ออกกำลังกาย ทำสวนครัว และฟังวิทยุกรมโฆษณาการ",
+        ["ให้ส่งบุตรหลานไปบวชเรียนกับพระสงฆ์เพื่ออ่านออกเขียนได้", "ให้นุ่งโจงกระเบนและรับประทานอาหารด้วยมือเพื่อรักษาประเพณี", "ให้ประชาชนเปลี่ยนวันชาติเป็นวันที่ 10 ธันวาคม"],
+        1,
+        "รัฐนิยมปรับปรุงวิถีชีวิต เช่น เคารพธงชาติ ออกกำลังกาย ทำสวนครัว เลี้ยงสัตว์ ปลูกต้นไม้ ฟังวิทยุกรมโฆษณาการ อ่านหนังสือ ฟังเทศน์ และกำหนดวันชาติใหม่คือ 24 มิถุนายน (บทที่ 3 หน้า 40–41)"),
+      cq(3,
+        "การฟื้นฟูสถาบันพระมหากษัตริย์ ซึ่งเป็นส่วนหนึ่งของนโยบายเร่งพัฒนาเศรษฐกิจและสังคมเพื่อต่อต้านภัยคอมมิวนิสต์ เกิดขึ้นในสมัยผู้นำคนใด?",
+        "จอมพลสฤษดิ์ ธนะรัชต์",
+        ["จอมพล ป. พิบูลสงคราม", "จอมพลถนอม กิตติขจร", "พลเอกเปรม ติณสูลานนท์"],
+        2,
+        "การฟื้นฟูสถาบันกษัตริย์เกิดขึ้นในสมัยจอมพลสฤษดิ์ ธนะรัชต์ พร้อมการขยายตัวทางการศึกษาและเศรษฐกิจ (บทที่ 3 หน้า 43)"),
+      cq(3,
+        "ข้อใดเป็นลักษณะการจัดการศึกษาในสมัยประชาธิปไตย?",
+        "ขยายการศึกษาภาคบังคับ เพิ่มงบประมาณ แยกระดับเป็นสามัญศึกษา อาชีวศึกษา อุดมศึกษา พลศึกษา และการศึกษาผู้ใหญ่ ซึ่งช่วยให้เข้าสู่อาชีพรับราชการและเลื่อนฐานะทางสังคมสูงขึ้น",
+        ["ให้บุตรหลานสามัญชนเรียนกับพระสงฆ์เป็นหลัก และขุนนางส่งบุตรหลานเข้าวัง", "จำกัดการศึกษาเฉพาะในระดับประถมศึกษา เพื่อลดภาระงบประมาณ", "ส่งเสริมให้เรียนเฉพาะอาชีวศึกษา เพื่อเปลี่ยนแรงงานเกษตรสู่อุตสาหกรรมเท่านั้น"],
+        0,
+        "การศึกษาสมัยประชาธิปไตย: ขยายการศึกษาภาคบังคับ เพิ่มงบประมาณ แยกระดับการศึกษา และส่งผลต่อการเข้าสู่อาชีพรับราชการและการเลื่อนฐานะทางสังคม (บทที่ 3 หน้า 46)")
+    ];
+
+    const CLAUDE_SET_3 = [
+      // ---------- บทที่ 1 (6 ข้อ) ----------
+      cq(1,
+        "ข้อใดกล่าว <strong>ไม่ถูกต้อง</strong> เกี่ยวกับเหตุผลที่ย้ายราชธานีจากกรุงธนบุรีมายังฝั่งตะวันออก?",
+        "ฝั่งตะวันออกเป็นป่าทึบ จึงใช้เป็นแนวป้องกันข้าศึกได้ดีกว่า",
+        ["พระราชวังเดิมคับแคบ เพราะมีวัดแจ้งและวัดท้ายตลาดขนาบสองข้าง", "กรุงธนบุรีตั้งอยู่บนท้องคุ้งน้ำ ทำให้ตลิ่งถูกกัดเซาะพังทลาย", "กรุงธนบุรีเป็นเมืองอกแตก จึงยากแก่การตั้งรับข้าศึกที่ยกมาตามลำน้ำ"],
+        3,
+        "ฝั่งตะวันออกเป็นท้องทุ่งโล่งที่ขยายเมืองได้ ไม่ใช่ป่าทึบ ส่วนข้ออื่นเป็นปัญหาของกรุงธนบุรีตามเนื้อหา (บทที่ 1 หน้า 4–6, 8)"),
+      cq(1,
+        "ข้อใดเป็นสิ่งที่รัชกาลที่ 1 ทรงโปรดเกล้าฯ ให้ทำในการสถาปนาราชธานีใหม่?",
+        "สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก และสร้างวัดพระศรีรัตนศาสดารามในเขตพระบรมมหาราชวัง",
+        ["สร้างวัดสุทัศนเทพวรารามในเขตพระบรมมหาราชวัง และย้ายพระแก้วมรกตไปวัดแจ้ง", "ย้ายพระราชวังเดิมจากธนบุรีมาสร้างเป็นวัดอรุณราชวราราม", "สร้างพระบรมบรรพตที่วัดสระเกศเป็นแห่งแรก"],
+        1,
+        "โปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังใหม่ที่ตำบลบางกอก และสร้างวัดพระศรีรัตนศาสดาราม (วัดพระแก้ว) ในเขตพระบรมมหาราชวังเพื่อประดิษฐานพระพุทธมหามณีรัตนปฏิมากร (บทที่ 1 หน้า 8–9)"),
+      cq(1,
+        "ข้อใดเรียงลำดับรัชกาลของพระมหากษัตริย์ราชวงศ์จักรีจากก่อนไปหลังได้ถูกต้อง?<br>ก. พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว<br>ข. พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว<br>ค. พระบาทสมเด็จพระปกเกล้าเจ้าอยู่หัว<br>ง. พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย",
+        "ง → ข → ก → ค",
+        ["ข → ง → ก → ค", "ง → ข → ค → ก", "ข → ง → ค → ก"],
+        2,
+        "ร.2 พุทธเลิศหล้านภาลัย (ง) → ร.3 นั่งเกล้า (ข) → ร.5 จุลจอมเกล้า (ก) → ร.7 ปกเกล้า (ค) (บทที่ 1 หน้า 11–12)"),
+      cq(1,
+        "ข้อใดเรียงลำดับพระมหากษัตริย์รัชกาลที่ 8 ถึงรัชกาลที่ 10 ได้ถูกต้อง?",
+        "อานันทมหิดล → ภูมิพลอดุลยเดช → วชิรเกล้า",
+        ["ภูมิพลอดุลยเดช → อานันทมหิดล → วชิรเกล้า", "อานันทมหิดล → วชิรเกล้า → ภูมิพลอดุลยเดช", "วชิรเกล้า → ภูมิพลอดุลยเดช → อานันทมหิดล"],
+        0,
+        "ร.8 พระปรเมนทรมหาอานันทมหิดล · ร.9 พระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดช · ร.10 พระวชิรเกล้าเจ้าอยู่หัว (บทที่ 1 หน้า 13)"),
+      cq(1,
+        "ปัญหาใดของกรุงธนบุรีส่งผลให้ยากต่อการก่อสร้างถาวรวัตถุ?",
+        "ตั้งอยู่บนท้องคุ้งน้ำ น้ำกัดเซาะตลิ่งพังทลาย",
+        ["เป็นเมืองอกแตก มีตัวเมืองอยู่ทั้งสองฝั่งแม่น้ำ", "มีวัดขนาบสองข้างพระราชวัง", "อยู่ห่างจากอ่าวไทยมากเกินไป"],
+        3,
+        "กรุงธนบุรีตั้งอยู่บนท้องคุ้งน้ำ น้ำกัดเซาะตลิ่งพังทลาย ทำให้ยากต่อการก่อสร้างถาวรวัตถุ (บทที่ 1 หน้า 5)"),
+      cq(1,
+        "ข้อใดอธิบายการเปลี่ยนที่ตั้งราชธานีจากสมัยธนบุรีสู่สมัยรัตนโกสินทร์ได้ถูกต้อง?",
+        "จากพระราชวังเดิมที่คับแคบบนฝั่งธนบุรี ไปยังพระบรมมหาราชวังใหม่ที่ตำบลบางกอก ฝั่งตะวันออกซึ่งเป็นท้องทุ่งโล่ง",
+        ["จากฝั่งตะวันออกที่เป็นท้องทุ่งโล่ง ไปยังฝั่งธนบุรีที่ขยายเมืองได้ง่ายกว่า", "จากตำบลบางกอก ไปยังสำเพ็ง เพราะเป็นศูนย์กลางการค้าของชาวจีน", "จากกรุงธนบุรีไปยังกรุงศรีอยุธยาเดิม เพื่อฟื้นฟูราชธานีเก่า"],
+        1,
+        "ร.1 ย้ายจากพระราชวังเดิมที่คับแคบในกรุงธนบุรีมาสร้างพระบรมมหาราชวังที่ตำบลบางกอก ฝั่งตะวันออกที่เป็นท้องทุ่งโล่ง ส่วนชุมชนจีนถูกโยกย้ายไปสำเพ็ง (บทที่ 1 หน้า 4, 8)"),
+
+      // ---------- บทที่ 2 (13 ข้อ) ----------
+      cq(2,
+        "กรมเมือง (นครบาล) ในระบบจตุสดมภ์ มีหน้าที่ตรงกับข้อใด?",
+        "ดูแลรักษาความสงบเรียบร้อยในพระนคร",
+        ["ดูแลภาษี การค้าขาย และการใช้จ่าย", "ดูแลพระราชวังและพระราชพิธี", "ส่งเสริมการทำนาและเก็บภาษีข้าว"],
+        1,
+        "กรมเมืองหรือนครบาลดูแลรักษาความสงบเรียบร้อยในพระนคร (บทที่ 2 หน้า 5)"),
+      cq(2,
+        "ข้อใดกล่าว <strong>ไม่ถูกต้อง</strong> เกี่ยวกับหัวเมืองประเทศราช?",
+        "ตั้งอยู่ไม่ห่างจากราชธานี และอยู่ใต้การควบคุมอย่างใกล้ชิด",
+        ["เป็นหัวเมืองต่างชาติตามแนวชายแดน", "ผู้ปกครองมีอิสระในการปกครอง แต่ต้องปฏิบัติตามนโยบายของเมืองหลวง", "ต้องถวายเครื่องราชบรรณาการ 3 ปีต่อครั้ง"],
+        2,
+        "หัวเมืองที่อยู่ใกล้ราชธานีและถูกควบคุมอย่างใกล้ชิดคือหัวเมืองชั้นใน (ชั้นจัตวา) ส่วนหัวเมืองประเทศราชเป็นหัวเมืองต่างชาติตามชายแดน มีอิสระ แต่ต้องถวายเครื่องราชบรรณาการ 3 ปีต่อครั้ง (บทที่ 2 หน้า 6)"),
+      cq(2,
+        "ข้อใดจับคู่รัชกาลกับกฎหมายที่ประกาศใช้ได้ถูกต้อง?",
+        "ร.1 — กฎหมายตราสามดวง; ร.2 — พระราชบัญญัติห้ามสูบฝิ่นและซื้อขายฝิ่น; ร.3 — กฎหมายลักษณะโจรห้าเส้น",
+        ["ร.1 — กฎหมายลักษณะโจรห้าเส้น; ร.2 — กฎหมายตราสามดวง; ร.3 — พระราชบัญญัติห้ามสูบฝิ่น", "ร.1 — พระราชบัญญัติห้ามสูบฝิ่น; ร.2 — กฎหมายลักษณะโจรห้าเส้น; ร.3 — กฎหมายตราสามดวง", "ร.1 — กฎหมายตราสามดวง; ร.2 — กฎหมายลักษณะโจรห้าเส้น; ร.3 — พระราชบัญญัติห้ามสูบฝิ่น"],
+        0,
+        "ร.1 ชำระกฎหมายตราสามดวง · ร.2 พระราชกำหนดสักเลกและพระราชบัญญัติห้ามสูบฝิ่น · ร.3 กฎหมายลักษณะโจรห้าเส้น (บทที่ 2 หน้า 7–10)"),
+      cq(2,
+        "สภาที่ปรึกษาในพระองค์ (องคมนตรีสภา หรือ Privy Council) ที่รัชกาลที่ 5 ทรงตั้ง มีหน้าที่ตรงกับข้อใด?",
+        "ถวายคำปรึกษาเรื่องที่ทรงปรึกษา สอดส่องดูแลทุกข์สุขของราษฎร และหน้าที่อื่นตามรับสั่ง",
+        ["ถวายคำปรึกษาเรื่องพระราชกำหนดกฎหมาย โดยประกอบด้วยขุนนางชั้นพระยา", "ประชุมปรึกษาข้อราชการโดยมีพระมหากษัตริย์ทรงเป็นประธาน", "ถวายคำปรึกษาข้อราชการทั้งปวงโดยประกอบด้วยพระบรมวงศานุวงศ์ชั้นผู้ใหญ่"],
+        3,
+        "สภาที่ปรึกษาในพระองค์ (องคมนตรีสภา) ทำหน้าที่กราบทูลเรื่องที่พระมหากษัตริย์ทรงปรึกษา สอดส่องดูแลทุกข์สุขของราษฎร และหน้าที่อื่นตามรับสั่ง (บทที่ 2 หน้า 15)"),
+      cq(2,
+        "พระราชบัญญัติทาส รัตนโกสินทรศก 124 ตรงกับ พ.ศ. 2448 ดังนั้นกบฏ ร.ศ. 130 ในสมัยรัชกาลที่ 6 ตรงกับ พ.ศ. ใด?",
+        "พ.ศ. 2454",
+        ["พ.ศ. 2451", "พ.ศ. 2455", "พ.ศ. 2458"],
+        1,
+        "ร.ศ. 124 = พ.ศ. 2448 จึงได้ พ.ศ. = ร.ศ. + 2324 ดังนั้น ร.ศ. 130 = พ.ศ. 2454 (บทที่ 3 หน้า 28 และบทที่ 2 หน้า 38)"),
+      cq(2,
+        "ข้อใดเป็นการเปลี่ยนแปลงการปกครองส่วนกลางในสมัยรัชกาลที่ 6?",
+        "ตั้งกระทรวงทหารเรือและกระทรวงมุรธาธิการ ยุบรวมกระทรวงนครบาลเข้ากับกระทรวงมหาดไทย และเปลี่ยนชื่อกระทรวงโยธาธิการเป็นกระทรวงคมนาคม",
+        ["จัดตั้ง 12 กระทรวงเป็นครั้งแรก โดยมีเสนาบดีดูแลรับผิดชอบ", "แต่งตั้งอภิรัฐมนตรีสภา องคมนตรีสภา และเสนาบดีสภา", "ยกเลิกจตุสดมภ์ และยุบตำแหน่งสมุหพระกลาโหมและสมุหนายก"],
+        0,
+        "ร.6 ส่วนกลาง: ตั้งกระทรวงทหารเรือ กระทรวงมุรธาธิการ ยุบรวมนครบาลเข้ามหาดไทย และเปลี่ยนโยธาธิการเป็นคมนาคม (บทที่ 2 หน้า 25)"),
+      cq(2,
+        "อภิรัฐมนตรีสภาที่ตั้งขึ้นสมัยรัชกาลที่ 7 มีลักษณะตรงกับข้อใด?",
+        "ประกอบด้วยพระบรมวงศานุวงศ์ชั้นผู้ใหญ่ที่มีประสบการณ์ในราชการ ทำหน้าที่ถวายคำปรึกษาข้อราชการทั้งปวง",
+        ["ประกอบด้วยเสนาบดีผู้บัญชาการกระทรวงต่าง ๆ ประชุมปรึกษาข้อราชการ", "ประกอบด้วยพระบรมวงศานุวงศ์ ขุนนาง และผู้ทรงคุณวุฒิ ถวายคำปรึกษาข้อราชการตามแต่จะโปรด", "ประกอบด้วยขุนนางชั้นพระยาที่ไม่ใช่เชื้อพระวงศ์ ถวายคำปรึกษาเรื่องกฎหมาย"],
+        2,
+        "อภิรัฐมนตรีสภาประกอบด้วยพระบรมวงศานุวงศ์ชั้นผู้ใหญ่ที่มีประสบการณ์ราชการ หน้าที่ถวายคำปรึกษาข้อราชการทั้งปวง (บทที่ 2 หน้า 28)"),
+      cq(2,
+        "รัชกาลที่ 7 ทรงมีพระราชดำริจะพระราชทานรัฐธรรมนูญในโอกาสใด?",
+        "ฉลองกรุงรัตนโกสินทร์ครบ 150 ปี ใน พ.ศ. 2475",
+        ["ฉลองพระชนมายุครบ 5 รอบ ใน พ.ศ. 2475", "ฉลองการเสด็จขึ้นครองราชย์ครบ 10 ปี ใน พ.ศ. 2477", "ฉลองวันชาติครั้งแรกของไทย ใน พ.ศ. 2482"],
+        3,
+        "ร.7 ทรงมีพระราชดำริจะพระราชทานรัฐธรรมนูญในโอกาสฉลองกรุงรัตนโกสินทร์ครบ 150 ปี (พ.ศ. 2325 + 150 = พ.ศ. 2475) (บทที่ 2 หน้า 39)"),
+      cq(2,
+        "ในเช้าวันที่ 24 มิถุนายน พ.ศ. 2475 เหตุการณ์ใดเกิดขึ้น?",
+        "ขณะที่ ร.7 ประทับที่พระราชวังไกลกังวล พันเอกพระยาพหลพลพยุหเสนาอ่านประกาศคณะปฏิวัติ ส่งกำลังควบคุมสถานที่ราชการ และเชิญเจ้านายมาเป็นตัวประกัน",
+        ["ร.7 ประทับที่พระที่นั่งอนันตสมาคม และทรงลงพระปรมาภิไธยธรรมนูญชั่วคราวทันที", "คณะราษฎรนำธรรมนูญการปกครองแผ่นดินสยามชั่วคราวขึ้นทูลเกล้าฯ ถวาย", "มีการประกาศใช้รัฐธรรมนูญและพระยามโนปกรณ์นิติธาดาเป็นนายกรัฐมนตรี"],
+        1,
+        "ธรรมนูญชั่วคราวถูกนำขึ้นทูลเกล้าฯ ในวันที่ 26 มิ.ย. และลงพระปรมาภิไธยวันที่ 27 มิ.ย. ส่วนเช้าวันที่ 24 มิ.ย. เป็นการอ่านประกาศและยึดสถานที่ราชการ (บทที่ 2 หน้า 44–48)"),
+      cq(2,
+        "ข้อใดกล่าวถูกต้องเกี่ยวกับรัฐธรรมนูญฉบับแรกของไทย?<br>ก. ร.7 ทรงลงพระปรมาภิไธยเมื่อวันที่ 27 มิถุนายน พ.ศ. 2475<br>ข. ประกาศใช้ในบ่ายวันเดียวกับที่ลงพระปรมาภิไธย<br>ค. ถือเป็นรัฐธรรมนูญฉบับแรกของไทย<br>ง. ร.7 ทรงประกอบพิธีพระราชทานรัฐธรรมนูญที่พระที่นั่งอนันตสมาคมในวันที่ 27 มิถุนายน",
+        "ก ข และ ค",
+        ["ก ข ค และ ง", "ข ค และ ง", "ก และ ง เท่านั้น"],
+        2,
+        "ข้อ ก ข ค ถูกต้อง ส่วนข้อ ง ผิด เพราะพิธีพระราชทานรัฐธรรมนูญที่พระที่นั่งอนันตสมาคมคือวันที่ 10 ธันวาคม พ.ศ. 2475 ซึ่งเป็นวันรัฐธรรมนูญ (บทที่ 2 หน้า 47–49)"),
+      cq(2,
+        "ข้อใดเป็นลักษณะการเมืองการปกครองไทยในช่วง พ.ศ. 2500 ถึง พ.ศ. 2516?",
+        "การปกครองแบบเผด็จการผู้นำทหาร มีรัฐประหารบ่อยครั้ง และกลุ่มนักธุรกิจกับกลุ่มที่ได้รับการอุปถัมภ์จากผู้นำทหารมีบทบาททางการเมืองมากขึ้น",
+        ["การปกครองแบบประชาธิปไตยเต็มรูปแบบ มีการเลือกตั้งอย่างต่อเนื่อง", "การปกครองโดยคณะราษฎรที่ให้ราษฎรมีสิทธิเสมอกัน", "การปกครองที่พระมหากษัตริย์ทรงมีอำนาจสูงสุดและเด็ดขาด"],
+        0,
+        "ช่วง พ.ศ. 2500–2516 เป็นการปกครองแบบเผด็จการผู้นำทหาร มีรัฐประหารบ่อยครั้ง ส่งผลให้เกิดกระแสต่อต้านและนำไปสู่เหตุการณ์ 14 ตุลาคม 2516 (บทที่ 2 หน้า 56)"),
+      cq(2,
+        "ในเหตุการณ์พฤษภาทมิฬ พ.ศ. 2535 ผู้ใดเป็นนายกรัฐมนตรีที่ไม่ยอมลาออกและใช้กำลังทหารปราบปราม และใครได้เป็นนายกรัฐมนตรีคนต่อไป?",
+        "พลเอกสุจินดา คราประยูร และนายอานันท์ ปันยารชุน",
+        ["นายอานันท์ ปันยารชุน และพลเอกสุจินดา คราประยูร", "พลเอกเปรม ติณสูลานนท์ และนายธานินทร์ กรัยวิเชียร", "จอมพลถนอม กิตติขจร และพลเอกสุจินดา คราประยูร"],
+        3,
+        "พลเอกสุจินดา คราประยูรไม่ยอมลาออกและใช้กำลังทหารปราบผู้ชุมนุม เหตุการณ์สงบด้วยพระบารมีปกเกล้าของ ร.9 จากนั้นนายกรัฐมนตรีลาออก และนายอานันท์ ปันยารชุนได้รับเสนอชื่อเป็นนายกรัฐมนตรี (บทที่ 2 หน้า 66–67)"),
+      cq(2,
+        "เหตุการณ์รัฐประหารวันที่ 19 กันยายน พ.ศ. 2549 นำโดยผู้ใด และมีผู้ใดเป็นนายกรัฐมนตรี?",
+        "พลเอกสนธิ บุญยรัตกลิน นำคณะปฏิรูปการปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข; พลเอกสุรยุทธ์ จุลานนท์ เป็นนายกรัฐมนตรี",
+        ["พลเอกสุจินดา คราประยูร นำ รสช.; นายอานันท์ ปันยารชุน เป็นนายกรัฐมนตรี", "พลเอกสนธิ บุญยรัตกลิน นำคณะปฏิรูปการปกครองแผ่นดิน; นายธานินทร์ กรัยวิเชียร เป็นนายกรัฐมนตรี", "พลเอกสุรยุทธ์ จุลานนท์ นำคณะปฏิรูปฯ; พลเอกสนธิ บุญยรัตกลิน เป็นนายกรัฐมนตรี"],
+        1,
+        "รัฐประหาร 19 กันยายน พ.ศ. 2549 คณะปฏิรูปการปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข นำโดยพลเอกสนธิ บุญยรัตกลิน เข้ามามีบทบาททางการเมือง โดยมีพลเอกสุรยุทธ์ จุลานนท์เป็นนายกรัฐมนตรี (บทที่ 2 หน้า 68)"),
+
+      // ---------- บทที่ 3 (11 ข้อ) ----------
+      cq(3,
+        "ข้อใดอธิบายสถานะของ 'ทาส' ในโครงสร้างสังคมสมัยรัตนโกสินทร์ตอนต้นได้ถูกต้อง?",
+        "เป็นชนชั้นใต้ปกครอง และเป็นกรรมสิทธิ์ของนายทาสหรือนายเงิน",
+        ["เป็นชนชั้นปกครอง และเป็นข้าราชการที่พระมหากษัตริย์แต่งตั้ง", "เป็นชนชั้นใต้ปกครอง และเป็นราษฎรทั่วไปแบ่งเป็นไพร่หลวงกับไพร่สม", "เป็นชนชั้นพิเศษที่ไม่จัดเป็นชนชั้นใด เช่นเดียวกับพระสงฆ์"],
+        2,
+        "ทาสเป็นกรรมสิทธิ์ของนายทาสหรือนายเงิน จัดเป็นชนชั้นใต้ปกครองร่วมกับไพร่ (บทที่ 3 หน้า 3–4)"),
+      cq(3,
+        "การศึกษาในวังของขุนนางหรือผู้ดีมีตระกูล ข้อใดจับคู่เพศกับสิ่งที่เรียนได้ถูกต้อง?",
+        "ชาย — นิยมฝากตัวเป็นมหาดเล็ก; หญิง — ฝึกอบรมวิชาแม่บ้านแม่เรือนและการเย็บปักถักร้อย",
+        ["ชาย — บวชอยู่กับพระสงฆ์เพื่อเรียนอ่านเขียน; หญิง — ถ่ายทอดวิชาชีพบรรพบุรุษ", "ชาย — ฝึกวิชาแม่บ้านแม่เรือน; หญิง — ฝากตัวเป็นมหาดเล็ก", "ชาย — เรียนภาษาอังกฤษกับครูมิชชันนารี; หญิง — เรียนวิชาทหาร"],
+        0,
+        "การศึกษาในวัง: ขุนนางหรือผู้ดีมีตระกูลส่งบุตรหลาน ถ้าเป็นชายนิยมฝากตัวเป็นมหาดเล็ก ถ้าเป็นหญิงฝึกอบรมวิชาแม่บ้านแม่เรือนและการเย็บปักถักร้อย (บทที่ 3 หน้า 15)"),
+      cq(3,
+        "วัดอรุณราชวราราม (วัดแจ้ง) มีความสำคัญเกี่ยวกับพระพุทธรูปองค์ใด?",
+        "เคยเป็นที่ประดิษฐานพระแก้วมรกตก่อนอัญเชิญไปวัดพระแก้ว",
+        ["เป็นที่ประดิษฐานพระศรีศากยมุนีที่อัญเชิญมาจากสุโขทัย", "เป็นที่จารึกตำราแพทย์แผนโบราณบนแผ่นหินอ่อน", "เป็นวัดที่ตั้งอยู่ระหว่างพระบรมมหาราชวังกับพระราชวังบวร"],
+        3,
+        "วัดอรุณราชวราราม (วัดแจ้ง) เคยเป็นที่ประดิษฐานพระแก้วมรกตก่อนอัญเชิญไปวัดพระแก้ว (บทที่ 3 หน้า 12)"),
+      cq(3,
+        "ข้อใดเป็นการทำนุบำรุงพระศาสนาสมัยรัชกาลที่ 5 เกี่ยวกับพระไตรปิฎกและการศึกษาของสงฆ์?",
+        "ชำระพระไตรปิฎกและสร้างพระไตรปิฎกฉบับพิมพ์เป็นครั้งแรก ก่อตั้งมหาจุฬาลงกรณราชวิทยาลัยและมหามกุฏราชวิทยาลัย",
+        ["ชำระพระไตรปิฎกโดยทำสังคายนาที่วัดมหาธาตุและจารลงใบลานปิดทอง เรียกพระไตรปิฎกฉบับทองใหญ่", "ส่งพระสงฆ์ไปลังกาเพื่อขอยืมพระไตรปิฎกมาตรวจสอบ 2 ครั้ง", "เปลี่ยนการสอบไล่พระปริยัติธรรมจากการแปลปากเปล่าเป็นการสอบข้อเขียน"],
+        1,
+        "ร.5 ชำระพระไตรปิฎกและสร้างฉบับพิมพ์ครั้งแรก ก่อตั้งมหาจุฬาฯ และมหามกุฏฯ ส่วนฉบับทองใหญ่เป็นสมัย ร.1 การไปลังกาเป็นสมัย ร.3 และการสอบข้อเขียนเป็นสมัย ร.6 (บทที่ 3 หน้า 5, 7, 33–34)"),
+      cq(3,
+        "ตามพระราชบัญญัติพิกัดกระเษียรอายุลูกทาสลูกไทย ลูกทาสคนหนึ่งเกิดใน พ.ศ. 2411 จะเป็นอิสระเมื่ออายุครบ 21 ปี ตรงกับ พ.ศ. ใด?",
+        "พ.ศ. 2432",
+        ["พ.ศ. 2417", "พ.ศ. 2438", "พ.ศ. 2445"],
+        0,
+        "2411 + 21 = พ.ศ. 2432 (พ.ศ. 2417 คือปีที่ประกาศใช้พระราชบัญญัติ) (บทที่ 3 หน้า 24)"),
+      cq(3,
+        "สมมติทาสในมณฑลบูรพามีค่าตัว 720 บาท ใน พ.ศ. 2447 ซึ่งค่าตัวลดลงเดือนละ 4 บาท และไม่มีการเปลี่ยนนายหรือเพิ่มค่าตัว ทาสผู้นั้นจะหมดค่าตัวและเป็นอิสระภายในกี่ปี?",
+        "15 ปี",
+        ["12 ปี", "18 ปี", "20 ปี"],
+        2,
+        "720 ÷ 4 = 180 เดือน = 15 ปี (ทาสในมณฑลบูรพามีค่าตัวลดลงเดือนละ 4 บาท เมื่อหมดค่าตัวเป็นอิสระ ห้ามขายตัวเป็นทาสอีก) (บทที่ 3 หน้า 27)"),
+      cq(3,
+        "ตามพระราชบัญญัติลักษณะเกณฑ์ทหาร พ.ศ. 2448 ชายฉกรรจ์อายุครบ 18 ปีเข้ารับราชการเป็นกองเกิน 2 ปี แล้วเป็นทหารประจำการอีก 2 ปี ชายที่เริ่มเป็นกองเกินเมื่ออายุครบ 18 ปี จะพ้นจากการเป็นทหารประจำการเมื่ออายุเท่าใด (ตามเงื่อนไขนี้)?",
+        "22 ปี",
+        ["20 ปี", "24 ปี", "28 ปี"],
+        1,
+        "18 + 2 (กองเกิน) + 2 (ประจำการ) = 22 ปี (ส่วน 28 ปีไม่ถูก เพราะ 10 ปีเป็นระยะเวลารับราชการของพลทหารสมัครตาม พ.ร.บ.ทหาร พ.ศ. 2431) (บทที่ 3 หน้า 19, 22)"),
+      cq(3,
+        "ข้อใดเป็นสาระสำคัญของพระราชบัญญัติทาส รัตนโกสินทรศก 124 (พ.ศ. 2448)?",
+        "ให้ลูกทาสทุกคนเป็นไท ทาสอื่นลดค่าตัวเดือนละ 4 บาท ห้ามขึ้นค่าตัวเมื่อเปลี่ยนนายใหม่ และห้ามค้าทาสอีกต่อไป",
+        ["ให้ทาสทุกคนเป็นไททันที โดยรัฐบาลจ่ายค่าไถ่ทั้งหมด", "ให้ลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 เป็นอิสระเมื่ออายุครบ 21 ปี", "ให้ทาสเชลยและทาสสินไถ่พ้นจากความเป็นทาสเมื่ออายุครบ 60 ปี"],
+        3,
+        "พ.ร.บ.ทาส ร.ศ. 124 ให้ลูกทาสทุกคนเป็นไท ลดค่าตัวทาสอื่นเดือนละ 4 บาท ไม่ให้ขึ้นค่าตัวเมื่อเปลี่ยนนาย และห้ามค้าทาส ส่วนข้ออื่นเป็นสาระของกฎหมาย พ.ศ. 2417 และ 2443 (บทที่ 3 หน้า 24, 26, 28)"),
+      cq(3,
+        "ข้อใดเป็นสาระของรัฐนิยมที่เกี่ยวกับการแต่งกายและการบริโภค?",
+        "เลิกนุ่งโสร่งและโจงกระเบน หันมานุ่งกางเกงขายาวหรือกระโปรงและสวมหมวก เลิกกินหมากพลู และใช้ช้อนส้อมแทนการรับประทานอาหารด้วยมือ",
+        ["ให้ผู้ชายนุ่งโจงกระเบนและผู้หญิงนุ่งโสร่งเพื่ออนุรักษ์ประเพณี", "เลิกกินหมากพลู แต่ให้รับประทานอาหารด้วยมือตามประเพณีไทย", "เปลี่ยนเนื้อร้องเพลงชาติและกำหนดวันที่ 1 เมษายนเป็นวันชาติ"],
+        0,
+        "รัฐนิยม: เลิกนุ่งโสร่ง โจงกระเบน หันมานุ่งกางเกงขายาว กระโปรง และสวมหมวก เลิกกินหมากพลู เลิกรับประทานอาหารด้วยมือให้ใช้ช้อนส้อมแทน (บทที่ 3 หน้า 41)"),
+      cq(3,
+        "ลัทธิผู้นำสมัยจอมพล ป. พิบูลสงคราม มีลักษณะตรงกับข้อใด?",
+        "ปลูกฝังให้คนไทยยึดตัวบุคคลเป็นหลัก คือ ยึดจอมพล ป. เป็นผู้นำ เช่น การประดับรูปทุกบ้านเรือน",
+        ["ปลูกฝังให้คนไทยยึดสถาบันพระมหากษัตริย์เป็นผู้นำเพียงแห่งเดียว", "ให้ประชาชนมีส่วนร่วมในการเลือกผู้นำผ่านสภาที่ปรึกษาราชการแผ่นดิน", "ให้ประชาชนยึดหลัก 6 ประการของคณะราษฎรเป็นหลักปฏิบัติแทนตัวบุคคล"],
+        1,
+        "ลัทธิผู้นำปลูกฝังให้คนไทยยึดตัวบุคคลเป็นหลัก คือ ยึดจอมพล ป. พิบูลสงครามเป็นผู้นำ เช่น ประดับรูปท่านทุกบ้านเรือน (บทที่ 3 หน้า 42)"),
+      cq(3,
+        "นโยบายด้านศาสนาในสมัยประชาธิปไตยตรงกับข้อใด?",
+        "ให้เสรีภาพทางศาสนา และให้ความอุปถัมภ์แก่ศาสนาต่าง ๆ โดยเท่าเทียมกัน",
+        ["อุปถัมภ์เฉพาะพระพุทธศาสนาซึ่งเป็นศาสนาประจำชาติ", "จำกัดเสรีภาพทางศาสนาเพื่อป้องกันภัยคอมมิวนิสต์", "ให้ธรรมยุติกนิกายเป็นนิกายหลักเพียงนิกายเดียว"],
+        2,
+        "สมัยประชาธิปไตยให้เสรีภาพในทางศาสนา และมีการให้ความอุปถัมภ์แก่ศาสนาต่าง ๆ โดยเท่าเทียมกัน (บทที่ 3 หน้า 45)")
+    ];
+
+    // =========================================================================
+    // 3C. CHATGPT MOCK TEST — ชุดที่ 1 (30 ข้อ: บทที่ 1 = 8 ข้อ · บทที่ 2 = 12 ข้อ · บทที่ 3 = 10 ข้อ)
+    // =========================================================================
+    function gq(unit, q, choices, answer, explanation) {
+      return { unit, q, choices, answer, explanation };
+    }
+
+    const CHATGPT_SET_1 = [
+      // ---------- บทที่ 1 การสถาปนากรุงรัตนโกสินทร์ ----------
+      gq(1, "การสถาปนากรุงรัตนโกสินทร์ใน พ.ศ. 2325 สัมพันธ์กับเหตุการณ์ใดโดยตรง",
+        ["การเริ่มใช้ระบบเทศาภิบาล", "การเริ่มต้นราชวงศ์จักรี", "การประกาศใช้รัฐธรรมนูญ", "การยกเลิกระบบจตุสดมภ์"], 1,
+        "พ.ศ. 2325 เป็นปีเริ่มต้นราชวงศ์จักรีและการสถาปนากรุงรัตนโกสินทร์"),
+      gq(1, "ข้อใดเป็นข้อจำกัดของบริเวณพระราชวังเดิมที่กรุงธนบุรี ซึ่งมีส่วนทำให้ต้องย้ายราชธานี",
+        ["อยู่ห่างจากแม่น้ำจนขาดแคลนน้ำ", "เป็นพื้นที่ภูเขาที่ไม่สามารถสร้างเมืองได้", "มีพื้นที่คับแคบและมีวัดขนาบอยู่สองข้าง", "ไม่มีพื้นที่ชุมชนอยู่ใกล้พระราชวัง"], 2,
+        "พระราชวังเดิมมีพื้นที่คับแคบ โดยมีวัดแจ้งและวัดท้ายตลาดขนาบอยู่"),
+      gq(1, "ลักษณะ 'เมืองอกแตก' ของกรุงธนบุรีหมายถึงข้อใด",
+        ["ตัวเมืองตั้งอยู่ทั้งสองฝั่งแม่น้ำ", "ตัวเมืองแบ่งเป็นหลายมณฑล", "ตัวเมืองไม่มีแม่น้ำไหลผ่าน", "ตัวเมืองตั้งอยู่ห่างจากพระราชวัง"], 0,
+        "'เมืองอกแตก' หมายถึงตัวเมืองที่ตั้งอยู่ทั้งสองฝั่งแม่น้ำ"),
+      gq(1, "การที่กรุงธนบุรีเป็น 'เมืองอกแตก' ส่งผลต่อการป้องกันเมืองอย่างไร",
+        ["ทำให้ไม่สามารถใช้เรือในการเดินทาง", "ทำให้ไม่สามารถสร้างชุมชนริมแม่น้ำ", "ทำให้การเพาะปลูกในเมืองเป็นไปไม่ได้", "ทำให้การตั้งรับข้าศึกที่มาทางน้ำทำได้ยาก"], 3,
+        "การมีตัวเมืองสองฝั่งแม่น้ำทำให้การตั้งรับข้าศึกทางน้ำทำได้ยาก"),
+      gq(1, "ข้อใดเป็นข้อได้เปรียบของพื้นที่ฝั่งตะวันออกของแม่น้ำเจ้าพระยาในการสร้างราชธานีใหม่",
+        ["มีภูเขาล้อมรอบทุกด้าน", "มีพื้นที่ท้องทุ่งโล่งที่สามารถขยายเมืองได้", "อยู่ห่างจากเส้นทางออกสู่ทะเล", "มีพระราชวังเดิมพร้อมใช้งานอยู่แล้ว"], 1,
+        "พื้นที่ฝั่งตะวันออกเป็นท้องทุ่งโล่ง จึงเอื้อต่อการขยายเมือง"),
+      gq(1, "ปัญหาน้ำกัดเซาะตลิ่งบริเวณกรุงธนบุรีมีผลต่อการพัฒนาเมืองในด้านใดมากที่สุด",
+        ["ความมั่นคงของการก่อสร้างถาวรวัตถุ", "การกำหนดชนชั้นตามระบบศักดินา", "การแต่งตั้งขุนนางในส่วนกลาง", "การจัดตั้งกระทรวงแบบตะวันตก"], 0,
+        "การกัดเซาะตลิ่งเป็นข้อจำกัดต่อการก่อสร้างถาวรวัตถุ"),
+      gq(1, "เมื่อมีการสร้างพระบรมมหาราชวังในพื้นที่ราชธานีใหม่ ชุมชนชาวจีนในบริเวณดังกล่าวย้ายไปอยู่ที่ใด",
+        ["ท่าฉลอม", "วัดท้ายตลาด", "สำเพ็ง", "พระราชวังเดิม"], 2,
+        "ชุมชนชาวจีนย้ายจากพื้นที่สร้างพระราชวังใหม่ไปอยู่บริเวณสำเพ็ง"),
+      gq(1, "วัดพระศรีรัตนศาสดารามสร้างขึ้นในเขตพระบรมมหาราชวังเพื่อวัตถุประสงค์สำคัญใด",
+        ["เป็นที่ตั้งของกระทรวงยุติธรรม", "เป็นศูนย์กลางการฝึกทหารแบบตะวันตก", "เป็นสถานที่ประชุมสภาที่ปรึกษาราชการแผ่นดิน", "เป็นที่ประดิษฐานพระพุทธมหามณีรัตนปฏิมากร"], 3,
+        "วัดพระศรีรัตนศาสดารามสร้างเพื่อประดิษฐานพระพุทธมหามณีรัตนปฏิมากรหรือพระแก้วมรกต"),
+
+      // ---------- บทที่ 2 พัฒนาการเมืองการปกครอง ----------
+      gq(2, "การปกครองสมัยรัตนโกสินทร์ตอนต้นยึดแบบอย่างสำคัญมาจากสมัยใด",
+        ["สมัยอยุธยา", "สมัยประชาธิปไตย", "สมัยปฏิรูปเทศาภิบาล", "สมัยรัฐนิยม"], 0,
+        "การปกครองรัตนโกสินทร์ตอนต้นยึดแบบอย่างจากอยุธยา"),
+      gq(2, "ข้อใดอธิบายลักษณะอำนาจทางการปกครองในสมัยรัตนโกสินทร์ตอนต้นได้ถูกต้อง",
+        ["ประชาชนเลือกตั้งผู้บริหารส่วนกลางโดยตรง", "พระมหากษัตริย์ทรงมีอำนาจสูงสุดในการปกครอง", "นายกรัฐมนตรีเป็นประมุขของอาณาจักร", "มณฑลแต่ละแห่งมีอำนาจอิสระจากราชธานี"], 1,
+        "พระมหากษัตริย์ทรงมีอำนาจสูงสุดในการปกครองสมัยรัตนโกสินทร์ตอนต้น"),
+      gq(2, "ข้อใดจับคู่ตำแหน่งอัครมหาเสนาบดีกับพื้นที่รับผิดชอบได้ถูกต้อง",
+        ["สมุหพระกลาโหมดูแลฝ่ายเหนือ สมุหนายกดูแลฝ่ายใต้", "สมุหพระกลาโหมดูแลฝ่ายเหนือ กรมวังดูแลฝ่ายใต้", "สมุหนายกดูแลฝ่ายใต้ กรมคลังดูแลฝ่ายเหนือ", "สมุหพระกลาโหมดูแลฝ่ายใต้ สมุหนายกดูแลฝ่ายเหนือ"], 3,
+        "สมุหพระกลาโหมดูแลฝ่ายใต้ ส่วนสมุหนายกดูแลฝ่ายเหนือ ทั้งด้านทหารและพลเรือน"),
+      gq(2, "หน่วยงานใดอยู่ในระบบจตุสดมภ์ทั้งหมด",
+        ["กรมเมือง กรมวัง กระทรวงยุติธรรม กระทรวงทหารเรือ", "กรมคลัง กรมนา องคมนตรีสภา เสนาบดีสภา", "กรมเมือง กรมวัง กรมคลัง กรมนา", "กรมเมือง กรมนา มณฑล สุขาภิบาล"], 2,
+        "จตุสดมภ์ประกอบด้วยกรมเมือง กรมวัง กรมคลัง และกรมนา"),
+      gq(2, "ข้อใดเป็นการแบ่งการปกครองส่วนหัวเมืองในสมัยรัตนโกสินทร์ตอนต้นตามเอกสาร",
+        ["จังหวัด อำเภอ และเทศบาล", "ราชธานี หัวเมือง และประเทศราช", "กระทรวง มณฑล และสุขาภิบาล", "ภาค เขต และองค์การบริหารส่วนตำบล"], 1,
+        "เอกสารแบ่งการปกครองส่วนหัวเมืองเป็นราชธานี หัวเมือง และประเทศราช"),
+      gq(2, "'กฎหมายตราสามดวง' สัมพันธ์กับพัฒนาการด้านใดในสมัยรัชกาลที่ 1 มากที่สุด",
+        ["การจัดตั้งสุขาภิบาล", "การยกเลิกระบบไพร่", "การจัดตั้งกระทรวงแบบตะวันตก", "การชำระกฎหมายที่ใช้ในการปกครองและกระบวนการยุติธรรม"], 3,
+        "กฎหมายตราสามดวงเป็นผลจากการชำระกฎหมายในสมัยรัชกาลที่ 1"),
+      gq(2, "ข้อใดเป็นการเปลี่ยนแปลงการปกครองส่วนกลางครั้งสำคัญในสมัยรัชกาลที่ 5",
+        ["เปลี่ยนจากระบบจตุสดมภ์เป็นระบบกระทรวง", "เปลี่ยนจากระบบกระทรวงกลับไปใช้ระบบจตุสดมภ์", "ยกเลิกหน่วยงานส่วนกลางทั้งหมด", "ให้อำนาจบริหารส่วนกลางแก่ประเทศราช"], 0,
+        "รัชกาลที่ 5 ปรับการปกครองส่วนกลางจากจตุสดมภ์เป็นระบบกระทรวง"),
+      gq(2, "ระบบเทศาภิบาลมีลักษณะสำคัญอย่างไร",
+        ["จัดตั้งรัฐสภาจากการเลือกตั้งของประชาชน", "แบ่งประชาชนออกเป็นไพร่หลวงและไพร่สม", "รวมเมืองเป็นมณฑลเพื่อจัดการปกครองส่วนภูมิภาค", "ย้ายหน่วยงานราชการทั้งหมดไปอยู่ในสุขาภิบาล"], 2,
+        "เทศาภิบาลเป็นการจัดการปกครองส่วนภูมิภาคโดยรวมเมืองเป็นมณฑล"),
+      gq(2, "การจัดตั้งสุขาภิบาลในสมัยรัชกาลที่ 5 เป็นพัฒนาการของการปกครองระดับใด",
+        ["การปกครองส่วนกลาง", "การปกครองประเทศราช", "การปกครองระดับมณฑล", "การปกครองท้องถิ่น"], 3,
+        "สุขาภิบาลเป็นพัฒนาการของการปกครองท้องถิ่น"),
+      gq(2, "ข้อใดเป็นตัวอย่างการปรับปรุงกระบวนการยุติธรรมในสมัยรัชกาลที่ 5",
+        ["การตั้งตำแหน่งอุปราช", "การจัดตั้งกระทรวงยุติธรรมและโรงเรียนกฎหมาย", "การเปลี่ยนชื่อประเทศจากสยามเป็นไทย", "การสร้างพระบรมมหาราชวัง"], 1,
+        "การจัดตั้งกระทรวงยุติธรรมและโรงเรียนกฎหมายเป็นส่วนหนึ่งของการปรับปรุงกระบวนการยุติธรรม"),
+      gq(2, "ข้อใดเป็นพัฒนาการด้านการปกครองส่วนภูมิภาคในสมัยรัชกาลที่ 6",
+        ["เริ่มใช้ระบบหัวเมืองเป็นครั้งแรก", "ยกเลิกมณฑลแล้วเปลี่ยนเป็นประเทศราชทั้งหมด", "รวมมณฑลเป็นภาคและตั้งตำแหน่งอุปราช", "เปลี่ยนสุขาภิบาลทุกแห่งเป็นกระทรวง"], 2,
+        "สมัยรัชกาลที่ 6 มีการรวมมณฑลเป็นภาคและตั้งตำแหน่งอุปราช"),
+      gq(2, "ข้อใดเป็นปัจจัยที่มีส่วนทำให้เกิดการเปลี่ยนแปลงการปกครอง พ.ศ. 2475 ตามเอกสาร",
+        ["เศรษฐกิจตกต่ำ แนวคิดตะวันตก และอิทธิพลสื่อมวลชน", "การย้ายราชธานี การสร้างพระราชวัง และการย้ายชุมชนชาวจีน", "การขยายพื้นที่ทำนา การกัดเซาะตลิ่ง และการสร้างวัด", "การจัดตั้งจตุสดมภ์ การสักเลก และการแบ่งประเทศราช"], 0,
+        "เอกสารระบุเศรษฐกิจตกต่ำ แนวคิดตะวันตก และสื่อมวลชนเป็นปัจจัยสำคัญ"),
+
+      // ---------- บทที่ 3 พัฒนาการด้านสังคม ----------
+      gq(3, "ระบบศักดินาในสังคมรัตนโกสินทร์ตอนต้นมีบทบาทสำคัญอย่างไร",
+        ["กำหนดให้ประชาชนทุกคนมีตำแหน่งราชการเท่ากัน", "แบ่งเขตการปกครองออกเป็นมณฑล", "กำหนดฐานะและลำดับของบุคคลในสังคม", "กำหนดสิทธิเลือกตั้งของประชาชน"], 2,
+        "ระบบศักดินาใช้กำหนดฐานะและลำดับของบุคคล รวมถึงเกี่ยวข้องกับหน้าที่และหลักเกณฑ์ทางสังคม"),
+      gq(3, "กลุ่มใดจัดเป็นชนชั้นปกครองในสังคมรัตนโกสินทร์ตอนต้น",
+        ["พระมหากษัตริย์ เจ้านาย และขุนนาง", "เจ้านาย ไพร่ และทาส", "ขุนนาง ไพร่ และพระสงฆ์", "ไพร่ ทาส และพระสงฆ์"], 0,
+        "ชนชั้นปกครองประกอบด้วยพระมหากษัตริย์ เจ้านาย และขุนนาง"),
+      gq(3, "พระสงฆ์มีสถานะอย่างไรในโครงสร้างสังคมรัตนโกสินทร์ตอนต้นตามเอกสาร",
+        ["จัดเป็นชนชั้นเดียวกับขุนนาง", "จัดเป็นชนชั้นเดียวกับไพร่", "จัดเป็นชนชั้นเดียวกับทาส", "เป็นกลุ่มพิเศษที่ไม่จัดอยู่ในชนชั้นใด"], 3,
+        "พระสงฆ์เป็นกลุ่มพิเศษ ไม่จัดอยู่ในชนชั้นใดตามการแบ่งในเอกสาร"),
+      gq(3, "ข้อใดอธิบายความแตกต่างระหว่างไพร่กับทาสได้ถูกต้องที่สุด",
+        ["ไพร่เป็นเชื้อพระวงศ์ ส่วนทาสเป็นขุนนาง", "ไพร่เป็นราษฎรทั่วไป ส่วนทาสอยู่ในกรรมสิทธิ์ของนายทาสหรือนายเงิน", "ไพร่เป็นข้าราชการที่ได้รับแต่งตั้ง ส่วนทาสเป็นราษฎรทั่วไป", "ไพร่และทาสเป็นชนชั้นปกครองที่มีฐานะเท่ากัน"], 1,
+        "ไพร่เป็นราษฎรทั่วไป ส่วนทาสอยู่ในกรรมสิทธิ์ของนายทาสหรือนายเงิน"),
+      gq(3, "การเลิกระบบไพร่มีเป้าหมายสำคัญเกี่ยวกับสถานะของราษฎรอย่างไร",
+        ["เปลี่ยนสถานะไพร่ให้เป็นพลเมือง", "เปลี่ยนไพร่ทุกคนให้เป็นขุนนาง", "ให้ไพร่ทุกคนอยู่ในกรรมสิทธิ์ของนายเงิน", "ให้ไพร่แยกตัวออกจากการปกครองของรัฐ"], 0,
+        "การเลิกระบบไพร่เป็นการเปลี่ยนสถานะไพร่ให้เป็นพลเมือง"),
+      gq(3, "กฎหมายใดสัมพันธ์กับการยกเลิกระบบไพร่โดยสิ้นเชิงตามเอกสาร",
+        ["กฎหมายตราสามดวง", "กฎหมายลักษณะโจรห้าเส้น", "พระราชบัญญัติลักษณะเกณฑ์ทหาร พ.ศ. 2448", "พระราชบัญญัติทาส รัตนโกสินทรศก 124"], 2,
+        "พระราชบัญญัติลักษณะเกณฑ์ทหาร พ.ศ. 2448 สัมพันธ์กับการยกเลิกระบบไพร่โดยสิ้นเชิง"),
+      gq(3, "จากการทยอยลดค่าตัวทาสก่อนออกกฎหมายเลิกทาส ข้อใดอธิบายแนวทางการเลิกทาสได้เหมาะสมที่สุด",
+        ["ยกเลิกทาสทุกประเภทพร้อมกันตั้งแต่เริ่มดำเนินการ", "ดำเนินการเป็นขั้นตอนก่อนยกเลิกอย่างสมบูรณ์", "เปลี่ยนทาสทั้งหมดให้เป็นไพร่โดยไม่มีการลดค่าตัว", "เพิ่มค่าตัวทาสเพื่อให้เจ้าของยอมปล่อยทาส"], 1,
+        "การเลิกทาสดำเนินอย่างเป็นขั้นตอน เช่น ลดค่าตัวและปลดปล่อยทาส ก่อนออกกฎหมายเลิกทาส"),
+      gq(3, "ข้อใดเป็นสาระสำคัญของพระราชบัญญัติทาส รัตนโกสินทรศก 124 ตามเอกสาร",
+        ["กำหนดให้ลูกทาสมีค่าตัวสูงขึ้น", "อนุญาตให้ค้าทาสได้เฉพาะในหัวเมือง", "กำหนดให้ลูกทาสทุกคนต้องเป็นทาสต่อไป", "ให้ลูกทาสทุกคนเป็นไทและห้ามค้าทาสอีก"], 3,
+        "พระราชบัญญัติทาส ร.ศ. 124 ให้ลูกทาสทุกคนเป็นไทและห้ามค้าทาสอีก"),
+      gq(3, "ข้อใดเป็นตัวอย่างการเปลี่ยนแปลงทางสังคมตามนโยบายรัฐนิยมในสมัยจอมพล ป. พิบูลสงคราม",
+        ["การจัดตั้งระบบจตุสดมภ์และกำหนดศักดินา", "การเปลี่ยนชื่อประเทศจากสยามเป็นไทยและกำหนดวันขึ้นปีใหม่เป็นวันที่ 1 มกราคม", "การรวมเมืองเป็นมณฑลและตั้งตำแหน่งอุปราช", "การชำระกฎหมายตราสามดวงและสร้างพระราชวังใหม่"], 1,
+        "การเปลี่ยนชื่อประเทศและวันขึ้นปีใหม่เป็นตัวอย่างนโยบายรัฐนิยม"),
+      gq(3, "ข้อใดสอดคล้องกับการเปลี่ยนแปลงทางสังคมในช่วงเร่งพัฒนาเศรษฐกิจและสังคมตามเอกสาร",
+        ["การศึกษาขยายตัว แรงงานเปลี่ยนจากภาคเกษตรสู่ภาคอุตสาหกรรม และชนชั้นกลางเพิ่มขึ้น", "การศึกษาลดลง แรงงานทั้งหมดกลับสู่ภาคเกษตร และชนชั้นกลางหมดไป", "ระบบไพร่กลับมาใช้แทนแรงงานภาคอุตสาหกรรม", "ระบบทาสกลับมาเป็นโครงสร้างหลักของสังคม"], 0,
+        "เอกสารกล่าวถึงการขยายการศึกษา การเปลี่ยนแรงงานสู่ภาคอุตสาหกรรม และการเกิดชนชั้นกลาง")
+    ];
+
+    // ทะเบียนชุดข้อสอบทั้งหมด (id ของข้อสอบถูกกำหนดอัตโนมัติ 1..n ภายในแต่ละชุด)
+    function numberQuestions(list) {
+      return list.map((item, idx) => Object.assign({ id: idx + 1 }, item));
+    }
+
+    const CLAUDE_SETS = [
+      {
+        id: "claude-1",
+        title: "ชุดที่ 1 — ความเข้าใจพื้นฐาน",
+        titleEn: "Set 1 — Core Understanding",
+        desc: "ครอบคลุมสาระสำคัญทั้ง 3 บทเรียน เน้นความเข้าใจ การเรียงลำดับเหตุการณ์ และการจับคู่",
+        descEn: "Covers the key ideas of all 3 chapters: comprehension, sequencing and matching.",
+        questions: numberQuestions(CLAUDE_SET_1)
+      },
+      {
+        id: "claude-2",
+        title: "ชุดที่ 2 — เชื่อมโยงและวิเคราะห์",
+        titleEn: "Set 2 — Connect & Analyse",
+        desc: "เน้นการแยกแยะรัชกาล หน้าที่ของหน่วยงาน และเหตุการณ์สำคัญหลัง พ.ศ. 2475",
+        descEn: "Focuses on telling reigns, institutions and post-1932 events apart.",
+        questions: numberQuestions(CLAUDE_SET_2)
+      },
+      {
+        id: "claude-3",
+        title: "ชุดที่ 3 — ระดับท้าทาย (แนว O-NET)",
+        titleEn: "Set 3 — Challenge (O-NET style)",
+        desc: "ข้อความถูก/ผิด ตัวเลือกแบบรวมข้อ และโจทย์คำนวณปี พ.ศ./ร.ศ. อายุ ค่าตัว จากข้อมูลในสไลด์",
+        descEn: "True/false statements, combined-choice items and calculation problems (years, ages, prices).",
+        questions: numberQuestions(CLAUDE_SET_3)
+      }
+    ];
+
+    const EXAM_SETS = [
+      {
+        id: "gemini",
+        provider: "Gemini",
+        title: "Gemini Mock Test",
+        titleEn: "Gemini Mock Test",
+        desc: "",
+        descEn: "",
+        questions: QUESTIONS
+      },
+      ...CLAUDE_SETS.map(s => Object.assign({ provider: "Claude" }, s)),
+      {
+        id: "chatgpt",
+        provider: "ChatGPT",
+        title: "ChatGPT Mock Test",
+        titleEn: "ChatGPT Mock Test",
+        desc: "ข้อสอบมาตรฐาน 30 ข้อ อิงเนื้อหาทั้ง 3 บทเรียน เน้นความรู้หลักและการเชื่อมโยงเหตุ–ผล พร้อมเฉลยและเหตุผลย่อ",
+        descEn: "30 standardized questions across all 3 chapters, focusing on core knowledge and cause–effect links, with short explanations.",
+        questions: numberQuestions(CHATGPT_SET_1)
+      }
+    ];
+
+    function getSetById(id) {
+      return EXAM_SETS.find(s => s.id === id) || EXAM_SETS[0];
+    }
+    function setLabel(s) {
+      const title = state.lang === "en" ? s.titleEn : s.title;
+      return s.provider === "Claude" ? `Claude · ${title}` : s.provider;
+    }
+
+
+    // =========================================================================
+    // 4. STATE & PERSISTENCE (best-effort localStorage wrapped in try/catch)
+    // =========================================================================
+    const STORAGE_KEY = "studyhub_state_v1";
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          theme: state.theme,
+          history: state.history
+        }));
+      } catch (e) {
+        // Ignore storage errors in sandboxed environments
+      }
+    }
+
+    const saved = loadSaved();
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    const state = {
+      lang: saved.lang === "en" ? "en" : "th",
+      theme: saved.theme === "dark" || saved.theme === "light" ? saved.theme : (prefersDark ? "dark" : "light"),
+      view: "subjects", // subjects | under_construct | history_hub | study | mock_select | mock_reserved | claude_sets | exam_setup | exam_active | exam_result
+      underConstructSubject: null, // buddhism | economics
+      reservedProvider: null, // ChatGPT
+      currentSetId: "gemini", // gemini | claude-1 | claude-2 | claude-3
+      studyUnitId: 1,
+      studySearch: "",
+      pdfFiles: {}, // unitId -> { url, name }
+      pdfNotice: "",
+      setup: {
+        scope: "all", // all | 1 | 2 | 3
+        mode: "exam", // exam | practice
+        shuffle: false
+      },
+      exam: null,
+      reviewFilter: "all", // all | wrong | correct | flagged
+      history: Array.isArray(saved.history) ? saved.history : []
+    };
+
+    let timerInterval = null;
+    let modalCallback = null;
+    let lastRenderedView = null;
+
+    function t(key) {
+      return I18N[state.lang][key] || key;
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("lang", state.lang);
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      if (state.theme === "dark") {
+        iconEl.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+        labelEl.textContent = t("lightMode");
+      } else {
+        iconEl.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        labelEl.textContent = t("darkMode");
+      }
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+    }
+
+    // =========================================================================
+    // 5. MODAL HELPERS (No blocking alert/confirm)
+    // =========================================================================
+    function openModal({ title, message, confirmText, cancelText, onConfirm }) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").textContent = confirmText || t("confirm");
+      document.getElementById("modalCancelBtn").textContent = cancelText || t("cancel");
+      modalCallback = onConfirm;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeModal();
+      if (cb) cb();
+    });
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    // =========================================================================
+    // 6. EXAM ENGINE
+    // =========================================================================
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function startExam() {
+      stopTimer();
+      const curSet = getSetById(state.currentSetId);
+      let pool = state.setup.scope === "all"
+        ? [...curSet.questions]
+        : curSet.questions.filter(q => q.unit === Number(state.setup.scope));
+
+      if (state.setup.shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      const totalSec = pool.length * 60; // 1 min per question in exam mode
+      state.exam = {
+        questions: pool,
+        mode: state.setup.mode,
+        scope: state.setup.scope,
+        setId: curSet.id,
+        setLabel: setLabel(curSet),
+        currentIndex: 0,
+        answers: {}, // questionId -> choice index
+        flagged: {}, // questionId -> boolean
+        elapsedSec: 0,
+        remainingSec: totalSec,
+        finished: false
+      };
+
+      state.view = "exam_active";
+      render();
+
+      timerInterval = setInterval(() => {
+        if (!state.exam || state.exam.finished) {
+          stopTimer();
+          return;
+        }
+        state.exam.elapsedSec += 1;
+        if (state.exam.mode === "exam") {
+          state.exam.remainingSec -= 1;
+          if (state.exam.remainingSec <= 0) {
+            finishExam();
+            return;
+          }
+        }
+        const pill = document.getElementById("examTimerPill");
+        if (pill) {
+          const displaySec = state.exam.mode === "exam" ? state.exam.remainingSec : state.exam.elapsedSec;
+          pill.textContent = formatTime(displaySec);
+          if (state.exam.mode === "exam" && state.exam.remainingSec <= 120) {
+            pill.classList.add("low");
+          }
+        }
+      }, 1000);
+    }
+
+    function finishExam() {
+      if (!state.exam || state.exam.finished) return;
+      stopTimer();
+      state.exam.finished = true;
+
+      let correct = 0;
+      state.exam.questions.forEach(q => {
+        if (state.exam.answers[q.id] === q.answer) correct += 1;
+      });
+      const total = state.exam.questions.length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      state.history.unshift({
+        date: new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        scope: state.exam.scope,
+        setLabel: state.exam.setLabel,
+        mode: state.exam.mode,
+        correct,
+        total,
+        pct,
+        elapsedSec: state.exam.elapsedSec
+      });
+      if (state.history.length > 8) state.history = state.history.slice(0, 8);
+      saveState();
+
+      state.reviewFilter = "all";
+      state.view = "exam_result";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function requestSubmitExam() {
+      if (!state.exam) return;
+      const unanswered = state.exam.questions.filter(q => state.exam.answers[q.id] === undefined).length;
+      const msg = unanswered === 0
+        ? t("submitModalAllDone")
+        : t("submitModalUnanswered").replace("{n}", unanswered);
+      openModal({
+        title: t("submitModalTitle"),
+        message: msg,
+        confirmText: t("submitBtn"),
+        onConfirm: finishExam
+      });
+    }
+
+    function requestExitExam(targetView = "exam_setup") {
+      if (state.view === "exam_active" && state.exam && !state.exam.finished) {
+        openModal({
+          title: t("exitModalTitle"),
+          message: t("exitModalMsg"),
+          confirmText: t("exitBtn"),
+          onConfirm: () => {
+            stopTimer();
+            state.exam = null;
+            state.view = targetView;
+            render();
+          }
+        });
+      } else {
+        stopTimer();
+        state.view = targetView;
+        render();
+      }
+    }
+
+    // =========================================================================
+    // 7. VIEW RENDERERS
+    // =========================================================================
+    function renderBreadcrumb(items) {
+      return `
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          ${items.map((item, idx) => {
+            const isLast = idx === items.length - 1;
+            if (isLast) return `<span class="current">${item.label}</span>`;
+            return `<button type="button" data-nav="${item.view}">${item.label}</button><span>/</span>`;
+          }).join("")}
+        </nav>
+      `;
+    }
+
+    function renderSubjectsView() {
+      return `
+        <section class="page-header">
+          <h1 class="page-title">${t("selectSubjectTitle")}</h1>
+          <p class="page-subtitle">${t("selectSubjectSub")}</p>
+        </section>
+
+        <div class="grid-3">
+          <button type="button" class="card card-action" data-subject="history">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+              </div>
+              <span class="badge badge-success">${t("statusReady")}</span>
+            </div>
+            <h2 class="card-title">${t("subjectHistory")}</h2>
+            <p class="card-desc">${t("subjectHistoryDesc")}</p>
+            <div class="card-footer">
+              <span>3 PDF • 30 ${t("questionsUnit")}</span>
+              <span>${t("enterSubject")}</span>
+            </div>
+          </button>
+
+          <button type="button" class="card card-action" data-subject="buddhism">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon muted">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="m5.6 5.6 12.8 12.8"/><path d="m18.4 5.6-12.8 12.8"/></svg>
+              </div>
+              <span class="badge badge-warning">${t("statusUnderConstruct")}</span>
+            </div>
+            <h2 class="card-title">${t("subjectBuddhism")}</h2>
+            <p class="card-desc">${t("subjectBuddhismDesc")}</p>
+            <div class="card-footer muted">
+              <span>${t("statusUnderConstruct")}</span>
+              <span>${t("enterSubject")}</span>
+            </div>
+          </button>
+
+          <button type="button" class="card card-action" data-subject="economics">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon muted">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+              <span class="badge badge-warning">${t("statusUnderConstruct")}</span>
+            </div>
+            <h2 class="card-title">${t("subjectEconomics")}</h2>
+            <p class="card-desc">${t("subjectEconomicsDesc")}</p>
+            <div class="card-footer muted">
+              <span>${t("statusUnderConstruct")}</span>
+              <span>${t("enterSubject")}</span>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderUnderConstructView() {
+      const subjectName = state.underConstructSubject === "buddhism"
+        ? t("subjectBuddhism")
+        : t("subjectEconomics");
+
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: subjectName }
+        ])}
+        <div class="card state-box">
+          <div class="state-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <span class="badge badge-warning" style="margin-bottom:12px;">${t("statusUnderConstruct")}</span>
+          <h2>${subjectName} — ${t("underConstructTitle")}</h2>
+          <p>${t("underConstructDesc")}</p>
+          <button type="button" class="btn btn-primary" data-nav="subjects">${t("backToSubjects")}</button>
+        </div>
+      `;
+    }
+
+    function renderHistoryHubView() {
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory") }
+        ])}
+        <section class="page-header">
+          <h1 class="page-title">${t("historyHubTitle")}</h1>
+          <p class="page-subtitle">${t("historyHubSub")}</p>
+        </section>
+
+        <div class="grid-2">
+          <button type="button" class="card card-action" data-nav="study">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h2 class="card-title">${t("modeStudyTitle")}</h2>
+            <p class="card-desc">${t("modeStudyDesc")}</p>
+            <div class="card-footer">
+              <span>3 PDF • 127 สไลด์</span>
+              <span>${t("modeStudyAction")}</span>
+            </div>
+          </button>
+
+          <button type="button" class="card card-action" data-nav="mock_select">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h2 class="card-title">${t("modeMockTitle")}</h2>
+            <p class="card-desc">${t("modeMockDesc")}</p>
+            <div class="card-footer">
+              <span>Gemini / Claude / ChatGPT</span>
+              <span>${t("modeMockAction")}</span>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderStudyView() {
+      const unit = STUDY_UNITS.find(u => u.id === state.studyUnitId) || STUDY_UNITS[0];
+      const q = state.studySearch.trim().toLowerCase();
+      const attachedPdf = state.pdfFiles[unit.id] || null;
+
+      const filteredSections = unit.sections.filter(sec => {
+        if (!q) return true;
+        const text = [
+          sec.title,
+          ...(sec.bullets || []),
+          ...(sec.table ? sec.table.rows.flat() : [])
+        ].join(" ").toLowerCase();
+        return text.includes(q);
+      });
+
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeStudyTitle") }
+        ])}
+
+        <section class="page-header">
+          <h1 class="page-title">${t("studyTitle")}</h1>
+          <p class="page-subtitle">${t("studySub")}</p>
+        </section>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            ${STUDY_UNITS.map(u => `
+              <button type="button" class="tab-btn ${u.id === unit.id ? "active" : ""}" data-study-unit="${u.id}">
+                ${u.shortTitle}
+              </button>
+            `).join("")}
+          </div>
+          <input type="search" class="search-input" id="studySearchInput" placeholder="${t("searchPlaceholder")}" value="${state.studySearch.replace(/"/g, "&quot;")}" />
+        </div>
+
+        <div class="pdf-banner">
+          <div>
+            <div style="font-size:12px;color:var(--muted);font-weight:600;">${t("sourceFileLabel")}</div>
+            <div style="font-size:15px;font-weight:700;color:var(--ink);">${unit.fileName} <span style="font-weight:400;color:var(--muted);">(${unit.pages})</span></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-practice-unit="${unit.id}">${t("practiceThisUnit")}</button>
+        </div>
+
+        <section class="pdf-placeholder-card" aria-label="${t("pdfPlaceholderTitle")}">
+          <div class="pdf-placeholder-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-size:16px;font-weight:700;">${t("pdfPlaceholderTitle")}</h2>
+              ${attachedPdf ? `<span class="badge badge-success">${t("pdfLoadedBadge")}</span>` : ""}
+            </div>
+            <div class="pdf-actions-row">
+              <button type="button" class="btn btn-primary btn-sm" id="downloadPdfBtn" data-unit-id="${unit.id}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>${t("pdfDownloadBtn")}</span>
+              </button>
+            </div>
+          </div>
+
+          ${attachedPdf ? `
+            <iframe class="pdf-preview-frame" src="${attachedPdf.url}" title="${attachedPdf.name}"></iframe>
+          ` : `
+            <div class="pdf-dropzone">
+              <div class="card-icon muted" style="margin-bottom:4px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h3"/></svg>
+              </div>
+              <div style="font-weight:700;font-size:15px;color:var(--ink);">${unit.fileName}</div>
+              <p style="margin:0;font-size:13px;color:var(--muted);max-width:520px;">${t("pdfPlaceholderDesc")}</p>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+                ${t("pdfPathHint")} <code class="pdf-path-code">${unit.pdfPath}</code>
+              </div>
+            </div>
+          `}
+          ${state.pdfNotice ? `<div class="pdf-status-note">${state.pdfNotice}</div>` : ""}
+        </section>
+
+        ${filteredSections.length === 0 ? `
+          <div class="card state-box" style="margin-top:12px;">
+            <p style="margin:0;">${t("noSearchResults")}</p>
+          </div>
+        ` : filteredSections.map(sec => `
+          <article class="study-section">
+            <div class="study-section-head">
+              <h3>${sec.title}</h3>
+              <span class="badge badge-neutral">${sec.pageRef}</span>
+            </div>
+            ${sec.bullets ? `
+              <ul class="study-list">
+                ${sec.bullets.map(b => `<li>${b}</li>`).join("")}
+              </ul>
+            ` : ""}
+            ${sec.table ? `
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr>${sec.table.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+                  </thead>
+                  <tbody>
+                    ${sec.table.rows.map(row => `<tr>${row.map((cell, i) => `<td>${i === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join("")}</tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            ` : ""}
+          </article>
+        `).join("")}
+      `;
+    }
+
+    function renderMockSelectView() {
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeMockTitle") }
+        ])}
+
+        <section class="page-header">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
+            <h1 class="page-title" style="margin:0;">${t("mockSelectTitle")}</h1>
+            <span class="badge badge-brand">${t("thaiOnlyBadge")}</span>
+          </div>
+          <p class="page-subtitle">${t("mockSelectSub")}</p>
+        </section>
+
+        <div class="grid-3">
+          <button type="button" class="card card-action" data-nav="exam_setup">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon">
+                <span style="font-weight:800;font-size:18px;">1</span>
+              </div>
+              <span class="badge badge-success">${t("statusReady")}</span>
+            </div>
+            <h2 class="card-title">1. Gemini</h2>
+            <p class="card-desc">${t("providerGeminiDesc")}</p>
+            <div class="card-footer">
+              <span>30 ${t("questionsUnit")}</span>
+              <span>${t("openExam")}</span>
+            </div>
+          </button>
+
+          <button type="button" class="card card-action" data-nav="claude_sets">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon">
+                <span style="font-weight:800;font-size:18px;">2</span>
+              </div>
+              <span class="badge badge-success">${t("statusReady")}</span>
+            </div>
+            <h2 class="card-title">2. Claude</h2>
+            <p class="card-desc">${t("providerClaudeDesc")}</p>
+            <div class="card-footer">
+              <span>${CLAUDE_SETS.length} ${state.lang === "en" ? "sets" : "ชุด"} · ${CLAUDE_SETS.reduce((n, s) => n + s.questions.length, 0)} ${t("questionsUnit")}</span>
+              <span>${t("openExam")}</span>
+            </div>
+          </button>
+
+          <button type="button" class="card card-action" data-select-set="chatgpt">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+              <div class="card-icon">
+                <span style="font-weight:800;font-size:18px;">3</span>
+              </div>
+              <span class="badge badge-success">${t("statusReady")}</span>
+            </div>
+            <h2 class="card-title">3. ChatGPT</h2>
+            <p class="card-desc">${t("providerChatGPTDesc")}</p>
+            <div class="card-footer">
+              <span>${getSetById("chatgpt").questions.length} ${t("questionsUnit")}</span>
+              <span>${t("openExam")}</span>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderClaudeSetsView() {
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeMockTitle"), view: "mock_select" },
+          { label: "Claude" }
+        ])}
+
+        <section class="page-header">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
+            <h1 class="page-title" style="margin:0;">${t("claudeSetsTitle")}</h1>
+            <span class="badge badge-brand">${t("thaiOnlyBadge")}</span>
+          </div>
+          <p class="page-subtitle">${t("claudeSetsSub")}</p>
+        </section>
+
+        <div class="grid-3">
+          ${CLAUDE_SETS.map((s, i) => `
+            <button type="button" class="card card-action" data-select-set="${s.id}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:10px;">
+                <div class="card-icon"><span style="font-weight:800;font-size:18px;">${i + 1}</span></div>
+                <span class="badge badge-success">${t("statusReady")}</span>
+              </div>
+              <h2 class="card-title">${state.lang === "en" ? s.titleEn : s.title}</h2>
+              <p class="card-desc">${state.lang === "en" ? s.descEn : s.desc}</p>
+              <div class="card-footer">
+                <span>${s.questions.length} ${t("questionsUnit")}</span>
+                <span>${t("openExam")}</span>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+
+        <div style="margin-top:20px;">
+          <button type="button" class="btn btn-secondary" data-nav="mock_select">${t("backToProviders")}</button>
+        </div>
+      `;
+    }
+
+    function renderMockReservedView() {
+      const name = state.reservedProvider || "Reserved";
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeMockTitle"), view: "mock_select" },
+          { label: name }
+        ])}
+        <div class="card state-box">
+          <div class="state-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8"/></svg>
+          </div>
+          <span class="badge badge-neutral" style="margin-bottom:12px;">${t("providerReserved")}</span>
+          <h2>${name} — ${t("reservedTitle")}</h2>
+          <p>${t("reservedDesc")}</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+            <button type="button" class="btn btn-secondary" data-nav="mock_select">${t("backToMockMenu")}</button>
+            <button type="button" class="btn btn-primary" data-nav="exam_setup">${t("goToGemini")}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamSetupView() {
+      const curSet = getSetById(state.currentSetId);
+      const isClaude = curSet.provider === "Claude";
+      const isGemini = curSet.id === "gemini";
+      const cnt = u => curSet.questions.filter(q => q.unit === u).length;
+      const qWord = n => state.lang === "en" ? `${n} Questions` : `${n} ข้อ`;
+      const scopes = [
+        { id: "all", title: t("scopeAll"), sub: `${qWord(curSet.questions.length)} (${state.lang === "en" ? "Units 1–3" : "บทที่ 1–3"})` },
+        { id: "1", title: t("scopeU1"), sub: qWord(cnt(1)) },
+        { id: "2", title: t("scopeU2"), sub: qWord(cnt(2)) },
+        { id: "3", title: t("scopeU3"), sub: qWord(cnt(3)) }
+      ];
+      const setupTitleText = !isGemini
+        ? (state.lang === "en" ? `Configure Exam — ${setLabel(curSet)}` : `ตั้งค่าการทำข้อสอบ — ${setLabel(curSet)}`)
+        : t("setupTitle");
+      const setupSubText = !isGemini ? (state.lang === "en" ? curSet.descEn : curSet.desc) : t("setupSub");
+
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeMockTitle"), view: "mock_select" },
+          ...(isClaude ? [{ label: "Claude", view: "claude_sets" }, { label: state.lang === "en" ? curSet.titleEn : curSet.title }] : [{ label: curSet.provider }])
+        ])}
+
+        <section class="page-header">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
+            <h1 class="page-title" style="margin:0;">${setupTitleText}</h1>
+            <span class="badge badge-brand">${t("thaiOnlyBadge")}</span>
+          </div>
+          <p class="page-subtitle">${setupSubText}</p>
+        </section>
+
+        <div class="setup-grid">
+          <div class="card">
+            <div class="form-section">
+              <span class="form-label">${t("scopeLabel")}</span>
+              <div class="option-group">
+                ${scopes.map(s => `
+                  <button type="button" class="select-tile ${state.setup.scope === s.id ? "selected" : ""}" data-setup-scope="${s.id}">
+                    <span class="select-tile-title">${s.title}</span>
+                    <span class="select-tile-sub">${s.sub}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="form-section">
+              <span class="form-label">${t("examModeLabel")}</span>
+              <div class="option-group">
+                <button type="button" class="select-tile ${state.setup.mode === "exam" ? "selected" : ""}" data-setup-mode="exam">
+                  <span class="select-tile-title">${t("modeExam")}</span>
+                  <span class="select-tile-sub">${t("modeExamSub")}</span>
+                </button>
+                <button type="button" class="select-tile ${state.setup.mode === "practice" ? "selected" : ""}" data-setup-mode="practice">
+                  <span class="select-tile-title">${t("modePractice")}</span>
+                  <span class="select-tile-sub">${t("modePracticeSub")}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="checkbox-row">
+                <input type="checkbox" id="shuffleCheck" ${state.setup.shuffle ? "checked" : ""} />
+                <span>${t("shuffleLabel")}</span>
+              </label>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:8px;">
+              <button type="button" class="btn btn-primary" id="startExamBtn">${t("startExam")}</button>
+              <button type="button" class="btn btn-secondary" data-nav="${isClaude ? "claude_sets" : "mock_select"}">${t("back")}</button>
+            </div>
+          </div>
+
+          <aside class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:16px;">${t("recentHistory")}</h2>
+              ${state.history.length > 0 ? `<button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">${t("clearHistory")}</button>` : ""}
+            </div>
+            ${state.history.length === 0 ? `
+              <p style="margin:0;color:var(--muted);font-size:14px;">${t("noHistory")}</p>
+            ` : state.history.map(h => `
+              <div class="history-item">
+                <div>
+                  <div style="font-weight:600;color:var(--ink);">
+                    ${h.setLabel ? h.setLabel + " · " : ""}${h.scope === "all" ? t("scopeAll") : `บทที่ ${h.scope}`} · ${h.mode === "exam" ? "Exam" : "Practice"}
+                  </div>
+                  <div style="color:var(--muted);font-size:12px;">${h.date} · ${formatTime(h.elapsedSec)}</div>
+                </div>
+                <span class="badge ${h.pct >= 60 ? "badge-success" : "badge-warning"}">${h.correct}/${h.total} (${h.pct}%)</span>
+              </div>
+            `).join("")}
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderExamActiveView() {
+      const ex = state.exam;
+      const q = ex.questions[ex.currentIndex];
+      const total = ex.questions.length;
+      const answeredCount = Object.keys(ex.answers).length;
+      const pctProgress = Math.round(((ex.currentIndex + 1) / total) * 100);
+      const selectedChoice = ex.answers[q.id];
+      const isPracticeRevealed = ex.mode === "practice" && selectedChoice !== undefined;
+      const isFlagged = Boolean(ex.flagged[q.id]);
+      const unitInfo = STUDY_UNITS.find(u => u.id === q.unit);
+      const timerSec = ex.mode === "exam" ? ex.remainingSec : ex.elapsedSec;
+
+      return `
+        <div class="exam-topbar">
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:15px;">${t("questionOf")} ${ex.currentIndex + 1} / ${total}</strong>
+              <span class="badge badge-neutral">${t("answered")} ${answeredCount}/${total}</span>
+              <span class="badge badge-brand">${t("thaiOnlyBadge")}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pctProgress}%"></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="timer-pill ${ex.mode === "exam" && ex.remainingSec <= 120 ? "low" : ""}" id="examTimerPill">${formatTime(timerSec)}</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="flagQuestionBtn">
+              ${isFlagged ? "★ " + t("flaggedBtn") : "☆ " + t("flagBtn")}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exitExamBtn">${t("exitBtn")}</button>
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-neutral">${unitInfo ? unitInfo.shortTitle : ""}</span>
+              <span style="font-size:12px;color:var(--muted);">${ex.mode === "exam" ? t("modeExam") : t("modePractice")}</span>
+            </div>
+
+            <div class="question-stem">${ex.currentIndex + 1}. ${q.q}</div>
+
+            <div class="choices-list">
+              ${q.choices.map((choiceText, idx) => {
+                let cls = "choice-btn";
+                if (isPracticeRevealed) {
+                  if (idx === q.answer) cls += " correct";
+                  else if (idx === selectedChoice) cls += " wrong";
+                } else if (selectedChoice === idx) {
+                  cls += " selected";
+                }
+                return `
+                  <button type="button" class="${cls}" data-choice="${idx}" ${isPracticeRevealed ? "disabled" : ""}>
+                    <span class="choice-key">${CHOICE_KEYS[idx]}</span>
+                    <span>${choiceText}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${isPracticeRevealed ? `
+              <div class="explanation-box">
+                <div style="margin-bottom:6px;">
+                  <span class="badge ${selectedChoice === q.answer ? "badge-success" : "badge-danger"}">
+                    ${selectedChoice === q.answer ? t("correctFeedback") : t("wrongFeedback")}
+                  </span>
+                </div>
+                <strong>${t("explanationLabel")}</strong> ${q.explanation}
+              </div>
+            ` : ""}
+
+            <div class="exam-nav-bar">
+              <button type="button" class="btn btn-secondary" id="prevQBtn" ${ex.currentIndex === 0 ? "disabled" : ""}>${t("prevBtn")}</button>
+              <div style="display:flex;gap:10px;">
+                ${ex.currentIndex < total - 1
+                  ? `<button type="button" class="btn btn-primary" id="nextQBtn">${t("nextBtn")}</button>`
+                  : `<button type="button" class="btn btn-primary" id="submitExamBtn">${t("submitBtn")}</button>`
+                }
+              </div>
+            </div>
+            <div style="margin-top:12px;font-size:12px;color:var(--muted);">${t("keyboardHint")}</div>
+          </section>
+
+          <aside class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="margin:0;font-size:15px;">${t("paletteTitle")}</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="paletteSubmitBtn">${t("submitBtn")}</button>
+            </div>
+            <div class="palette-grid">
+              ${ex.questions.map((item, idx) => {
+                let pCls = "palette-btn";
+                if (idx === ex.currentIndex) pCls += " current";
+                const ans = ex.answers[item.id];
+                if (ans !== undefined) {
+                  if (ex.mode === "practice") {
+                    pCls += ans === item.answer ? " p-correct" : " p-wrong";
+                  } else {
+                    pCls += " answered";
+                  }
+                }
+                if (ex.flagged[item.id]) pCls += " flagged";
+                return `<button type="button" class="${pCls}" data-jump="${idx}">${idx + 1}</button>`;
+              }).join("")}
+            </div>
+            <div class="palette-legend">
+              <span><span class="legend-dot" style="border:2px solid var(--brand);"></span>${t("legendCurrent")}</span>
+              <span><span class="legend-dot" style="background:var(--brand);"></span>${t("legendAnswered")}</span>
+              <span><span class="legend-dot" style="background:var(--warning);border-radius:50%;"></span>${t("legendFlagged")}</span>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderExamResultView() {
+      const ex = state.exam;
+      const total = ex.questions.length;
+      let correct = 0;
+      const unitStats = {};
+
+      ex.questions.forEach(q => {
+        if (!unitStats[q.unit]) unitStats[q.unit] = { total: 0, correct: 0 };
+        unitStats[q.unit].total += 1;
+        if (ex.answers[q.id] === q.answer) {
+          correct += 1;
+          unitStats[q.unit].correct += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const passed = pct >= 60;
+
+      const filteredQs = ex.questions.filter(q => {
+        const isCorrect = ex.answers[q.id] === q.answer;
+        if (state.reviewFilter === "wrong") return !isCorrect;
+        if (state.reviewFilter === "correct") return isCorrect;
+        if (state.reviewFilter === "flagged") return Boolean(ex.flagged[q.id]);
+        return true;
+      });
+
+      return `
+        ${renderBreadcrumb([
+          { label: t("home"), view: "subjects" },
+          { label: t("subjectHistory"), view: "history_hub" },
+          { label: t("modeMockTitle"), view: "mock_select" },
+          { label: t("resultTitle") }
+        ])}
+
+        <section class="page-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
+          <div>
+            <h1 class="page-title">${t("resultTitle")}</h1>
+            <p class="page-subtitle">${ex.setLabel || "Gemini"} Mock Test · ${ex.mode === "exam" ? t("modeExam") : t("modePractice")}</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-secondary" data-nav="study">${t("reviewStudyBtn")}</button>
+            <button type="button" class="btn btn-primary" data-nav="exam_setup">${t("retakeBtn")}</button>
+          </div>
+        </section>
+
+        <div class="score-hero">
+          <div class="stat-card">
+            <div class="stat-label">${t("scoreLabel")}</div>
+            <div class="stat-value">${correct} / ${total}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${t("percentLabel")}</div>
+            <div class="stat-value" style="color:${passed ? "var(--success)" : "var(--danger)"};">${pct}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${t("timeSpentLabel")}</div>
+            <div class="stat-value">${formatTime(ex.elapsedSec)}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${t("statusLabel")}</div>
+            <div style="margin-top:8px;">
+              <span class="badge ${passed ? "badge-success" : "badge-danger"}" style="font-size:14px;padding:6px 12px;">
+                ${passed ? t("passText") : t("failText")}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <h2 style="margin:0 0 16px;font-size:17px;">${t("breakdownTitle")}</h2>
+          ${Object.keys(unitStats).sort().map(uid => {
+            const u = STUDY_UNITS.find(x => x.id === Number(uid));
+            const st = unitStats[uid];
+            const upct = Math.round((st.correct / st.total) * 100);
+            return `
+              <div class="unit-bar-row">
+                <div class="unit-bar-head">
+                  <strong>${u ? u.shortTitle : `บทที่ ${uid}`}</strong>
+                  <span>${st.correct}/${st.total} (${upct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${upct}%;background:${upct >= 60 ? "var(--success)" : "var(--warning)"};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="toolbar">
+          <h2 style="margin:0;font-size:19px;">${t("reviewTitle")}</h2>
+          <div class="tabs">
+            ${[
+              { id: "all", label: `${t("filterAll")} (${total})` },
+              { id: "wrong", label: `${t("filterWrong")} (${total - correct})` },
+              { id: "correct", label: `${t("filterCorrect")} (${correct})` },
+              { id: "flagged", label: `${t("filterFlagged")} (${Object.values(ex.flagged).filter(Boolean).length})` }
+            ].map(f => `
+              <button type="button" class="tab-btn ${state.reviewFilter === f.id ? "active" : ""}" data-review-filter="${f.id}">
+                ${f.label}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        ${filteredQs.length === 0 ? `
+          <div class="card state-box" style="margin-top:10px;">
+            <p style="margin:0;">—</p>
+          </div>
+        ` : filteredQs.map(q => {
+          const idx = ex.questions.findIndex(x => x.id === q.id);
+          const ans = ex.answers[q.id];
+          const isCorrect = ans === q.answer;
+          const u = STUDY_UNITS.find(x => x.id === q.unit);
+          return `
+            <article class="review-card ${isCorrect ? "is-correct" : "is-wrong"}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="badge badge-neutral">${u ? u.shortTitle : ""}</span>
+                <div style="display:flex;gap:6px;">
+                  ${ex.flagged[q.id] ? `<span class="badge badge-warning">★ ${t("flaggedBtn")}</span>` : ""}
+                  <span class="badge ${isCorrect ? "badge-success" : "badge-danger"}">
+                    ${isCorrect ? t("correctFeedback") : t("wrongFeedback")}
+                  </span>
+                </div>
+              </div>
+              <div style="font-weight:600;font-size:16px;margin-bottom:12px;">${idx + 1}. ${q.q}</div>
+              <div style="font-size:14px;margin-bottom:6px;color:${isCorrect ? "var(--success)" : "var(--danger)"};">
+                <strong>${t("yourAnswer")}</strong> ${ans !== undefined ? `${CHOICE_KEYS[ans]}. ${q.choices[ans]}` : t("unansweredText")}
+              </div>
+              ${!isCorrect ? `
+                <div style="font-size:14px;margin-bottom:10px;color:var(--success);">
+                  <strong>${t("correctAnswer")}</strong> ${CHOICE_KEYS[q.answer]}. ${q.choices[q.answer]}
+                </div>
+              ` : ""}
+              <div class="explanation-box" style="margin-top:10px;">
+                <strong>${t("explanationLabel")}</strong> ${q.explanation}
+              </div>
+            </article>
+          `;
+        }).join("")}
+      `;
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDER & EVENT DELEGATION
+    // =========================================================================
+    function render() {
+      applyTheme();
+      const app = document.getElementById("app");
+      const viewChanged = state.view !== lastRenderedView;
+      lastRenderedView = state.view;
+
+      let html = "";
+      switch (state.view) {
+        case "subjects": html = renderSubjectsView(); break;
+        case "under_construct": html = renderUnderConstructView(); break;
+        case "history_hub": html = renderHistoryHubView(); break;
+        case "study": html = renderStudyView(); break;
+        case "mock_select": html = renderMockSelectView(); break;
+        case "mock_reserved": html = renderMockReservedView(); break;
+        case "claude_sets": html = renderClaudeSetsView(); break;
+        case "exam_setup": html = renderExamSetupView(); break;
+        case "exam_active": html = renderExamActiveView(); break;
+        case "exam_result": html = renderExamResultView(); break;
+        default: html = renderSubjectsView();
+      }
+
+      app.innerHTML = viewChanged ? `<div class="page-enter">${html}</div>` : html;
+
+      // Bind search input directly to preserve cursor focus
+      const searchEl = document.getElementById("studySearchInput");
+      if (searchEl) {
+        searchEl.addEventListener("input", (e) => {
+          state.studySearch = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const newInput = document.getElementById("studySearchInput");
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      const pdfInputEl = document.getElementById("pdfFileInput");
+      if (pdfInputEl) {
+        pdfInputEl.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const unitId = state.studyUnitId;
+          if (state.pdfFiles[unitId] && state.pdfFiles[unitId].url) {
+            URL.revokeObjectURL(state.pdfFiles[unitId].url);
+          }
+          state.pdfFiles[unitId] = {
+            url: URL.createObjectURL(file),
+            name: file.name
+          };
+          state.pdfNotice = "";
+          render();
+        });
+      }
+
+      const shuffleEl = document.getElementById("shuffleCheck");
+      if (shuffleEl) {
+        shuffleEl.addEventListener("change", (e) => {
+          state.setup.shuffle = e.target.checked;
+        });
+      }
+    }
+
+    function triggerPdfDownload(unitId) {
+      const unit = STUDY_UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      const attached = state.pdfFiles[unitId];
+      const link = document.createElement("a");
+      if (attached && attached.url) {
+        link.href = attached.url;
+        link.download = attached.name || unit.fileName;
+        state.pdfNotice = "";
+      } else {
+        link.href = unit.pdfPath;
+        link.download = unit.fileName;
+        state.pdfNotice = t("pdfDownloadNote");
+      }
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      render();
+    }
+
+    // Global click delegation
+    document.getElementById("app").addEventListener("click", (e) => {
+      const target = e.target.closest("button");
+      if (!target) return;
+
+      if (target.id === "selectPdfBtn") {
+        const input = document.getElementById("pdfFileInput");
+        if (input) input.click();
+        return;
+      }
+
+      if (target.id === "clearPdfBtn") {
+        const unitId = state.studyUnitId;
+        if (state.pdfFiles[unitId] && state.pdfFiles[unitId].url) {
+          URL.revokeObjectURL(state.pdfFiles[unitId].url);
+        }
+        delete state.pdfFiles[unitId];
+        state.pdfNotice = "";
+        render();
+        return;
+      }
+
+      if (target.id === "downloadPdfBtn") {
+        triggerPdfDownload(Number(target.dataset.unitId));
+        return;
+      }
+
+      if (target.dataset.subject) {
+        const subj = target.dataset.subject;
+        if (subj === "history") {
+          state.view = "history_hub";
+        } else {
+          state.underConstructSubject = subj;
+          state.view = "under_construct";
+        }
+        render();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.dataset.nav) {
+        requestExitExam(target.dataset.nav);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.dataset.selectSet) {
+        state.currentSetId = target.dataset.selectSet;
+        state.setup.scope = "all";
+        state.view = "exam_setup";
+        render();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.dataset.reserved) {
+        state.reservedProvider = target.dataset.reserved;
+        state.view = "mock_reserved";
+        render();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.dataset.studyUnit) {
+        state.studyUnitId = Number(target.dataset.studyUnit);
+        state.studySearch = "";
+        state.pdfNotice = "";
+        render();
+        return;
+      }
+
+      if (target.dataset.practiceUnit) {
+        state.currentSetId = "gemini";
+        state.setup.scope = String(target.dataset.practiceUnit);
+        state.setup.mode = "practice";
+        state.view = "exam_setup";
+        render();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.dataset.setupScope) {
+        state.setup.scope = target.dataset.setupScope;
+        render();
+        return;
+      }
+
+      if (target.dataset.setupMode) {
+        state.setup.mode = target.dataset.setupMode;
+        render();
+        return;
+      }
+
+      if (target.id === "startExamBtn") {
+        startExam();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (target.id === "clearHistoryBtn") {
+        state.history = [];
+        saveState();
+        render();
+        return;
+      }
+
+      if (target.dataset.choice !== undefined && state.exam && !state.exam.finished) {
+        const q = state.exam.questions[state.exam.currentIndex];
+        if (state.exam.mode === "practice" && state.exam.answers[q.id] !== undefined) return;
+        state.exam.answers[q.id] = Number(target.dataset.choice);
+        render();
+        return;
+      }
+
+      if (target.id === "prevQBtn" && state.exam) {
+        if (state.exam.currentIndex > 0) {
+          state.exam.currentIndex -= 1;
+          render();
+        }
+        return;
+      }
+
+      if (target.id === "nextQBtn" && state.exam) {
+        if (state.exam.currentIndex < state.exam.questions.length - 1) {
+          state.exam.currentIndex += 1;
+          render();
+        }
+        return;
+      }
+
+      if (target.dataset.jump !== undefined && state.exam) {
+        state.exam.currentIndex = Number(target.dataset.jump);
+        render();
+        return;
+      }
+
+      if (target.id === "flagQuestionBtn" && state.exam) {
+        const q = state.exam.questions[state.exam.currentIndex];
+        state.exam.flagged[q.id] = !state.exam.flagged[q.id];
+        render();
+        return;
+      }
+
+      if (target.id === "submitExamBtn" || target.id === "paletteSubmitBtn") {
+        requestSubmitExam();
+        return;
+      }
+
+      if (target.id === "exitExamBtn") {
+        requestExitExam("exam_setup");
+        return;
+      }
+
+      if (target.dataset.reviewFilter) {
+        state.reviewFilter = target.dataset.reviewFilter;
+        render();
+        return;
+      }
+    });
+
+    // Topbar controls
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    // Keyboard shortcuts during active exam
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "exam_active" || !state.exam || state.exam.finished) return;
+      if (!document.getElementById("modalBackdrop").classList.contains("hidden")) return;
+
+      const key = e.key;
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (["1", "2", "3", "4"].includes(key)) {
+        const idx = Number(key) - 1;
+        if (state.exam.mode === "practice" && state.exam.answers[q.id] !== undefined) return;
+        state.exam.answers[q.id] = idx;
+        render();
+      } else if (key === "ArrowRight" && state.exam.currentIndex < state.exam.questions.length - 1) {
+        state.exam.currentIndex += 1;
+        render();
+      } else if (key === "ArrowLeft" && state.exam.currentIndex > 0) {
+        state.exam.currentIndex -= 1;
+        render();
+      }
+    });
+
+    // Initial Render
+    render();
+  </script>
+</body>
+</html>
