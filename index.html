@@ -2877,7 +2877,7 @@
     function renderStudyView() {
       const unit = STUDY_UNITS.find(u => u.id === state.studyUnitId) || STUDY_UNITS[0];
       const q = state.studySearch.trim().toLowerCase();
-      const attachedPdf = state.pdfFiles[unit.id] || null;
+      const attachedPdf = state.pdfFiles[unit.id] || { url: encodeURI(unit.pdfPath), name: unit.fileName };
 
       const filteredSections = unit.sections.filter(sec => {
         if (!q) return true;
@@ -2924,7 +2924,7 @@
           <div class="pdf-placeholder-head">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <h2 style="margin:0;font-size:16px;font-weight:700;">${t("pdfPlaceholderTitle")}</h2>
-              ${attachedPdf ? `<span class="badge badge-success">${t("pdfLoadedBadge")}</span>` : ""}
+              
             </div>
             <div class="pdf-actions-row">
               <button type="button" class="btn btn-primary btn-sm" id="downloadPdfBtn" data-unit-id="${unit.id}">
